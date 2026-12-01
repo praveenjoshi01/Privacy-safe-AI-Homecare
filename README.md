@@ -15,7 +15,7 @@ Synthetic data only. No real client data belongs in this repository or on a mach
 
 ## Run it
 
-Needs `uv` and `pnpm`.
+Needs `uv`, `pnpm` and Postgres 17 (`brew install postgresql@17`, then `make db-start` and `make db-create`). The default config runs on in-memory stand-ins and needs no database.
 
 ```bash
 make setup

@@ -1,4 +1,21 @@
-.PHONY: setup dev backend frontend test check
+.PHONY: setup dev backend frontend test check db-start db-stop db-create db-status
+
+PG_BIN := /opt/homebrew/opt/postgresql@17/bin
+
+# Postgres 17, installed with Homebrew. It also starts at login.
+db-start:
+	brew services start postgresql@17
+
+db-stop:
+	brew services stop postgresql@17
+
+db-status:
+	$(PG_BIN)/pg_isready
+
+# Create the two databases. Safe to run again.
+db-create:
+	-$(PG_BIN)/createdb homecare
+	-$(PG_BIN)/createdb homecare_test
 
 # Install everything once.
 setup:

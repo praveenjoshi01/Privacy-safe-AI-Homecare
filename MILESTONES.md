@@ -9,7 +9,8 @@ Last updated: 2026-12-01
 | # | Milestone | Status | Owner checked |
 |---|---|---|---|
 | M0 | Spec agreed | done | [ ] |
-| M1 | Skeleton runs | in progress: all but Postgres | [ ] |
+| M1 | Skeleton runs | done | [ ] |
+| W1 | Wave 1 contract check | in progress | |
 | M2 | Data in place | not started | [ ] |
 | M3 | Models wired | not started | [ ] |
 | M4 | Draft loop works | not started | [ ] |
@@ -32,7 +33,7 @@ Done when: the owner says go.
 - [x] Repository layout as in the spec, under version control
 - [x] The five ports defined, each with a fake adapter for tests
 - [x] Config file selects the adapter for each port
-- [ ] Postgres running locally. Not installed on this machine, and neither is Docker. Waiting for the owner's choice of how to install it
+- [x] Postgres running locally: version 17 via Homebrew, databases `homecare` and `homecare_test` (2026-12-01)
 - [x] Backend starts and answers a health check
 - [x] React app starts and shows the health check result (seen in the browser, 2026-12-01)
 - [x] Test that fails if core code imports an adapter
@@ -42,7 +43,7 @@ Done when: the owner says go.
 
 Done when: one command starts database, backend and frontend, and the tests pass.
 
-State: `make dev` starts backend and frontend, and the tests pass. The database is the one open item.
+State: met. `make dev` starts backend and frontend, Postgres runs as a background service, and the tests pass. The app does not use the database yet; that is Developer A's Wave 1 work.
 
 ## M2 Data in place
 
@@ -118,7 +119,6 @@ Done when: someone other than the builder follows the README and completes the d
 
 | Item | From | Blocks |
 |---|---|---|
-| How to install Postgres on this machine | Owner | Developer A's storage work in Wave 1 |
 | First languages to support | Care provider partners | M4 test sample, M7 |
 | Entry template | Care provider partners | Final draft prompt; placeholder used until then |
 | Claude API key in `.env` | Owner | Third model in M3 and M7 |

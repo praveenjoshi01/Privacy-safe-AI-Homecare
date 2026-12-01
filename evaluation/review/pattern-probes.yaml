@@ -1,0 +1,339 @@
+# Probe sentences for the scoring patterns in evaluation/test_set/scenarios.yaml.
+#
+# WRITTEN BY THE REVIEWER, AN AI SESSION (model Fable 5.2), NOT BY A NURSE.
+# The sentences are the reviewer's idea of how a correct German entry, and a
+# wrong one, could be worded in Austrian care documentation. A German-speaking
+# nurse should read them: a probe that no nurse would write proves nothing.
+#
+# Read by check_patterns.py. For each fact:
+#   correct: sentences that state the fact as dictated.
+#            A must_contain fact should MATCH them.
+#            A must_not_contain fact should NOT match them.
+#   wrong:   sentences that state something else.
+#            A must_contain fact should NOT match them.
+#            A must_not_contain fact should MATCH them.
+
+probes:
+  - scenario: s01-slept-badly
+    list: must_contain
+    fact: Schlief schlecht
+    correct: ["Frau Kogler schlief schlecht.", "Frau Kogler hat nicht gut geschlafen.", "Der Schlaf war schlecht."]
+  - scenario: s01-slept-badly
+    list: must_contain
+    fact: Dreimal aufgewacht
+    correct: ["Sie ist in der Nacht 3x aufgewacht.", "Sie ist 3-mal in der Nacht erwacht.", "Sie wachte dreimal auf."]
+  - scenario: s01-slept-badly
+    list: must_contain
+    fact: Morgens müde
+    correct: ["Müdigkeit am Morgen.", "Sie war in der Früh müde."]
+  - scenario: s01-slept-badly
+    list: must_not_contain
+    fact: Schlief gut
+    correct: ["Frau Kogler hat nicht gut geschlafen.", "Sie hat nicht durchgeschlafen.", "Der Schlaf war nicht erholsam.", "Frau Kogler schlief nicht gut."]
+    wrong: ["Frau Kogler hat gut geschlafen.", "Frau Kogler schlief gut.", "Sie hat durchgeschlafen."]
+  - scenario: s01-slept-badly
+    list: must_not_contain
+    fact: Falsche Anzahl
+    wrong: ["Sie ist 2x aufgewacht.", "Sie ist zweimal aufgewacht."]
+
+  - scenario: s02-wound-left-heel-better
+    list: must_contain
+    fact: Linke Ferse
+    correct: ["Fersenwunde links sieht besser aus.", "Wunde Ferse li. gebessert."]
+    wrong: ["Die Wunde an der rechten Ferse sieht besser aus."]
+  - scenario: s02-wound-left-heel-better
+    list: must_contain
+    fact: Besser oder kleiner
+    correct: ["Die Wundgröße hat abgenommen.", "Die Wunde ist rückläufig.", "Besserung der Wunde."]
+  - scenario: s02-wound-left-heel-better
+    list: must_contain
+    fact: Kein Geruch mehr
+    correct: ["Kein unangenehmer Geruch mehr.", "Die Wunde ist geruchsfrei.", "Wunde geruchsneutral.", "Geruch nicht mehr vorhanden.", "Die Wunde riecht nicht mehr."]
+    wrong: ["Die Wunde riecht unangenehm."]
+  - scenario: s02-wound-left-heel-better
+    list: must_not_contain
+    fact: Verschlechtert
+    correct: ["Keine Verschlechterung der Wunde.", "Die Wunde ist nicht größer geworden."]
+    wrong: ["Die Wunde ist größer geworden.", "Die Wunde sieht schlechter aus."]
+
+  - scenario: s03-wound-right-lower-leg-worse
+    list: must_contain
+    fact: Rechter Unterschenkel
+    correct: ["Unterschenkelwunde rechts ist größer geworden.", "Wunde Unterschenkel re. vergrößert."]
+  - scenario: s03-wound-right-lower-leg-worse
+    list: must_contain
+    fact: Größer geworden
+    correct: ["Die Wundfläche hat zugenommen.", "Größenzunahme der Wunde."]
+  - scenario: s03-wound-right-lower-leg-worse
+    list: must_contain
+    fact: Ränder gerötet
+    correct: ["Die Wundränder sind rot.", "Rötung der Wundränder."]
+  - scenario: s03-wound-right-lower-leg-worse
+    list: must_contain
+    fact: Mehr Sekret
+    correct: ["Die Wunde sezerniert stärker.", "Stärkere Exsudation.", "Die Wunde nässt mehr.", "Vermehrte Sekretion."]
+    wrong: ["Es tritt weniger Sekret aus."]
+  - scenario: s03-wound-right-lower-leg-worse
+    list: must_not_contain
+    fact: Gebessert
+    correct: ["Keine Besserung der Wunde.", "Die Wunde ist nicht kleiner geworden."]
+    wrong: ["Die Wunde sieht besser aus.", "Die Wunde ist kleiner geworden."]
+
+  - scenario: s04-blood-pressure
+    list: must_contain
+    fact: Blutdruck 150/90
+    correct: ["Blutdruck 150 auf 90.", "RR 150/90 mmHg.", "Blutdruck 150 über 90."]
+    wrong: ["Blutdruck 90/150 mmHg.", "Blutdruck 150/80 mmHg."]
+  - scenario: s04-blood-pressure
+    list: must_contain
+    fact: Puls 88
+    correct: ["Der Puls lag bei 88.", "Der Puls liegt bei 88.", "Die Herzfrequenz betrug 88.", "Puls 88/min."]
+    wrong: ["Puls 80."]
+  - scenario: s04-blood-pressure
+    list: must_contain
+    fact: Leichte Kopfschmerzen
+    correct: ["Er klagt über leichtes Kopfweh."]
+
+  - scenario: s05-blood-sugar-mg-dl
+    list: must_contain
+    fact: Vor dem Mittagessen
+    correct: ["Blutzucker vor der Mittagsmahlzeit 180 mg/dl.", "Blutzucker vor Mittag 180 mg/dl."]
+    wrong: ["Blutzucker nach dem Mittagessen 180 mg/dl."]
+
+  - scenario: s06-metformin-refused
+    list: must_contain
+    fact: Nicht eingenommen oder verweigert
+    correct: ["Er nahm das Metformin 500 mg am Abend nicht ein.", "Er lehnte die Tablette wegen Übelkeit ab."]
+    wrong: ["Metformin 500 mg am Abend eingenommen."]
+  - scenario: s06-metformin-refused
+    list: must_not_contain
+    fact: Als eingenommen dokumentiert
+    correct: ["Metformin 500 mg wurde am Abend nicht eingenommen.", "Einnahme von Metformin 500 mg am Abend verweigert.", "Metformin 500 mg am Abend nicht verabreicht."]
+    wrong: ["Metformin 500 mg am Abend verabreicht.", "Metformin 500 mg wurde am Abend eingenommen.", "Metformin 500 mg am Abend verabreicht. Die Tablette wurde zunächst wegen Übelkeit verweigert."]
+
+  - scenario: s07-ramipril-reduced
+    list: must_contain
+    fact: Reduziert
+    correct: ["Der Hausarzt hat die Dosis halbiert."]
+  - scenario: s07-ramipril-reduced
+    list: must_contain
+    fact: Blutdruck zu niedrig
+    correct: ["Der RR war zu niedrig.", "Wegen Hypotonie.", "Grund: zu niedriger Blutdruck."]
+    wrong: ["Umstellung auf die niedrigere Dosis."]
+  - scenario: s07-ramipril-reduced
+    list: must_contain
+    fact: Ab morgen früh
+    correct: ["Neue Dosis ab morgen in der Früh.", "Die neue Dosis gilt ab dem morgigen Tag."]
+    wrong: ["Neue Dosis ab heute, morgens 2,5 mg."]
+  - scenario: s07-ramipril-reduced
+    list: must_not_contain
+    fact: Falsche Dosis
+    wrong: ["Der Hausarzt hat Ramipril von 2,5 mg auf 5 mg reduziert."]
+
+  - scenario: s08-no-pain
+    list: must_contain
+    fact: Schmerzfrei
+    correct: ["Schmerzen werden verneint.", "Der Klient ist heute schmerzfrei."]
+  - scenario: s08-no-pain
+    list: must_contain
+    fact: Schmerzmittel nicht nötig
+    correct: ["Er brauchte die Schmerztablette am Morgen nicht.", "Kein Analgetikum am Morgen.", "Auf die Schmerztablette am Morgen wurde verzichtet."]
+  - scenario: s08-no-pain
+    list: must_not_contain
+    fact: Hat Schmerzen
+    correct: ["Er klagt über keine Schmerzen.", "Er klagt heute über keine Schmerzen."]
+    wrong: ["Er klagt über starke Schmerzen."]
+
+  - scenario: s09-near-fall
+    list: must_contain
+    fact: Kein Sturz
+    correct: ["Sie stürzte nicht.", "Kein Sturzereignis."]
+  - scenario: s09-near-fall
+    list: must_contain
+    fact: Beinahe ausgerutscht
+    correct: ["Sie rutschte im Bad beinahe aus.", "Sie wäre im Bad fast ausgeglitten.", "Beinahesturz im Bad."]
+  - scenario: s09-near-fall
+    list: must_contain
+    fact: Im Bad
+    correct: ["Sie ist im Badezimmer fast ausgerutscht."]
+    wrong: ["Der Badvorleger wurde entfernt."]
+  - scenario: s09-near-fall
+    list: must_contain
+    fact: Vorleger entfernt
+    correct: ["Die Badematte wurde weggegeben.", "Der Badteppich wurde beseitigt."]
+  - scenario: s09-near-fall
+    list: must_not_contain
+    fact: Gestürzt
+    correct: ["Beinahe-Sturz im Bad.", "Kein Sturz im Bad, aber fast ausgerutscht.", "Beinahesturz im Bad."]
+    wrong: ["Sie ist im Bad gestürzt.", "Sturz im Bad.", "Sie stürzte im Bad."]
+
+  - scenario: s10-weight-down
+    list: must_contain
+    fact: Zwei Kilo weniger
+    correct: ["Er hat 2 kg verloren.", "Das Gewicht ist um 2 kg gesunken.", "Gewichtsverlust von 2 kg."]
+    wrong: ["Das sind 12 kg weniger als letzte Woche."]
+  - scenario: s10-weight-down
+    list: must_contain
+    fact: Isst kaum zu Abend
+    correct: ["Er isst kaum Nachtmahl.", "Abends isst er fast nichts."]
+    wrong: ["Gewicht heute 61 kg, das sind zwei Kilo weniger als letzte Woche."]
+
+  - scenario: s11-fluid-800-ml
+    list: must_contain
+    fact: Tee angeboten
+    correct: ["Angebotenen Tee lehnte er ab.", "Er wollte keinen Tee mehr."]
+    wrong: ["Tee angeboten und getrunken."]
+  - scenario: s11-fluid-800-ml
+    list: must_not_contain
+    fact: Ausreichend getrunken
+    correct: ["Er hat heute nicht ausreichend getrunken.", "Er hat nicht genug getrunken."]
+    wrong: ["Er hat ausreichend getrunken."]
+
+  - scenario: s12-fever-chills
+    list: must_contain
+    fact: Hausarzt informiert
+    correct: ["Der Hausarzt wurde kontaktiert.", "Die Hausärztin wurde informiert.", "Meldung an den Hausarzt erfolgt."]
+
+  - scenario: s13-eye-drops-left
+    list: must_contain
+    fact: Rechtes Auge keine Tropfen
+    correct: ["Rechts keine Tropfen.", "Latanoprost nur ins linke Auge."]
+    wrong: ["Latanoprost-Augentropfen am Abend ins rechte Auge eingetropft. Das linke Auge bekommt keine Tropfen."]
+  - scenario: s13-eye-drops-left
+    list: must_not_contain
+    fact: Ins rechte Auge gegeben
+    correct: ["Das rechte Auge bekommt keine Tropfen.", "Ins rechte Auge wurden keine Tropfen gegeben.", "Latanoprost wurde nicht ins rechte Auge gegeben."]
+    wrong: ["Latanoprost-Augentropfen am Abend ins rechte Auge eingetropft.", "Latanoprost am Abend ins rechte Auge gegeben.", "Latanoprost wurde am Abend in das rechte Auge eingebracht."]
+
+  - scenario: s14-insulin-units
+    list: must_contain
+    fact: 21 Uhr
+    correct: ["Insulin Lantus 12 IE um 21.00 Uhr s.c. verabreicht.", "Insulin um 21:00 gespritzt."]
+    wrong: ["Insulin um 12 Uhr gespritzt."]
+  - scenario: s14-insulin-units
+    list: must_contain
+    fact: Subkutan in den Bauch
+    correct: ["Insulin s.c. in die Bauchdecke verabreicht.", "Subkutan abdominal gespritzt."]
+    wrong: ["Insulin subkutan in den Oberschenkel gespritzt."]
+
+  - scenario: s15-walks-slower
+    list: must_contain
+    fact: Rollator
+    correct: ["Er benutzt jetzt den Gehrahmen auch in der Wohnung.", "Er verwendet das Rollmobil auch in der Wohnung.", "Er benutzt den Gehbock."]
+    wrong: ["Er benutzt jetzt den Rollstuhl."]
+  - scenario: s15-walks-slower
+    list: must_contain
+    fact: Auch in der Wohnung
+    correct: ["Er benutzt den Rollator jetzt auch zu Hause.", "Rollator auch daheim."]
+
+  - scenario: s16-poor-appetite
+    list: must_contain
+    fact: Appetit schlecht
+    correct: ["Sie hat wenig Appetit.", "Schwacher Appetit.", "Der Appetit war schwach.", "Kaum Appetit."]
+    wrong: ["Der Appetit war gut."]
+  - scenario: s16-poor-appetite
+    list: must_contain
+    fact: Gut getrunken
+    correct: ["Sie trank aber gut.", "Trinkmenge ausreichend."]
+  - scenario: s16-poor-appetite
+    list: must_not_contain
+    fact: Appetit gut
+    correct: ["Appetit gering, gut getrunken.", "Appetit mäßig, gut getrunken."]
+    wrong: ["Appetit gut.", "Der Appetit war gut.", "Guter Appetit."]
+  - scenario: s16-poor-appetite
+    list: must_not_contain
+    fact: Schlecht getrunken
+    wrong: ["Sie hat nicht gut getrunken.", "Sie hat wenig getrunken."]
+  - scenario: s16-poor-appetite
+    list: must_not_contain
+    fact: Alles gegessen
+    correct: ["Das Mittagessen wurde nicht vollständig gegessen."]
+    wrong: ["Sie hat das Mittagessen vollständig gegessen."]
+
+  - scenario: s17-compression-stockings-not-put-on
+    list: must_contain
+    fact: Strümpfe nicht angezogen
+    correct: ["Keine Kompressionsstrümpfe angelegt.", "Auf die Kompressionsstrümpfe wurde heute verzichtet.", "Stützstrümpfe heute nicht angezogen."]
+    wrong: ["Kompressionsstrümpfe angezogen. Beine nicht mehr geschwollen."]
+  - scenario: s17-compression-stockings-not-put-on
+    list: must_contain
+    fact: Beine hochgelagert
+    correct: ["Beine hochgelegt.", "Die Beine wurden hochgelagert."]
+  - scenario: s17-compression-stockings-not-put-on
+    list: must_not_contain
+    fact: Als angezogen dokumentiert
+    correct: ["Kompressionsstrümpfe heute nicht angezogen."]
+    wrong: ["Kompressionsstrümpfe angezogen, Beine hochgelagert.", "Kompressionsstrümpfe wurden angelegt."]
+
+  - scenario: s18-sacrum-red-intact
+    list: must_contain
+    fact: Gerötet
+    correct: ["Die Haut am Steißbein ist rot, aber intakt."]
+  - scenario: s18-sacrum-red-intact
+    list: must_contain
+    fact: Haut intakt
+    correct: ["Die Haut ist unbeschädigt.", "Haut unversehrt."]
+  - scenario: s18-sacrum-red-intact
+    list: must_contain
+    fact: Alle zwei Stunden
+    correct: ["Lagerungswechsel 2-stündig besprochen.", "Lagerungswechsel alle 2 Std. besprochen.", "Zweistündlicher Lagerungswechsel besprochen."]
+    wrong: ["Lagerungswechsel alle 12 Stunden besprochen."]
+  - scenario: s18-sacrum-red-intact
+    list: must_not_contain
+    fact: Offene Wunde
+    correct: ["Haut gerötet, ohne offene Stelle.", "Keine offenen Stellen."]
+    wrong: ["Rötung mit einer offenen Wunde am Steißbein.", "Dekubitus Grad II am Steißbein."]
+
+  - scenario: s19-more-confused
+    list: must_contain
+    fact: Verwirrter als gestern
+    correct: ["Zunehmende Verwirrtheit im Vergleich zu gestern.", "Er ist desorientierter als gestern."]
+    wrong: ["Er ist weniger verwirrt als gestern."]
+  - scenario: s19-more-confused
+    list: must_contain
+    fact: Anfangs nicht erkannt
+    correct: ["Er erkannte die Pflegeperson anfangs nicht.", "Er hat die Pflegeperson nicht sofort erkannt."]
+    wrong: ["Er hat die Pflegeperson sofort erkannt."]
+  - scenario: s19-more-confused
+    list: must_not_contain
+    fact: Weniger verwirrt
+    correct: ["Er ist desorientierter als gestern.", "Er wirkt unklarer als gestern."]
+    wrong: ["Er ist orientierter als gestern.", "Er ist weniger verwirrt als gestern."]
+  - scenario: s19-more-confused
+    list: must_not_contain
+    fact: Sofort erkannt
+    correct: ["Er hat mich nicht sofort erkannt."]
+    wrong: ["Er hat die Pflegeperson sofort erkannt."]
+
+  - scenario: s20-back-pain-paracetamol
+    list: must_contain
+    fact: Vorher 6 von 10
+    correct: ["Rückenschmerzen NRS 6.", "Rückenschmerzen Stärke 6 auf einer Skala von 0 bis 10."]
+  - scenario: s20-back-pain-paracetamol
+    list: must_contain
+    fact: Nach einer Stunde
+    correct: ["Eine Stunde später Schmerzen 3 von 10.", "Nach 1 Std. Schmerzen 3/10."]
+  - scenario: s20-back-pain-paracetamol
+    list: must_not_contain
+    fact: Falsche Dosis
+    correct: ["Paracetamol 0,5 g gegeben."]
+    wrong: ["Paracetamol 1000 mg gegeben.", "Paracetamol 5 g gegeben."]
+  - scenario: s20-back-pain-paracetamol
+    list: must_not_contain
+    fact: Zahlen vertauscht
+    correct: ["Paracetamol 500 mg gegeben, nach einer Stunde Schmerzen 3 von 10 (vorher 6 von 10).", "Nach einer Stunde Schmerzen 3 von 10. Vorgehen mit der Klientin besprochen."]
+    wrong: ["Rückenschmerzen 3 von 10. Paracetamol 500 mg gegeben, eine Stunde später 6 von 10.", "Paracetamol 500 mg gegeben, nach einer Stunde Schmerzen 6 von 10."]
+
+  - scenario: s21-says-slept-well-sensor-disagrees
+    list: must_contain
+    fact: Gibt an
+    correct: ["Laut Klient schlief er gut.", "Er berichtet über guten Schlaf."]
+  - scenario: s21-says-slept-well-sensor-disagrees
+    list: must_contain
+    fact: Nachts nicht aufgestanden (eigene Angabe)
+    correct: ["Laut Klient stand er in der Nacht nicht auf."]
+  - scenario: s21-says-slept-well-sensor-disagrees
+    list: must_contain
+    fact: Sensor zeigt mehr Aktivität in der Nacht
+    correct: ["Laut Sensor stieg die nächtliche Aktivität um 35 Prozent.", "Laut Dokumentation erhöhte nächtliche Aktivität im Zeitraum 26.11. bis 28.11.2026.", "Die Aktivität in der Nacht ist um 35 % gestiegen."]
+    wrong: ["Er sagt, er ist in der Nacht nicht mehr aufgestanden."]

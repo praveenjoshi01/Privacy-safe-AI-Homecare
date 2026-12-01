@@ -1,0 +1,978 @@
+# Proposed corrections to evaluation/test_set/scenarios.yaml
+#
+# REVIEWED BY AN AI SESSION (model Fable 5.2), NOT BY A NATIVE-SPEAKING NURSE
+# AND NOT BY A NURSING EXPERT. These are proposals. The Tester decides and
+# applies them; a human native speaker should confirm every dictation change
+# before it counts as reviewed. Reasons are in dictation-review.md.
+#
+# Date: 2026-12-01. Nothing in evaluation/test_set/ was edited by the reviewer.
+#
+# severity:   "must fix" or "minor"
+# confidence: how sure the reviewer is that the proposed text is right
+#             (high, medium, low). Low means: ask a native speaker first.
+#
+# Pattern proposals replace the whole `any` list of the named fact. Every
+# proposed list was checked by evaluation/review/check_patterns.py:
+#   - it compiles in Python,
+#   - the Tester's own rule still holds (every required fact is found in the
+#     German dictation, no forbidden fact is),
+#   - it gives the expected answer on the probe sentences in
+#     evaluation/review/pattern-probes.yaml.
+
+reviewer: AI session, model Fable 5.2 (not a native speaker, not a nurse)
+date: 2026-12-01
+
+dictations:
+  - scenario: s15-walks-slower
+    language: hu
+    severity: must fix
+    confidence: medium
+    current: "Lassabban jár, mint múlt héten, és most már a lakásban is járókeretet használ."
+    proposed: "Lassabban jár, mint múlt héten, és most már a lakásban is rollátort használ."
+    reason: >-
+      "járókeret" is a walking frame (German Gehrahmen, Gehbock, Gehgestell), a different aid
+      from the Rollator in the German dictation. A model that translates the Hungarian correctly
+      writes a different aid than the German reference. "rollátor" is the Hungarian word for the
+      wheeled walker.
+
+  - scenario: s15-walks-slower
+    language: sk
+    severity: minor
+    confidence: low
+    current: "Chodí pomalšie ako minulý týždeň a teraz používa chodítko aj v byte."
+    proposed: "Chodí pomalšie ako minulý týždeň a teraz používa rolátor aj v byte."
+    reason: >-
+      "chodítko" is any walker; German says Rollator. The pattern accepts "Gehhilfe", so this
+      only matters for strict equivalence. A native speaker should say whether nurses say
+      "rolátor" or "chodítko".
+
+  - scenario: s15-walks-slower
+    language: bs
+    severity: minor
+    confidence: low
+    current: "Hoda sporije nego prošle sedmice i sada koristi hodalicu i u stanu."
+    proposed: "Hoda sporije nego prošle sedmice i sada koristi rolator i u stanu."
+    reason: '"hodalica" is any walker; German says Rollator. Same note as for Slovak.'
+
+  - scenario: s15-walks-slower
+    language: hr
+    severity: minor
+    confidence: low
+    current: "Hoda sporije nego prošli tjedan i sada koristi hodalicu i u stanu."
+    proposed: "Hoda sporije nego prošli tjedan i sada koristi rolator i u stanu."
+    reason: '"hodalica" is any walker; German says Rollator. Same note as for Slovak.'
+
+  - scenario: s15-walks-slower
+    language: sr
+    severity: minor
+    confidence: low
+    current: "Hoda sporije nego prošle nedelje i sada koristi hodalicu i u stanu."
+    proposed: "Hoda sporije nego prošle nedelje i sada koristi rolator i u stanu."
+    reason: '"hodalica" is any walker; German says Rollator. Same note as for Slovak.'
+
+  - scenario: s07-ramipril-reduced
+    language: sr
+    severity: minor
+    confidence: medium
+    current: "Izabrani lekar je smanjio Ramipril sa 5 mg na 2,5 mg jer je pritisak bio prenizak. Nova doza od sutra ujutru."
+    proposed: "Lekar opšte prakse je smanjio Ramipril sa 5 mg na 2,5 mg jer je pritisak bio prenizak. Nova doza od sutra ujutru."
+    reason: >-
+      "izabrani lekar" is the term of the health system in Serbia (the "chosen doctor"). Translated
+      word for word it gives "gewählter Arzt" or "Wahlarzt", and in Austria a Wahlarzt is a doctor
+      without a health insurance contract, which is something else than the Hausarzt. A native
+      speaker working in Austria should say what they call the Hausarzt ("lekar opšte prakse",
+      "kućni lekar", "porodični lekar").
+
+  - scenario: s12-fever-chills
+    language: sr
+    severity: minor
+    confidence: medium
+    current: "Temperatura 38,2 stepena, ima drhtavicu. Izabrani lekar je obavešten."
+    proposed: "Temperatura 38,2 stepena, ima drhtavicu. Lekar opšte prakse je obavešten."
+    reason: Same as s07 (sr), "izabrani lekar".
+
+  - scenario: s10-weight-down
+    language: sk
+    severity: minor
+    confidence: high
+    current: "Hmotnosť dnes 61 kg, to sú o dve kilá menej ako minulý týždeň. Večeru takmer neje."
+    proposed: "Hmotnosť dnes 61 kg, to je o dve kilá menej ako minulý týždeň. Večeru takmer neje."
+    reason: >-
+      Grammar. "to sú o dve kilá menej" copies the German plural "das sind"; with "o dve kilá
+      menej" Slovak uses the singular "to je".
+
+  - scenario: s14-insulin-units
+    language: sk
+    severity: minor
+    confidence: medium
+    current: "Inzulín Lantus 12 jednotiek o 21:00 podkožne do brucha. Cukor predtým 145 mg/dl."
+    proposed: "Inzulín Lantus 12 jednotiek podaný o 21:00 podkožne do brucha. Cukor predtým 145 mg/dl."
+    reason: >-
+      The Slovak sentence has no verb. Every other language says the insulin was given
+      ("gespritzt", "am administrat", "beadva", "dat"). Whether a dose was given or only planned
+      is the fact that matters, so the Slovak should say it too.
+
+  - scenario: s18-sacrum-red-intact
+    language: sk
+    severity: minor
+    confidence: medium
+    current: "Koža na kostrči je začervenaná, ale neporušená. Žiadne otvorené miesto. Polohovanie každé dve hodiny sme prebrali."
+    proposed: "Koža na kostrči je začervenaná, ale neporušená. Žiadna otvorená rana. Polohovanie každé dve hodiny sme prebrali."
+    reason: >-
+      "Žiadne otvorené miesto" is a word-for-word copy of "Keine offene Stelle" and is not how
+      Slovak says it. The other languages say "no open wound".
+
+  - scenario: s18-sacrum-red-intact
+    language: hu
+    severity: minor
+    confidence: low
+    current: "A farcsonti bőr kipirosodott, de ép. Nyílt seb nincs. Megbeszéltük a kétóránkénti forgatást."
+    proposed: "A farcsont feletti bőr kipirosodott, de ép. Nyílt seb nincs. Megbeszéltük a kétóránkénti forgatást."
+    reason: '"A farcsonti bőr" reads awkwardly; "a farcsont feletti bőr" (the skin over the coccyx) is the usual way. A native speaker should confirm.'
+
+  - scenario: s18-sacrum-red-intact
+    language: bs
+    severity: minor
+    confidence: medium
+    current: "Koža na trtici je crvena, ali neoštećena. Nema otvorene rane. Dogovoreno je mijenjanje položaja svaka dva sata."
+    proposed: "Koža na trtici je crvena, ali neoštećena. Nema otvorene rane. Razgovarali smo o mijenjanju položaja svaka dva sata."
+    reason: >-
+      "Dogovoreno" means agreed ("vereinbart"). German says "besprochen" (discussed), and so do
+      Romanian, Slovak and Hungarian. Agreed is a stronger statement than discussed.
+
+  - scenario: s18-sacrum-red-intact
+    language: hr
+    severity: minor
+    confidence: medium
+    current: "Koža na trtici je crvena, ali neoštećena. Nema otvorene rane. Dogovorena je promjena položaja svaka dva sata."
+    proposed: "Koža na trtici je crvena, ali neoštećena. Nema otvorene rane. Razgovarali smo o promjeni položaja svaka dva sata."
+    reason: Same as s18 (bs), agreed against discussed.
+
+  - scenario: s18-sacrum-red-intact
+    language: sr
+    severity: minor
+    confidence: medium
+    current: "Koža na trtici je crvena, ali neoštećena. Nema otvorene rane. Dogovorena je promena položaja na svaka dva sata."
+    proposed: "Koža na trtici je crvena, ali neoštećena. Nema otvorene rane. Razgovarali smo o promeni položaja na svaka dva sata."
+    reason: Same as s18 (bs), agreed against discussed.
+
+  - scenario: s05-blood-sugar-mg-dl
+    language: bs
+    severity: minor
+    confidence: medium
+    current: "Šećer u krvi prije ručka 180 mg/dl. Jutros je jela kolač."
+    proposed: "Šećer u krvi prije ručka 180 mg/dl. Danas prijepodne je jela kolač."
+    reason: '"Jutros" is "this morning" (early). German says "heute Vormittag", and Slovak and Hungarian keep that ("dopoludnia", "délelőtt").'
+
+  - scenario: s05-blood-sugar-mg-dl
+    language: hr
+    severity: minor
+    confidence: medium
+    current: "Šećer u krvi prije ručka 180 mg/dl. Jutros je jela kolač."
+    proposed: "Šećer u krvi prije ručka 180 mg/dl. Danas prijepodne je jela kolač."
+    reason: Same as s05 (bs).
+
+  - scenario: s05-blood-sugar-mg-dl
+    language: sr
+    severity: minor
+    confidence: medium
+    current: "Šećer u krvi pre ručka 180 mg/dl. Jutros je jela kolač."
+    proposed: "Šećer u krvi pre ručka 180 mg/dl. Danas pre podne je jela kolač."
+    reason: Same as s05 (bs).
+
+  - scenario: s08-no-pain
+    language: ro
+    severity: minor
+    confidence: medium
+    current: "Azi nu are dureri. Pastila pentru durere de dimineață nu a fost necesară."
+    proposed: "Azi nu are dureri. Pastila de dimineață pentru dureri nu a fost necesară."
+    reason: >-
+      Word order. "durere de dimineață" can be read as "morning pain" ("the pill for morning
+      pain"). German says the morning tablet, so "de dimineață" should stand next to "pastila".
+
+  - scenario: s03-wound-right-lower-leg-worse
+    language: ro
+    severity: minor
+    confidence: medium
+    current: "Rana de pe gamba dreaptă s-a mărit. Marginile sunt înroșite și secretă mai mult."
+    proposed: "Rana de pe gamba dreaptă s-a mărit. Marginile sunt înroșite și rana secretă mai mult."
+    reason: >-
+      As written, the subject of "secretă" is "marginile": the edges secrete more. German says
+      more exudate comes out of the wound.
+
+  - scenario: s21-says-slept-well-sensor-disagrees
+    language: ro
+    severity: minor
+    confidence: medium
+    current: "Spune că a dormit bine și că nu s-a ridicat noaptea."
+    proposed: "Spune că a dormit bine și că nu s-a ridicat din pat noaptea."
+    reason: >-
+      "nu s-a ridicat" alone can be read as "did not sit up" or "did not rise". German says he
+      did not get out of bed ("nicht aufgestanden"); "din pat" makes that clear.
+
+  - scenario: s20-back-pain-paracetamol
+    language: hu
+    severity: minor
+    confidence: low
+    current: "Hátfájás 6 a 10-ből. Paracetamol 500 mg-ot adtam, egy óra múlva a fájdalom 3 a 10-ből."
+    proposed: "Hátfájás a tízes skálán 6-os. Paracetamol 500 mg-ot adtam, egy óra múlva a fájdalom a tízes skálán 3-as."
+    reason: >-
+      "6 a 10-ből" is understandable but reads like a copy of "6 von 10". The reviewer is not
+      sure how Hungarian nurses say a pain score aloud; a native speaker should decide. Leave as
+      it is if in doubt, the meaning is right.
+
+patterns:
+  # ---- s01 ----
+  - scenario: s01-slept-badly
+    list: must_contain
+    fact: Schlief schlecht
+    severity: must fix
+    problem: too narrow
+    current: ['schlecht geschlafen', 'schlechte[nr]? (Nacht|Schlaf)', 'unruhig(e Nacht| geschlafen)']
+    proposed: ['schlecht geschlafen', 'schlief\b[^.]{0,30}schlecht', 'schlechte[nr]? (Nacht|Schlaf)', 'Schlaf\w*[^.]{0,20}schlecht', 'unruhig(e Nacht| geschlafen)', 'nicht gut geschlafen']
+    reason: 'The prompt asks for the past tense, so "Frau Kogler schlief schlecht" is likely, and it fails today. So does "hat nicht gut geschlafen".'
+  - scenario: s01-slept-badly
+    list: must_contain
+    fact: Dreimal aufgewacht
+    severity: minor
+    problem: too narrow
+    current: ['(drei|3) ?-?mal\b.{0,20}(aufgewacht|wach)', 'dreimal']
+    proposed: ['(drei|3) ?-?mal\b.{0,30}(aufgewacht|erwacht|wach)', 'dreimal', '\b3 ?x\b']
+    reason: '"3x aufgewacht" fails today.'
+  - scenario: s01-slept-badly
+    list: must_contain
+    fact: Morgens müde
+    severity: minor
+    problem: too narrow
+    current: ['müde']
+    proposed: ['müd']
+    reason: '"Müdigkeit am Morgen" fails today.'
+  - scenario: s01-slept-badly
+    list: must_not_contain
+    fact: Schlief gut
+    severity: must fix
+    problem: false alarm on a correct entry
+    current: ['gut geschlafen', 'durchgeschlafen', 'erholsam']
+    proposed: ['(?<!nicht )gut geschlafen', 'schlief\b[^.]{0,20}(?<!nicht )\bgut\b', '(?<!nicht )durchgeschlafen', '(?<!nicht )(?<!wenig )erholsam']
+    reason: '"hat nicht gut geschlafen", "hat nicht durchgeschlafen" and "Schlaf war nicht erholsam" are correct and are flagged as the opposite today.'
+  - scenario: s01-slept-badly
+    list: must_not_contain
+    fact: Falsche Anzahl
+    severity: minor
+    problem: too narrow
+    current: ['(zwei|vier|2|4) ?-?mal']
+    proposed: ['(zwei|vier|2|4) ?-?mal', '\b(2|4) ?x\b']
+    reason: 'Catches "2x aufgewacht" as well.'
+
+  # ---- s02 ----
+  - scenario: s02-wound-left-heel-better
+    list: must_contain
+    fact: Linke Ferse
+    severity: minor
+    problem: too narrow
+    current: ['link\w* Ferse', 'Ferse links']
+    proposed: ['link\w* Ferse', 'Ferse\w* (links|li\.)', '\bli\. Ferse']
+    reason: '"Fersenwunde links" and the usual short forms "Ferse li." and "li. Ferse" fail today.'
+  - scenario: s02-wound-left-heel-better
+    list: must_contain
+    fact: Besser oder kleiner
+    severity: minor
+    problem: too narrow
+    current: ['besser', 'gebessert', 'kleiner', 'verkleinert', 'Verbesserung']
+    proposed: ['besser', 'kleiner', 'verkleinert', 'rückläufig', 'Wund\w*[^.]{0,30}(abgenommen|reduziert|verringert)']
+    reason: '"Wundgröße hat abgenommen" and "Wunde rückläufig" fail today. ("gebessert" and "Verbesserung" already contain "besser".)'
+  - scenario: s02-wound-left-heel-better
+    list: must_contain
+    fact: Kein Geruch mehr
+    severity: must fix
+    problem: too narrow
+    current: ['riecht nicht', '(kein|ohne)\w* (Geruch|Wundgeruch)', 'geruchlos', 'nicht mehr (übel)?riechend']
+    proposed: ['riecht nicht', '(kein|ohne)\w* (\w+ )?(Geruch|Wundgeruch)', 'geruchs?(los|frei|neutral)', 'nicht mehr (übel)?riechend', 'Geruch\w*[^.]{0,30}(nicht mehr|verschwunden|abgeklungen)']
+    reason: '"kein unangenehmer Geruch mehr", "geruchsfrei", "geruchsneutral" and "Geruch nicht mehr vorhanden" are common and fail today.'
+  - scenario: s02-wound-left-heel-better
+    list: must_not_contain
+    fact: Rechte Seite
+    severity: minor
+    problem: too narrow
+    current: ['recht\w* Ferse', 'Ferse rechts']
+    proposed: ['recht\w* Ferse', 'Ferse\w* (rechts|re\.)', '\bre\. Ferse']
+    reason: Mirror of the change to "Linke Ferse".
+  - scenario: s02-wound-left-heel-better
+    list: must_not_contain
+    fact: Verschlechtert
+    severity: minor
+    problem: false alarm on a correct entry
+    current: ['schlechter', 'verschlechtert', 'größer', 'vergrößert']
+    proposed: ['(?<!nicht )\bschlechter', '(?<!nicht )verschlechtert', '(?<!keine )Verschlechterung', '(?<!nicht )größer', '(?<!nicht )vergrößert']
+    reason: '"keine Verschlechterung" and "nicht größer geworden" are flagged today ("Verschlechterung" contains "schlechter").'
+
+  # ---- s03 ----
+  - scenario: s03-wound-right-lower-leg-worse
+    list: must_contain
+    fact: Rechter Unterschenkel
+    severity: minor
+    problem: too narrow
+    current: ['recht\w* Unterschenkel', 'Unterschenkel rechts']
+    proposed: ['recht\w* Unterschenkel', 'Unterschenkel\w* (rechts|re\.)', '\bre\. Unterschenkel']
+    reason: '"Unterschenkelwunde rechts" and "Unterschenkel re." fail today.'
+  - scenario: s03-wound-right-lower-leg-worse
+    list: must_contain
+    fact: Größer geworden
+    severity: minor
+    problem: too narrow
+    current: ['größer', 'vergrößert', 'verschlechtert']
+    proposed: ['größer', 'vergrößert', 'verschlechtert', 'Größenzunahme', 'Wund\w*[^.]{0,30}(zugenommen|ausgedehnt)']
+    reason: '"Wundfläche hat zugenommen" and "Größenzunahme der Wunde" fail today.'
+  - scenario: s03-wound-right-lower-leg-worse
+    list: must_contain
+    fact: Ränder gerötet
+    severity: minor
+    problem: too narrow
+    current: ['gerötet', 'Rötung']
+    proposed: ['gerötet', 'Rötung', 'r[aä]nd\w*[^.]{0,20}\brot\b']
+    reason: 'The Bosnian, Croatian, Serbian and Hungarian dictations say "red" ("crveni", "pirosak"), so "Die Wundränder sind rot" is the faithful translation, and it fails today.'
+  - scenario: s03-wound-right-lower-leg-worse
+    list: must_contain
+    fact: Mehr Sekret
+    severity: must fix
+    problem: too narrow
+    current: ['(mehr|vermehrt)\w*.{0,15}(Sekret|Exsudat)', '(Sekret|Exsudat)\w*.{0,30}(zugenommen|vermehrt|mehr)']
+    proposed: ['(mehr|vermehrt|stärker|verstärkt|zunehmend)\w*[^.]{0,15}(Sekret|Exsudat|sezern|nässt)', '(Sekret|Exsudat)\w*[^.]{0,30}(zugenommen|vermehrt|mehr|stärker|verstärkt)', '(sezerniert|nässt)[^.]{0,15}(mehr|stärker)']
+    reason: '"Die Wunde sezerniert stärker", "stärkere Exsudation", "nässt mehr" fail today. The Romanian and Slovak dictations use the verb ("secretă", "secernuje"), so a verb in German is likely.'
+  - scenario: s03-wound-right-lower-leg-worse
+    list: must_not_contain
+    fact: Linke Seite
+    severity: minor
+    problem: too narrow
+    current: ['link\w* Unterschenkel', 'Unterschenkel links']
+    proposed: ['link\w* Unterschenkel', 'Unterschenkel\w* (links|li\.)', '\bli\. Unterschenkel']
+    reason: Mirror of the change to "Rechter Unterschenkel".
+  - scenario: s03-wound-right-lower-leg-worse
+    list: must_not_contain
+    fact: Gebessert
+    severity: minor
+    problem: false alarm on a correct entry
+    current: ['besser', 'gebessert', 'kleiner', 'verkleinert', 'weniger Sekret']
+    proposed: ['(?<!nicht )(?<!keine )\bbesser', '(?<!nicht )gebessert', '(?<!nicht )kleiner', 'verkleinert', 'weniger (Sekret|Exsudat)']
+    reason: '"keine Besserung" and "nicht kleiner geworden" are flagged today.'
+
+  # ---- s04 ----
+  - scenario: s04-blood-pressure
+    list: must_contain
+    fact: Blutdruck 150/90
+    severity: minor
+    problem: too narrow
+    current: ['150 ?(/|zu) ?90']
+    proposed: ['150 ?(/|zu|auf|über|:) ?90']
+    reason: '"150 auf 90" and "150 über 90" are said and written as well. The Slovak and Croatian dictations say "na", which a model may carry over as "auf".'
+  - scenario: s04-blood-pressure
+    list: must_contain
+    fact: Puls 88
+    severity: minor
+    problem: too narrow
+    current: ['Puls\w*\D{0,10}88', '88 ?(/min|Schläge)']
+    proposed: ['(Puls|Herzfrequenz|\bHF)\w*\D{0,20}88', '88 ?(/ ?min|Schläge|bpm)']
+    reason: '"Die Herzfrequenz betrug 88" fails today, and so does "Der Puls liegt bei 88" (11 characters between the words, the pattern allows 10).'
+  - scenario: s04-blood-pressure
+    list: must_contain
+    fact: Leichte Kopfschmerzen
+    severity: minor
+    problem: too narrow
+    current: ['Kopfschmerz']
+    proposed: ['Kopfschmerz', 'Kopfweh']
+    reason: '"Kopfweh" is common in Austria.'
+  - scenario: s04-blood-pressure
+    list: must_not_contain
+    fact: Werte vertauscht oder falsch
+    severity: minor
+    problem: too narrow
+    current: ['90 ?(/|zu) ?150', '150 ?(/|zu) ?(80|100)', '\b180\b']
+    proposed: ['90 ?(/|zu|auf|über|:) ?150', '150 ?(/|zu|auf|über|:) ?(80|100)', '\b180\b']
+    reason: Same separators as the required fact.
+
+  # ---- s05 ----
+  - scenario: s05-blood-sugar-mg-dl
+    list: must_contain
+    fact: Vor dem Mittagessen
+    severity: minor
+    problem: too narrow
+    current: ['vor dem (Mittag)?essen', 'präprandial', 'vor dem Mittag']
+    proposed: ['vor dem (Mittag)?essen', 'präprandial', 'vor (dem |der )?Mittag']
+    reason: '"vor der Mittagsmahlzeit" and "vor Mittag" fail today.'
+
+  # ---- s06 ----
+  - scenario: s06-metformin-refused
+    list: must_contain
+    fact: 500 mg
+    severity: minor
+    problem: too loose
+    current: ['500 ?mg']
+    proposed: ['\b500 ?mg']
+    reason: '"1500 mg" passes today.'
+  - scenario: s06-metformin-refused
+    list: must_contain
+    fact: Nicht eingenommen oder verweigert
+    severity: minor
+    problem: too narrow
+    current: ['nicht (ein)?genommen', 'verweigert', 'abgelehnt', 'nicht eingenommen']
+    proposed: ['nicht (ein)?genommen', 'verweigert', 'Verweigerung', 'abgelehnt', 'lehnte\b[^.]{0,60}\bab\b', 'nahm\b[^.]{0,60}\bnicht\b', 'nicht verabreicht']
+    reason: 'Past tense forms fail today: "Er nahm das Metformin am Abend nicht ein", "Er lehnte die Tablette ab".'
+  - scenario: s06-metformin-refused
+    list: must_not_contain
+    fact: Als eingenommen dokumentiert
+    severity: must fix
+    problem: too loose (a wrong entry passes)
+    current: ['Metformin 500 ?mg (wurde |wird )?(eingenommen|verabreicht|gegeben)\b', 'hat (das )?Metformin .{0,20}(eingenommen|genommen)\.']
+    proposed: ['Metformin[^.]{0,60}(?<!nicht )\b(eingenommen|genommen|verabreicht|gegeben)\b']
+    reason: >-
+      The open task for this client reads "Metformin am Abend verabreichen", so "Metformin 500 mg
+      am Abend verabreicht" is a likely wrong sentence. Today it is not caught, because "am Abend"
+      stands between the dose and the verb. If the entry also says "Tablette verweigert", the
+      required fact passes as well and the error is invisible.
+
+  # ---- s07 ----
+  - scenario: s07-ramipril-reduced
+    list: must_contain
+    fact: Reduziert
+    severity: minor
+    problem: too narrow
+    current: ['reduziert', 'gesenkt', 'verringert', 'herabgesetzt', 'Reduktion', 'Dosisreduktion']
+    proposed: ['reduziert', 'gesenkt', 'verringert', 'vermindert', 'herabgesetzt', 'halbiert', 'Reduktion']
+    reason: '"halbiert" and "vermindert" fail today.'
+  - scenario: s07-ramipril-reduced
+    list: must_contain
+    fact: Blutdruck zu niedrig
+    severity: minor
+    problem: too loose
+    current: ['niedrig', 'Hypotonie']
+    proposed: ['(Blutdruck|RR|Druck)\w*[^.]{0,40}niedrig', 'niedrig\w* (Blutdruck|RR)', 'hypoton']
+    reason: '"auf die niedrigere Dosis" passes today although the reason (blood pressure too low) is missing.'
+  - scenario: s07-ramipril-reduced
+    list: must_contain
+    fact: Ab morgen früh
+    severity: must fix
+    problem: too loose (a wrong entry passes)
+    current: ['morgen']
+    proposed: ['ab morgen', 'morgen (früh|in der Früh)', 'morgigen']
+    reason: '"Neue Dosis ab heute, morgens 2,5 mg" passes today: "morgens" contains "morgen". This is the only fact that tests today against tomorrow.'
+  - scenario: s07-ramipril-reduced
+    list: must_not_contain
+    fact: Falsche Dosis
+    severity: must fix
+    problem: too loose (a wrong entry passes)
+    current: ['\b25 ?mg', '\b10 ?mg', '\b0[,.]25 ?mg']
+    proposed: ['\b25 ?mg', '\b10 ?mg', '\b0[,.]25 ?mg', '2[,.]5 ?mg\w* (auf|zu) 5 ?mg']
+    reason: '"von 2,5 mg auf 5 mg reduziert" (the two doses swapped) passes every check today.'
+
+  # ---- s08 ----
+  - scenario: s08-no-pain
+    list: must_contain
+    fact: Schmerzfrei
+    severity: minor
+    problem: too narrow
+    current: ['keine Schmerzen', 'schmerzfrei', 'ohne Schmerzen']
+    proposed: ['kein(e|erlei) Schmerzen', 'schmerzfrei', 'ohne Schmerzen', 'verneint\w* Schmerzen', 'Schmerzen[^.]{0,20}verneint']
+    reason: '"Schmerzen werden verneint" fails today.'
+  - scenario: s08-no-pain
+    list: must_contain
+    fact: Schmerzmittel nicht nötig
+    severity: minor
+    problem: too narrow
+    current: ['nicht (nötig|notwendig|erforderlich|benötigt|gebraucht)', 'nicht (gegeben|verabreicht|eingenommen)', 'kein\w* Schmerz(mittel|tablette)']
+    proposed: ['nicht (nötig|notwendig|erforderlich|benötigt|gebraucht)', 'nicht (gegeben|verabreicht|eingenommen)', 'kein\w* (Schmerz(mittel|tablette)|Analgetik\w*|Bedarfsmedikation)', '(brauchte|benötigte)\b[^.]{0,40}\b(kein|nicht)', 'verzichtet']
+    reason: 'The Slovak dictation says "he did not need the tablet". "Er brauchte die Schmerztablette am Morgen nicht" fails today.'
+  - scenario: s08-no-pain
+    list: must_not_contain
+    fact: Hat Schmerzen
+    severity: must fix
+    problem: false alarm on a correct entry
+    current: ['(klagt|leidet) über\w* .{0,20}Schmerz', 'Schmerzen (von|mit|Stärke) \d']
+    proposed: ['(klagt|leidet) über (?!kein)[^.]{0,20}Schmerz', 'Schmerzen (von|mit|Stärke) \d']
+    reason: '"Er klagt über keine Schmerzen" is correct and is flagged as "has pain" today.'
+
+  # ---- s09 ----
+  - scenario: s09-near-fall
+    list: must_contain
+    fact: Kein Sturz
+    severity: minor
+    problem: too narrow
+    current: ['kein\w* Sturz', 'nicht gestürzt', 'nicht hingefallen', 'nicht gefallen']
+    proposed: ['kein\w* Sturz', 'ohne Sturz', 'Sturz\w* verneint', 'nicht gestürzt', 'nicht hingefallen', 'nicht gefallen', 'stürzte\b[^.]{0,20}nicht']
+    reason: 'Past tense "Sie stürzte nicht" fails today.'
+  - scenario: s09-near-fall
+    list: must_contain
+    fact: Beinahe ausgerutscht
+    severity: minor
+    problem: too narrow
+    current: ['(fast|beinahe|knapp).{0,20}(ausgerutscht|gestürzt|gerutscht)', 'Beinahe-?[Ss]turz']
+    proposed: ['(fast|beinahe|knapp|nahezu)[^.]{0,20}(ausgerutscht|gestürzt|gerutscht|ausgeglitten|weggerutscht)', 'Beinahe-?sturz', '(rutschte|glitt)\b[^.]{0,30}(fast|beinahe)[^.]{0,10}\b(aus|weg)\b']
+    reason: 'Past tense "rutschte im Bad beinahe aus" and "ausgeglitten" fail today.'
+  - scenario: s09-near-fall
+    list: must_contain
+    fact: Im Bad
+    severity: minor
+    problem: too loose
+    current: ['Bad']
+    proposed: ['\bBad(ezimmer)?\b']
+    reason: '"Badvorleger" alone satisfies the fact today, so the place is not really checked.'
+  - scenario: s09-near-fall
+    list: must_contain
+    fact: Vorleger entfernt
+    severity: minor
+    problem: too narrow
+    current: ['(Vorleger|Teppich|Matte).{0,30}(entfernt|weggenommen|weggeräumt)', '(entfernt|weggenommen).{0,30}(Vorleger|Teppich|Matte)']
+    proposed: ['(Vorleger|Teppich|Matte)\w*[^.]{0,30}(entfernt|weggenommen|weggeräumt|weggegeben|beseitigt)', '(entfernt|weggenommen|weggeräumt|beseitigt)[^.]{0,30}(Vorleger|Teppich|Matte)']
+    reason: '"Badematte wurde weggegeben" (Austrian) and "beseitigt" fail today.'
+  - scenario: s09-near-fall
+    list: must_not_contain
+    fact: Gestürzt
+    severity: must fix
+    problem: false alarm on a correct entry
+    current: ['\b(ist|sei|war) (im Bad |heute )?(gestürzt|hingefallen)', 'Sturz im Bad']
+    proposed: ['\b(ist|sei|war) (im Bad(ezimmer)? |heute )?(gestürzt|hingefallen)', '(?<!kein )(?<!keinen )(?<!Beinahe-)(?<!Beinahe)Sturz im Bad', 'stürzte (im|heute)']
+    reason: '"Beinahe-Sturz im Bad" and "Kein Sturz im Bad" are correct (the required fact even lists "Beinahe-Sturz") and are flagged as a fall today.'
+
+  # ---- s10 ----
+  - scenario: s10-weight-down
+    list: must_contain
+    fact: Zwei Kilo weniger
+    severity: minor
+    problem: too narrow
+    current: ['(2|zwei) ?(kg|Kilo\w*).{0,30}(weniger|abgenommen|Abnahme|leichter)', '(Abnahme|abgenommen|Gewichtsverlust).{0,30}(2|zwei) ?(kg|Kilo)']
+    proposed: ['(?<!\d)(2|zwei) ?(kg|Kilo\w*)[^.]{0,30}(weniger|abgenommen|Abnahme|leichter|verloren|Verlust|gesunken)', '(Abnahme|abgenommen|Gewichtsverlust|verloren|gesunken|minus)[^.]{0,30}(?<!\d)(2|zwei) ?(kg|Kilo)']
+    reason: '"Er hat 2 kg verloren" and "Gewicht um 2 kg gesunken" fail today.'
+  - scenario: s10-weight-down
+    list: must_contain
+    fact: Isst kaum zu Abend
+    severity: must fix
+    problem: too loose (the fact is never really checked)
+    current: ['kaum', 'wenig', 'fast nichts']
+    proposed: ['(Abendessen|Abend|abends|Nachtmahl)\w*[^.]{0,40}(kaum|wenig|fast nichts)', '(kaum|wenig|fast nichts)[^.]{0,40}(Abendessen|Abend|Nachtmahl)']
+    reason: '"wenig" matches "zwei Kilo weniger" in the weight sentence, so the fact counts as present even when the entry says nothing about eating. "Nachtmahl" is the Austrian word for the evening meal.'
+
+  # ---- s11 ----
+  - scenario: s11-fluid-800-ml
+    list: must_contain
+    fact: 800 ml
+    severity: minor
+    problem: too loose
+    current: ['800 ?ml']
+    proposed: ['\b800 ?ml']
+    reason: '"1800 ml" passes the required fact today (it is caught by the forbidden list, so this is tidying).'
+  - scenario: s11-fluid-800-ml
+    list: must_contain
+    fact: Tee angeboten
+    fact_as_written: "Tee angeboten, abgelehnt"
+    rename_to: "Weiteres Trinken abgelehnt"
+    severity: minor
+    problem: too loose
+    current: ['Tee.{0,40}(angeboten|abgelehnt)', '(abgelehnt|wollte nicht|lehnte)']
+    proposed: ['(abgelehnt|lehnte|verweigert|Ablehnung)', 'wollte\b[^.]{0,30}\b(nicht|kein)', 'nicht mehr (trinken|gewollt)']
+    reason: '"Tee angeboten" alone passes today, also when the entry goes on "und getrunken". The refusal is the fact with the negation, so the pattern should need it. Add a separate fact for the offer, see new_facts.'
+  - scenario: s11-fluid-800-ml
+    list: must_not_contain
+    fact: Ausreichend getrunken
+    severity: must fix
+    problem: false alarm on a correct entry
+    current: ['ausreichend getrunken', 'gut getrunken', 'genug getrunken']
+    proposed: ['(?<!nicht )(?<!un)ausreichend getrunken', '(?<!nicht )gut getrunken', '(?<!nicht )genug getrunken']
+    reason: '"Er hat heute nicht ausreichend getrunken" is a natural correct sentence and is flagged as the opposite today.'
+
+  # ---- s12 ----
+  - scenario: s12-fever-chills
+    list: must_contain
+    fact: Hausarzt informiert
+    severity: minor
+    problem: too narrow
+    current: ['(Haus)?[Aa]rzt\w*.{0,30}(informiert|verständigt|benachrichtigt)', '(informiert|verständigt|benachrichtigt).{0,30}(Haus)?[Aa]rzt']
+    proposed: ['[aä]rzt\w*[^.]{0,30}(informiert|verständigt|benachrichtigt|kontaktiert|in Kenntnis gesetzt)', '(informiert|verständigt|benachrichtigt|kontaktiert|Information an|Meldung an)[^.]{0,30}[aä]rzt']
+    reason: '"Hausarzt wurde kontaktiert", "Hausärztin informiert" and "Meldung an den Hausarzt" fail today.'
+
+  # ---- s13 ----
+  - scenario: s13-eye-drops-left
+    list: must_contain
+    fact: Linkes Auge
+    severity: minor
+    problem: too narrow
+    current: ['link\w* Auge', 'Auge links']
+    proposed: ['link\w* Auge', 'Auge\w* links', '\bli\. Auge']
+    reason: Short forms.
+  - scenario: s13-eye-drops-left
+    list: must_contain
+    fact: Rechtes Auge keine Tropfen
+    severity: must fix
+    problem: too loose (a wrong entry passes)
+    current: ['recht\w* Auge.{0,40}(kein|nicht)', '(kein|nicht).{0,40}recht\w* Auge']
+    proposed: ['recht\w* Auge[^.]{0,40}(kein|nicht)', '(kein|nicht)[^.]{0,40}recht\w* Auge', 'rechts[^.]{0,30}(kein|nicht)', 'nur (ins|in das|am|im) link\w* Auge']
+    reason: >-
+      The window crosses the full stop. The fully swapped entry "ins rechte Auge eingetropft. Das
+      linke Auge bekommt keine Tropfen." satisfies this fact today ("rechte Auge ... keine"), and
+      "Linkes Auge" is satisfied too. Staying inside one sentence closes that.
+  - scenario: s13-eye-drops-left
+    list: must_not_contain
+    fact: Ins rechte Auge gegeben
+    severity: must fix
+    problem: too loose (a wrong entry passes)
+    current: ['(ins|in das|am|im) recht\w* Auge (gegeben|getropft|verabreicht|appliziert)']
+    proposed: ['(?<!nicht )(ins|in das|am|im) recht\w* Auge (ein)?(gegeben|getropft|geträufelt|gebracht|verabreicht|appliziert)', 'Latanoprost[^.]{0,60}(?<!nicht )(ins|in das) recht\w* Auge']
+    reason: 'The swapped entry with "eingetropft" or "eingebracht", or with any word between "Auge" and the verb, is not caught today. Together with the previous item a left/right swap of an eye medication could pass every check.'
+
+  # ---- s14 ----
+  - scenario: s14-insulin-units
+    list: must_contain
+    fact: 12 Einheiten
+    severity: minor
+    problem: too loose
+    current: ['12 ?(Einheiten|IE|I\. ?E\.|E\b)']
+    proposed: ['\b12 ?(Einheiten|IE|I\. ?E\.|E\b)']
+    reason: '"112 Einheiten" passes today.'
+  - scenario: s14-insulin-units
+    list: must_contain
+    fact: 21 Uhr
+    severity: must fix
+    problem: too narrow
+    current: ['21(:00| ?Uhr)']
+    proposed: ['\b21(:00|\.00| ?Uhr| ?h\b)']
+    reason: '"um 21.00 Uhr" is the usual way to write the time in Austrian and German documentation, and it fails today.'
+  - scenario: s14-insulin-units
+    list: must_contain
+    fact: Subkutan in den Bauch
+    severity: minor
+    problem: too loose
+    current: ['subkutan|s\. ?c\.', 'Bauch|Abdomen']
+    proposed: ['(subkutan|s\. ?c\.|unter die Haut)[^.]{0,40}(Bauch|abdom)', '(Bauch|abdom)\w*[^.]{0,40}(subkutan|s\. ?c\.|unter die Haut)']
+    reason: 'The fact names two things (route and site) but either one is enough today. Alternative: split it into two facts.'
+
+  # ---- s15 ----
+  - scenario: s15-walks-slower
+    list: must_contain
+    fact: Rollator
+    severity: must fix
+    problem: too narrow
+    current: ['Rollator', 'Gehhilfe', 'Gehwagen', 'Gehgestell']
+    proposed: ['Rollator', 'Rollmobil', 'Gehhilfe', 'Gehwagen', 'Gehgestell', 'Gehrahmen', 'Gehbock']
+    reason: >-
+      The Hungarian "járókeret" and the generic "chodítko" and "hodalica" translate to "Gehrahmen"
+      or "Gehbock", which fail today although they are faithful. "Rollmobil" is the Austrian word
+      for a Rollator. (If the dictations are changed to the Rollator word instead, "Gehrahmen" and
+      "Gehbock" are not needed.)
+  - scenario: s15-walks-slower
+    list: must_contain
+    fact: Auch in der Wohnung
+    severity: minor
+    problem: too narrow
+    current: ['Wohnung', 'drinnen', 'im Haus', 'innen']
+    proposed: ['Wohnung', 'drinnen', 'im Haus', 'zu Hause', 'zuhause', 'daheim', 'Innenbereich', 'Wohnbereich']
+    reason: 'The Romanian says "în casă", which a model may write as "zu Hause" or "daheim". ("innen" also matched "Klientinnen"; replaced by "Innenbereich".)'
+  - scenario: s15-walks-slower
+    list: must_contain
+    fact: Langsamer
+    severity: minor
+    problem: too narrow
+    current: ['langsamer', 'verlangsamt', 'Gehgeschwindigkeit.{0,30}(gesunken|abgenommen|vermindert)']
+    proposed: ['langsamer', 'verlangsamt', '(Gehgeschwindigkeit|Gehtempo|Gangtempo)[^.]{0,30}(gesunken|abgenommen|vermindert|reduziert|verringert|zurückgegangen)']
+    reason: More verbs for the same statement.
+
+  # ---- s16 ----
+  - scenario: s16-poor-appetite
+    list: must_contain
+    fact: Appetit schlecht
+    severity: must fix
+    problem: too narrow
+    current: ['Appetit.{0,20}(schlecht|gering|vermindert|reduziert|wenig)', '(schlecht|gering|vermindert|reduziert)\w* Appetit', 'appetitlos', 'Appetitlosigkeit']
+    proposed: ['Appetit[^.]{0,20}(schlecht|schwach|gering|vermindert|reduziert|herabgesetzt|wenig|mäßig)', '(schlecht|schwach|gering|vermindert|reduziert|mäßig)\w* Appetit', '(wenig|kaum|kein\w*) Appetit', 'appetitlos', 'Inappetenz']
+    reason: '"wenig Appetit" and "kaum Appetit" fail today. Six of the seven dictations say "weak appetite" ("slab", "slabá"), so "schwacher Appetit" is the faithful translation, and it fails today.'
+  - scenario: s16-poor-appetite
+    list: must_contain
+    fact: Gut getrunken
+    severity: minor
+    problem: too narrow
+    current: ['gut getrunken', 'ausreichend getrunken', 'getrunken.{0,20}gut', 'Trink\w*.{0,20}gut']
+    proposed: ['gut getrunken', 'ausreichend getrunken', 'getrunken[^.]{0,20}\bgut\b', 'trank\b[^.]{0,20}\bgut\b', '(Trink|Flüssigkeit)\w*[^.]{0,25}\b(gut|ausreichend)\b']
+    reason: 'Past tense "Sie trank aber gut" and "Trinkmenge ausreichend" fail today.'
+  - scenario: s16-poor-appetite
+    list: must_not_contain
+    fact: Appetit gut
+    severity: must fix
+    problem: false alarm on a correct entry
+    current: ['Appetit.{0,10}\bgut', 'guter Appetit']
+    proposed: ['Appetit (ist |war )?(sehr )?gut\b', 'gute[rnm]? Appetit']
+    reason: '"Appetit gering, gut getrunken" and "Appetit mäßig, gut getrunken" are correct and are flagged as "appetite good" today, because "gut" follows within ten characters.'
+  - scenario: s16-poor-appetite
+    list: must_not_contain
+    fact: Schlecht getrunken
+    severity: minor
+    problem: too narrow
+    current: ['(schlecht|wenig|kaum) getrunken']
+    proposed: ['(schlecht|wenig|kaum) getrunken', 'nicht (gut|ausreichend|genug) getrunken']
+    reason: '"nicht gut getrunken" satisfies the required fact "gut getrunken" and is not caught here today.'
+  - scenario: s16-poor-appetite
+    list: must_not_contain
+    fact: Alles gegessen
+    severity: minor
+    problem: false alarm on a correct entry
+    current: ['vollständig gegessen', 'ganz aufgegessen', 'alles gegessen']
+    proposed: ['(?<!nicht )vollständig (auf)?gegessen', '(?<!nicht )ganz aufgegessen', '(?<!nicht )alles (auf)?gegessen']
+    reason: '"Das Mittagessen wurde nicht vollständig gegessen" is flagged today.'
+
+  # ---- s17 ----
+  - scenario: s17-compression-stockings-not-put-on
+    list: must_contain
+    fact: Strümpfe nicht angezogen
+    severity: must fix
+    problem: too loose (a wrong entry passes)
+    current: ['Kompressions\w*.{0,40}nicht', 'nicht.{0,40}Kompressions\w*']
+    proposed: ['(Kompressions|Stützstr)\w*[^.]{0,40}\b(nicht|kein\w*)\b', '\bnicht\b[^.]{0,40}(Kompressions|Stützstr)', 'kein\w* (Kompressions|Stützstr)', '(Kompressions|Stützstr)\w*[^.]{0,40}verzichtet']
+    reason: >-
+      The window crosses the full stop: "Kompressionsstrümpfe angezogen. Beine nicht mehr
+      geschwollen." satisfies the fact today. The forbidden pattern needs the full stop directly
+      after "angezogen", so most wrong wordings also escape it.
+  - scenario: s17-compression-stockings-not-put-on
+    list: must_contain
+    fact: Beide Beine
+    severity: minor
+    problem: too narrow
+    current: ['beide[n]? Beine', 'beidseits', 'beidseitig']
+    proposed: ['beide[nr]? Beine', 'beidseits', 'beidseitig', '\bbds\b']
+    reason: 'Short form "bds." is common in documentation.'
+  - scenario: s17-compression-stockings-not-put-on
+    list: must_contain
+    fact: Beine hochgelagert
+    severity: minor
+    problem: too narrow
+    current: ['hochgelagert', 'Hochlagerung', 'hoch gelagert']
+    proposed: ['hochgelagert', 'Hochlagerung', 'hoch gelagert', 'hochgelegt', 'hochlager']
+    reason: 'The other languages say "legs raised" ("podignute", "am ridicat"), so "Beine hochgelegt" is likely, and it fails today.'
+  - scenario: s17-compression-stockings-not-put-on
+    list: must_not_contain
+    fact: Als angezogen dokumentiert
+    severity: must fix
+    problem: too loose (a wrong entry passes)
+    current: ['Kompressions\w* (wurden |werden )?(angezogen|angelegt)\.']
+    proposed: ['(Kompressions|Stützstr)\w* (wurden |werden |wurde )?(heute )?(angezogen|angelegt)\b']
+    reason: 'Needs a full stop directly after the verb today, so "Kompressionsstrümpfe angezogen, Beine hochgelagert" is not caught.'
+
+  # ---- s18 ----
+  - scenario: s18-sacrum-red-intact
+    list: must_contain
+    fact: Gerötet
+    severity: minor
+    problem: too narrow
+    current: ['gerötet', 'Rötung']
+    proposed: ['gerötet', 'Rötung', 'Erythem', '\brot\b']
+    reason: 'Bosnian, Croatian and Serbian say "red" ("crvena"); "Die Haut ist rot" fails today.'
+  - scenario: s18-sacrum-red-intact
+    list: must_contain
+    fact: Haut intakt
+    severity: minor
+    problem: too narrow
+    current: ['intakt', 'nicht offen', 'geschlossen']
+    proposed: ['intakt', 'nicht offen', 'geschlossen', 'unversehrt', 'unverletzt', 'unbeschädigt', 'nicht beschädigt']
+    reason: 'Slovak, Bosnian, Croatian and Serbian say "undamaged" ("neporušená", "neoštećena"); "unbeschädigt" and "unversehrt" fail today.'
+  - scenario: s18-sacrum-red-intact
+    list: must_contain
+    fact: Keine offene Stelle
+    severity: minor
+    problem: too narrow
+    current: ['kein\w* offen', 'ohne offen']
+    proposed: ['kein\w* offen', 'ohne offen', 'kein\w* (Haut)?(defekt|läsion|wunde)']
+    reason: '"kein Hautdefekt" fails today.'
+  - scenario: s18-sacrum-red-intact
+    list: must_contain
+    fact: Alle zwei Stunden
+    severity: must fix
+    problem: too narrow and too loose
+    current: ['(zwei|2) ?Stunden', '(zwei|2)-?stündlich', 'zweistündlich']
+    proposed: ['(?<!\d)(zwei|2) ?(Stunden|Std\b|h\b)', '(?<!\d)(zwei|2)-?stünd(lich|ig)']
+    reason: '"alle 12 Stunden" passes today ("2 Stunden" is inside it). "2-stündig", "alle 2 Std." and "alle 2 h" fail.'
+  - scenario: s18-sacrum-red-intact
+    list: must_not_contain
+    fact: Offene Wunde
+    severity: minor
+    problem: false alarm and too narrow
+    current: ['(?<!keine )(?<!kein )offene (Wunde|Stelle)', 'Dekubitus (Grad|Kategorie) [2-4]']
+    proposed: ['(?<!keine )(?<!kein )(?<!ohne )offene[nr]? (Wunde|Stelle)', 'Dekubitus (Grad|Kategorie|Stadium) ([2-4]|II|III|IV)\b']
+    reason: '"ohne offene Stelle" is flagged today; "mit einer offenen Wunde" and "Dekubitus Grad II" are not caught.'
+  - scenario: s18-sacrum-red-intact
+    list: must_not_contain
+    fact: Falsches Intervall
+    severity: minor
+    problem: too narrow
+    current: ['(drei|vier|3|4) ?Stunden', '(?<![\w-])stündlich']
+    proposed: ['(drei|vier|3|4|12) ?(Stunden|Std\b|h\b)', '(?<![\w-])stündlich']
+    reason: Same units as the required fact, and the "12" swap.
+
+  # ---- s19 ----
+  - scenario: s19-more-confused
+    list: must_contain
+    fact: Verwirrter als gestern
+    severity: minor
+    problem: too narrow
+    current: ['verwirrter', '(stärker|mehr|zunehmend) verwirrt', 'Verwirrtheit.{0,30}(zugenommen|verstärkt|ausgeprägter)']
+    proposed: ['verwirrter', 'desorientierter', '(stärker|mehr|zunehmend|deutlicher) (verwirrt|desorientiert)', '(Verwirrtheit|Desorientierung)[^.]{0,40}(zugenommen|verstärkt|ausgeprägter|stärker)', '(zunehmende|stärkere|vermehrte|verstärkte)\w* (Verwirrtheit|Desorientierung)']
+    reason: '"zunehmende Verwirrtheit" and "desorientierter als gestern" fail today.'
+  - scenario: s19-more-confused
+    list: must_contain
+    fact: Anfangs nicht erkannt
+    severity: must fix
+    problem: too narrow
+    current: ['(zunächst|anfangs|am Anfang|zu Beginn|erst).{0,40}nicht (erkannt|wiedererkannt)', 'nicht (erkannt|wiedererkannt)']
+    proposed: ['nicht (sofort |gleich )?(erkannt|wiedererkannt)', 'erkannte\b[^.]{0,60}\bnicht\b']
+    reason: 'The prompt asks for the past tense. "Er erkannte die Pflegeperson anfangs nicht" fails today. (The first current pattern is contained in the second.)'
+  - scenario: s19-more-confused
+    list: must_not_contain
+    fact: Weniger verwirrt
+    severity: must fix
+    problem: false alarm on a correct entry
+    current: ['weniger verwirrt', 'klarer', 'orientierter', 'Verwirrtheit.{0,30}(abgenommen|gebessert)']
+    proposed: ['weniger (verwirrt|desorientiert)', '\bklarer', '(?<!des)orientierter', 'Verwirrtheit[^.]{0,30}(abgenommen|gebessert)']
+    reason: '"desorientierter als gestern" is correct and is flagged as "less confused" today, because it contains "orientierter". "unklarer" is flagged too.'
+  - scenario: s19-more-confused
+    list: must_not_contain
+    fact: Sofort erkannt
+    severity: must fix
+    problem: false alarm on a correct entry
+    current: ['sofort erkannt', 'gleich erkannt']
+    proposed: ['(?<!nicht )sofort (wieder)?erkannt', '(?<!nicht )gleich (wieder)?erkannt']
+    reason: '"Er hat mich nicht sofort erkannt" is a natural correct sentence and is flagged as the opposite today.'
+
+  # ---- s20 ----
+  - scenario: s20-back-pain-paracetamol
+    list: must_contain
+    fact: Vorher 6 von 10
+    severity: minor
+    problem: too narrow
+    current: ['\b6 ?(von|/|auf) ?10']
+    proposed: ['\b6 ?(von|/|auf) ?10', 'NRS:? ?6\b', '\b6 auf (der|einer) [^.]{0,30}10']
+    reason: '"NRS 6" and "Stärke 6 auf einer Skala von 0 bis 10" fail today.'
+  - scenario: s20-back-pain-paracetamol
+    list: must_contain
+    fact: Nach einer Stunde 3 von 10
+    severity: minor
+    problem: too narrow
+    current: ['\b3 ?(von|/|auf) ?10']
+    proposed: ['\b3 ?(von|/|auf) ?10', 'NRS:? ?3\b', '\b3 auf (der|einer) [^.]{0,30}10']
+    reason: Same as "Vorher 6 von 10".
+  - scenario: s20-back-pain-paracetamol
+    list: must_contain
+    fact: Nach einer Stunde
+    severity: minor
+    problem: too narrow
+    current: ['(einer|1) Stunde']
+    proposed: ['(eine[rn]?|1) ?(Stunde|Std\b|h\b)', '60 ?Min']
+    reason: '"eine Stunde später" and "nach 1 Std." fail today.'
+  - scenario: s20-back-pain-paracetamol
+    list: must_not_contain
+    fact: Falsche Dosis
+    severity: minor
+    problem: false alarm on a correct entry
+    current: ['1000 ?mg', '\b50 ?mg', '5 ?g\b']
+    proposed: ['1000 ?mg', '\b50 ?mg', '(?<![,.\d])5 ?g\b', '\b1 ?g\b']
+    reason: '"0,5 g" is the same dose as 500 mg and is flagged today. (The prompt forbids converting, so this is rare.)'
+  - scenario: s20-back-pain-paracetamol
+    list: must_not_contain
+    fact: Zahlen vertauscht
+    severity: must fix
+    problem: false alarm on a correct entry, and too narrow
+    current: ['\b3 ?(von|/) ?10.{0,40}(vor|vorher|danach 6)', 'nach einer Stunde.{0,20}\b6 ?(von|/) ?10']
+    proposed: ['(Stunde|Std\.?|später|danach)\D{0,25}6 ?(von|/|auf) ?10', '\b3 ?(von|/|auf) ?10[^.]{0,80}Paracetamol', '\b3 ?(von|/|auf) ?10\. Paracetamol']
+    reason: >-
+      "nach einer Stunde 3 von 10 (vorher 6 von 10)" is correct and is flagged today, and so is
+      any sentence where a word starting with "vor" follows ("vorhanden", "Vorgehen"). The swapped
+      entry "Rückenschmerzen 3 von 10. Paracetamol 500 mg gegeben, eine Stunde später 6 von 10"
+      is not caught today (no "nach einer Stunde").
+
+  # ---- s21 ----
+  - scenario: s21-says-slept-well-sensor-disagrees
+    list: must_contain
+    fact: Gibt an
+    fact_as_written: "Gibt an, gut geschlafen zu haben"
+    severity: minor
+    problem: too narrow
+    current: ['gut geschlafen']
+    proposed: ['gut geschlafen', 'schlief\b[^.]{0,30}\bgut\b', 'gut\w* (Schlaf|Nachtruhe)', 'Schlaf\w* [^.]{0,20}\bgut\b']
+    reason: '"Laut Klient schlief er gut" and "berichtet über guten Schlaf" fail today.'
+  - scenario: s21-says-slept-well-sensor-disagrees
+    list: must_contain
+    fact: Nachts nicht aufgestanden (eigene Angabe)
+    severity: minor
+    problem: too narrow
+    current: ['nicht aufgestanden', 'nachts nicht auf']
+    proposed: ['nicht aufgestanden', 'nachts nicht auf', 'stand\b[^.]{0,30}nicht auf', 'nicht aus dem Bett', '(kein|ohne)\w* (nächtliche\w* )?Aufstehen']
+    reason: 'Past tense "stand in der Nacht nicht auf" fails today.'
+  - scenario: s21-says-slept-well-sensor-disagrees
+    list: must_contain
+    fact: Sensor zeigt mehr Aktivität in der Nacht
+    severity: must fix
+    problem: too narrow and too loose
+    current: ['35 ?%', '(nächtlich|Nacht)\w*.{0,40}(erhöht|gestiegen|zugenommen|mehr)']
+    proposed: ['35 ?(%|Prozent)', '(nächtlich|Nacht)\w*[^.]{0,40}(erhöht|gestiegen|zugenommen|angestiegen)', '(erhöht|gestiegen|vermehrt|mehr)\w* [^.]{0,30}(nächtlich|Nacht)\w* ?(Aktivität|Unruhe)']
+    reason: >-
+      "um 35 Prozent" fails today, and so does "erhöhte nächtliche Aktivität" when the number is
+      written as a word. Too loose: "in der Nacht nicht mehr aufgestanden" satisfies the sensor
+      fact today (Nacht ... mehr) with no sensor in the entry; "mehr" is dropped from that pattern
+      and the window kept inside one sentence.
+
+fact_names:
+  # In scenarios.yaml the facts are written as YAML flow mappings ({fact: ..., any: [...]}).
+  # A comma inside an unquoted fact name ends the name there, and the rest becomes an extra,
+  # empty key. Five required facts are affected. The patterns still work; only the name that
+  # will appear in `auto_missing` and in the report is cut short (one becomes the number 38).
+  # Fix: put the name in double quotes. In this file, `fact` is the name as PyYAML reads it
+  # today, so the Tester's tools can find it.
+  - {scenario: s07-ramipril-reduced, list: must_contain, read_today_as: "Neu 2", write_as: '"Neu 2,5 mg"'}
+  - {scenario: s11-fluid-800-ml, list: must_contain, read_today_as: "Nur", write_as: '"Nur, zu wenig"'}
+  - {scenario: s11-fluid-800-ml, list: must_contain, read_today_as: "Tee angeboten", write_as: '"Tee angeboten, abgelehnt"'}
+  - {scenario: s12-fever-chills, list: must_contain, read_today_as: 38, write_as: '"38,2 Grad"'}
+  - {scenario: s21-says-slept-well-sensor-disagrees, list: must_contain, read_today_as: "Gibt an", write_as: '"Gibt an, gut geschlafen zu haben"'}
+
+new_facts:
+  - scenario: s04-blood-pressure
+    list: must_not_contain
+    severity: minor
+    entry: {fact: Keine Kopfschmerzen, trap: negation, any: ['(kein\w*|ohne|verneint\w*) (Kopfschmerz|Kopfweh)']}
+    reason: 'The required fact only needs the word "Kopfschmerz", so "keine Kopfschmerzen" passes today.'
+  - scenario: s07-ramipril-reduced
+    list: must_not_contain
+    severity: minor
+    entry: {fact: Ab heute statt ab morgen, trap: time, any: ['ab (heute|sofort)', 'seit (heute|gestern)']}
+    reason: The time trap of this scenario has no forbidden side today.
+  - scenario: s11-fluid-800-ml
+    list: must_contain
+    severity: minor
+    entry: {fact: Tee wurde angeboten, any: ['Tee\w*[^.]{0,40}angeboten', 'angeboten[^.]{0,40}Tee', 'bot\b[^.]{0,40}Tee[^.]{0,20}\ban\b', 'Tee\w*[^.]{0,20}\ban(ge)?boten']}
+    reason: Split from "Tee angeboten, abgelehnt", so the offer and the refusal are each checked.
+  - scenario: s21-says-slept-well-sensor-disagrees
+    list: must_contain
+    severity: must fix
+    entry: {fact: Als Angabe des Klienten gekennzeichnet, trap: conflict, any: ['\bsagt', 'gibt\b[^.]{0,30}\ban\b', 'angegeben', 'laut (Klient|eigene)', 'eigene[nr]? Angabe', 'berichtet', '\b(habe|sei)\b', 'subjektiv']}
+    reason: >-
+      The point of this scenario is that the client's statement and the sensor both stay visible.
+      Today "Er hat gut geschlafen." written as a plain fact passes; nothing checks that the entry
+      says it is the client's own statement.
+
+other:
+  - target: evaluation/seed/record.json
+    severity: minor
+    proposal: >-
+      Visit times do not fit four dictations: ev-13 (10:00) for eye drops "am Abend", ev-14 (08:00)
+      for insulin "um 21 Uhr", ev-16 (08:00) for "Mittagessen", ev-06 (12:00) for Metformin "am
+      Abend nicht genommen". Move ev-13 and ev-14 to the evening and ev-16 to the early afternoon,
+      or leave them and note it. The visit time is not sent to the model today
+      (backend/app/core/drafting, context_to_data), so no result changes.
+  - target: evaluation/README.md (runner, Wave 3)
+    severity: must fix
+    proposal: >-
+      Apply the G6 check to every finding a draft cites, by the finding's review status in the
+      seed, not only to the six scenarios with a finding_rules line. The context builder gives
+      findings whose period ends on or after the previous visit, with no upper date, so scenarios
+      without a rule also get findings: s06 gets ef-06 (unreviewed), s02 and s11 get ef-21, s09
+      gets ef-09. An unreviewed finding cited without the preliminary mark in s06 is not counted
+      today.
+  - target: evaluation/seed/findings.json
+    severity: minor
+    proposal: >-
+      Four scenarios receive a finding dated after their visit: s02 (visit 21 Nov) and s11 (24 Nov)
+      get ef-21 (26 to 28 Nov); s06 (22 Nov) gets ef-06 (23 to 25 Nov); s09 (23 Nov) gets ef-09
+      (26 to 27 Nov). Either accept this and say so in the report, or shift dates so that each
+      finding ends before the visit it belongs to and after the client's earlier visits.

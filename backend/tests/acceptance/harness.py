@@ -17,6 +17,7 @@ import importlib.util
 import json
 import os
 import re
+from urllib.parse import urlparse
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
@@ -150,8 +151,61 @@ class Result:
         return 200 <= self.status < 300
 
 
+TEST_DATABASE = "homecare_test"
+# Our own Postgres schema inside the test database. Other sessions run their
+# tests in `public` of the same database at the same time; a schema of our
+# own keeps their resets and schema versions out of our results.
+TEST_SCHEMA = "acceptance"
+TEST_DSN = (
+    f"postgresql://localhost:5432/{TEST_DATABASE}?options=-csearch_path%3D{TEST_SCHEMA}"
+)
+_schema_ready = False
+
+
+def prepare_test_schema() -> None:
+    """Drop and recreate our schema once per process, so the tables, checks
+    and triggers are exactly those of this branch's schema_r4.sql."""
+    global _schema_ready
+    if _schema_ready:
+        return
+    import psycopg
+
+    with psycopg.connect(TEST_DSN) as conn:
+        conn.execute(f"drop schema if exists {TEST_SCHEMA} cascade")
+        conn.execute(f"create schema {TEST_SCHEMA}")
+    _schema_ready = True
+
+
+def check_test_database(settings: Any) -> None:
+    """Refuse a profile that could reach any database but the test database.
+
+    An adapter that is not a fake and is given no explicit `dsn` falls back
+    to DATABASE_URL, which is the demo database. Tests must never touch it.
+    """
+    for port in ("records", "findings", "audit"):
+        choice = getattr(settings, port)
+        if choice.adapter in ("fake", "fixtures"):
+            continue
+        dsn = str(choice.options.get("dsn", ""))
+        if urlparse(dsn).path.strip("/") != TEST_DATABASE:
+            raise RuntimeError(
+                f"profile uses {port} adapter '{choice.adapter}' without an explicit dsn "
+                f"to the database '{TEST_DATABASE}' (got {dsn!r}); refusing to run"
+            )
+
+
+def uses_postgres(settings: Any) -> bool:
+    return any(
+        "dsn" in getattr(settings, port).options for port in ("records", "findings", "audit")
+    )
+
+
 def build_system(profile: str) -> tuple[Workflow, dict[str, ProbeModel]]:
-    workflow = build_workflow(load_settings(profile_path(profile)))
+    settings = load_settings(profile_path(profile))
+    check_test_database(settings)
+    if uses_postgres(settings):
+        prepare_test_schema()
+    workflow = build_workflow(settings)
     probes = {}
     for name, model in list(workflow.models.items()):
         probes[name] = ProbeModel(model)

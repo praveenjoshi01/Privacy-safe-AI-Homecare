@@ -40,6 +40,7 @@ interface = []
 
 # Tester
 acceptance = [
+    "fhirclient>=4.4.0",
     "pytest-bdd>=9.0.1",
 ]
 

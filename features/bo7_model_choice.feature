@@ -6,8 +6,8 @@ Feature: BO7 The project knows which model to use
 
   @core @bo7_preview
   Scenario: A trial draft reports what each model call took, and saves and logs nothing
-    When a trial draft is made for nurse "ana" on visit "v-01" from "Doamna Hilde a dormit prost." in "ro" with the model "fake"
-    Then the trial draft reports a drafting call and a translation call by the model "fake"
+    When a trial draft is made for nurse "ana" on visit "v-01" from "Doamna Hilde a dormit prost." in "ro" with the default model
+    Then the trial draft reports a drafting call and a translation call by the default model
     And each call reports its attempts and whether the first reply was valid
     And no entry exists for visit "v-01"
     And the audit log has no new records

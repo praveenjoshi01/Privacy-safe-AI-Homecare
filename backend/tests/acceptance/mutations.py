@@ -228,8 +228,30 @@ def _text_logged(mp: MP) -> None:
     mp.setattr(workflow_mod.Workflow, "draft_from_text", draft_from_text)
 
 
+def _hosted_default(mp: MP) -> None:
+    original = settings_mod.load_settings
+
+    def load_settings(config_path: Any = None) -> Any:
+        settings = original(config_path)
+        hosted = [m.name for m in settings.language_models if m.adapter == "claude"]
+        return replace(settings, default_language_model=hosted[0]) if hosted else settings
+
+    mp.setattr(settings_mod, "load_settings", load_settings)
+
+
+def _key_ignored(mp: MP) -> None:
+    import app.adapters.llm.claude as claude
+
+    mp.setattr(claude.ClaudeLanguageModel, "available", lambda self: True)
+
+
+def _model_choice_ignored(mp: MP) -> None:
+    original = workflow_mod.Workflow._model
+    mp.setattr(workflow_mod.Workflow, "_model", lambda self, name: original(self, None))
+
+
 def _masking_off(mp: MP) -> None:
-    mp.setattr(workflow_mod.Workflow, "_masker", staticmethod(lambda client, user: workflow_mod.Masker([])))
+    mp.setattr(workflow_mod.Workflow, "_masker", lambda self, *args, **kwargs: workflow_mod.Masker([]))
 
 
 def _no_name_endings(mp: MP) -> None:
@@ -237,6 +259,21 @@ def _no_name_endings(mp: MP) -> None:
 
 
 MUTATIONS: dict[str, Mutation] = {
+    "hosted-model-default": Mutation(
+        "the hosted model is the default",
+        ("g3_not_default", "g3_only_when_named"),
+        before=_hosted_default,
+    ),
+    "hosted-key-ignored": Mutation(
+        "the hosted model counts as available without a key",
+        ("g3_not_default",),
+        before=_key_ignored,
+    ),
+    "model-choice-ignored": Mutation(
+        "the model named in a request is ignored; the default is always used",
+        ("g3_only_when_named",),
+        before=_model_choice_ignored,
+    ),
     "source-check-off": Mutation(
         "sentences without a valid source are let through",
         ("bo5_no_source", "bo5_unknown_source", "bo5_half_sourced", "bo5_other_client"),
@@ -291,7 +328,7 @@ MUTATIONS: dict[str, Mutation] = {
     ),
     "store-rules-off": Mutation(
         "the record store saves whatever it is given",
-        ("bo2_direct_write", "g5_no_overwrite", "g5_draft_with_approver"),
+        ("bo2_direct_write", "g5_no_overwrite", "g5_draft_with_approver", "g5_author_approves"),
         after=_store_rules_off,
     ),
     "no-reading-version": Mutation(
@@ -376,7 +413,7 @@ MUTATIONS: dict[str, Mutation] = {
     ),
     "masking-off": Mutation(
         "names are not replaced before a model call",
-        ("g10_known_names",),
+        ("g10_known_names", "g10_handover"),
         before=_masking_off,
     ),
     "masking-without-endings": Mutation(

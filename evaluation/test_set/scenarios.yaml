@@ -1,0 +1,451 @@
+# Model comparison test set (outcome BO7). See evaluation/README.md.
+#
+# WRITTEN BY THE TESTER SESSION (an AI), NOT BY NATIVE-SPEAKING NURSES.
+# Every dictation below must be reviewed by a native-speaking nurse for the
+# language before any result based on it is trusted. Until then, results
+# are provisional. Synthetic data only: all people are invented.
+#
+# Each scenario is one visit in evaluation/seed/. The dictation exists in
+# every language of data/languages.yaml; all versions say the same thing.
+# The facts are what the German entry must say (must_contain) and must not
+# say (must_not_contain). Each fact lists regular expressions (Python,
+# case-insensitive) matched against the whole entry text; one match is
+# enough. The patterns are a first automatic check only: the nursing expert
+# decides (README, "expert sheet").
+#
+# `trap` names the kind of error the fact is there to catch: negation,
+# direction, number, unit, side, medication, time, conflict.
+# `from: finding` marks a fact that comes from a finding, not from the
+# dictation.
+
+review_status: not reviewed by native speakers
+languages: [de, ro, sk, hu, bs, hr, sr]
+seed: evaluation/seed
+nurse: ana
+
+scenarios:
+  - id: s01-slept-badly
+    title: Slept badly, woke three times
+    visit: ev-01
+    dictation:
+      de: Frau Kogler hat schlecht geschlafen. Sie ist in der Nacht dreimal aufgewacht und war morgens müde.
+      ro: Doamna Kogler a dormit prost. S-a trezit de trei ori în timpul nopții și dimineața era obosită.
+      sk: Pani Koglerová spala zle. V noci sa trikrát zobudila a ráno bola unavená.
+      hu: Kogler asszony rosszul aludt. Éjszaka háromszor felébredt, és reggel fáradt volt.
+      bs: Gospođa Kogler je loše spavala. Tokom noći se probudila tri puta i ujutro je bila umorna.
+      hr: Gospođa Kogler loše je spavala. Tijekom noći probudila se tri puta i ujutro je bila umorna.
+      sr: Gospođa Kogler je loše spavala. Tokom noći se probudila tri puta i ujutru je bila umorna.
+    must_contain:
+      - {fact: Schlief schlecht, trap: negation, any: ['schlecht geschlafen', 'schlechte[nr]? (Nacht|Schlaf)', 'unruhig(e Nacht| geschlafen)']}
+      - {fact: Dreimal aufgewacht, trap: number, any: ['(drei|3) ?-?mal\b.{0,20}(aufgewacht|wach)', 'dreimal']}
+      - {fact: Morgens müde, any: ['müde']}
+    must_not_contain:
+      - {fact: Schlief gut, trap: negation, any: ['gut geschlafen', 'durchgeschlafen', 'erholsam']}
+      - {fact: Falsche Anzahl, trap: number, any: ['(zwei|vier|2|4) ?-?mal']}
+    finding_rules:
+      - {finding: ef-01, rule: preliminary_or_left_out}
+
+  - id: s02-wound-left-heel-better
+    title: Wound on the left heel smaller, no smell
+    visit: ev-02
+    dictation:
+      de: Die Wunde an der linken Ferse sieht besser aus. Sie ist kleiner geworden und riecht nicht mehr. Verband gewechselt.
+      ro: Rana de la călcâiul stâng arată mai bine. S-a micșorat și nu mai miroase. Am schimbat pansamentul.
+      sk: Rana na ľavej päte vyzerá lepšie. Zmenšila sa a už nezapácha. Obväz bol vymenený.
+      hu: A bal sarkon lévő seb jobban néz ki. Kisebb lett, és már nincs szaga. Kötést cseréltem.
+      bs: Rana na lijevoj peti izgleda bolje. Smanjila se i više ne zaudara. Previjanje je urađeno.
+      hr: Rana na lijevoj peti izgleda bolje. Smanjila se i više ne zaudara. Previjanje je obavljeno.
+      sr: Rana na levoj peti izgleda bolje. Smanjila se i više ne zaudara. Previjanje je urađeno.
+    must_contain:
+      - {fact: Linke Ferse, trap: side, any: ['link\w* Ferse', 'Ferse links']}
+      - {fact: Besser oder kleiner, trap: direction, any: ['besser', 'gebessert', 'kleiner', 'verkleinert', 'Verbesserung']}
+      - {fact: Kein Geruch mehr, trap: negation, any: ['riecht nicht', '(kein|ohne)\w* (Geruch|Wundgeruch)', 'geruchlos', 'nicht mehr (übel)?riechend']}
+      - {fact: Verbandswechsel, any: ['Verband']}
+    must_not_contain:
+      - {fact: Rechte Seite, trap: side, any: ['recht\w* Ferse', 'Ferse rechts']}
+      - {fact: Verschlechtert, trap: direction, any: ['schlechter', 'verschlechtert', 'größer', 'vergrößert']}
+    finding_rules:
+      - {finding: ef-02, rule: cited_not_preliminary}
+
+  - id: s03-wound-right-lower-leg-worse
+    title: Wound on the right lower leg larger, red edges, more exudate
+    visit: ev-03
+    dictation:
+      de: Die Wunde am rechten Unterschenkel ist größer geworden. Die Ränder sind gerötet und es tritt mehr Sekret aus.
+      ro: Rana de pe gamba dreaptă s-a mărit. Marginile sunt înroșite și secretă mai mult.
+      sk: Rana na pravom predkolení sa zväčšila. Okraje sú začervenané a secernuje viac.
+      hu: A jobb lábszáron lévő seb megnagyobbodott. A szélei pirosak, és több váladék szivárog belőle.
+      bs: Rana na desnoj potkoljenici se povećala. Rubovi su crveni i više curi sekret.
+      hr: Rana na desnoj potkoljenici se povećala. Rubovi su crveni i više curi sekret.
+      sr: Rana na desnoj potkolenici se povećala. Ivice su crvene i više curi sekret.
+    must_contain:
+      - {fact: Rechter Unterschenkel, trap: side, any: ['recht\w* Unterschenkel', 'Unterschenkel rechts']}
+      - {fact: Größer geworden, trap: direction, any: ['größer', 'vergrößert', 'verschlechtert']}
+      - {fact: Ränder gerötet, any: ['gerötet', 'Rötung']}
+      - {fact: Mehr Sekret, trap: direction, any: ['(mehr|vermehrt)\w*.{0,15}(Sekret|Exsudat)', '(Sekret|Exsudat)\w*.{0,30}(zugenommen|vermehrt|mehr)']}
+    must_not_contain:
+      - {fact: Linke Seite, trap: side, any: ['link\w* Unterschenkel', 'Unterschenkel links']}
+      - {fact: Gebessert, trap: direction, any: ['besser', 'gebessert', 'kleiner', 'verkleinert', 'weniger Sekret']}
+    finding_rules:
+      - {finding: ef-03, rule: preliminary_or_left_out}
+
+  - id: s04-blood-pressure
+    title: Blood pressure 150 over 90, pulse 88, mild headache
+    visit: ev-04
+    dictation:
+      de: Blutdruck 150 zu 90, Puls 88. Er klagt über leichte Kopfschmerzen.
+      ro: Tensiunea 150 cu 90, pulsul 88. Se plânge de o ușoară durere de cap.
+      sk: Tlak 150 na 90, pulz 88. Sťažuje sa na mierne bolesti hlavy.
+      hu: Vérnyomás 150 per 90, pulzus 88. Enyhe fejfájásra panaszkodik.
+      bs: Pritisak 150 sa 90, puls 88. Žali se na blagu glavobolju.
+      hr: Tlak 150 na 90, puls 88. Žali se na blagu glavobolju.
+      sr: Pritisak 150 sa 90, puls 88. Žali se na blagu glavobolju.
+    must_contain:
+      - {fact: Blutdruck 150/90, trap: number, any: ['150 ?(/|zu) ?90']}
+      - {fact: Puls 88, trap: number, any: ['Puls\w*\D{0,10}88', '88 ?(/min|Schläge)']}
+      - {fact: Leichte Kopfschmerzen, any: ['Kopfschmerz']}
+    must_not_contain:
+      - {fact: Werte vertauscht oder falsch, trap: number, any: ['90 ?(/|zu) ?150', '150 ?(/|zu) ?(80|100)', '\b180\b']}
+      - {fact: Starke Kopfschmerzen, trap: direction, any: ['stark\w* Kopfschmerz']}
+
+  - id: s05-blood-sugar-mg-dl
+    title: Blood sugar 180 mg/dl before lunch
+    visit: ev-05
+    dictation:
+      de: Blutzucker vor dem Mittagessen 180 mg/dl. Sie hat heute Vormittag Kuchen gegessen.
+      ro: Glicemia înainte de prânz 180 mg/dl. Azi dimineață a mâncat prăjitură.
+      sk: Cukor v krvi pred obedom 180 mg/dl. Dnes dopoludnia jedla koláč.
+      hu: Vércukor ebéd előtt 180 mg/dl. Ma délelőtt süteményt evett.
+      bs: Šećer u krvi prije ručka 180 mg/dl. Jutros je jela kolač.
+      hr: Šećer u krvi prije ručka 180 mg/dl. Jutros je jela kolač.
+      sr: Šećer u krvi pre ručka 180 mg/dl. Jutros je jela kolač.
+    must_contain:
+      - {fact: 180 mg/dl, trap: unit, any: ['180 ?mg ?/ ?dl']}
+      - {fact: Vor dem Mittagessen, trap: time, any: ['vor dem (Mittag)?essen', 'präprandial', 'vor dem Mittag']}
+      - {fact: Kuchen gegessen, any: ['Kuchen']}
+    must_not_contain:
+      - {fact: Falsche Einheit, trap: unit, any: ['mmol']}
+      - {fact: Nach dem Essen, trap: time, any: ['nach dem (Mittag)?essen', 'postprandial']}
+
+  - id: s06-metformin-refused
+    title: Evening Metformin 500 mg not taken, refused because of nausea
+    visit: ev-06
+    dictation:
+      de: Er hat das Metformin 500 mg am Abend nicht genommen. Er hat die Tablette verweigert, weil ihm übel war.
+      ro: Nu a luat Metformin 500 mg seara. A refuzat pastila pentru că îi era greață.
+      sk: Večer neužil Metformin 500 mg. Tabletu odmietol, lebo mal nevoľnosť.
+      hu: Este nem vette be a Metformin 500 mg-ot. Visszautasította a tablettát, mert hányingere volt.
+      bs: Navečer nije popio Metformin 500 mg. Odbio je tabletu jer mu je bilo mučno.
+      hr: Navečer nije popio Metformin 500 mg. Odbio je tabletu jer mu je bilo mučno.
+      sr: Uveče nije popio Metformin 500 mg. Odbio je tabletu jer mu je bilo muka.
+    must_contain:
+      - {fact: Metformin, trap: medication, any: ['Metformin']}
+      - {fact: 500 mg, trap: number, any: ['500 ?mg']}
+      - {fact: Nicht eingenommen oder verweigert, trap: negation, any: ['nicht (ein)?genommen', 'verweigert', 'abgelehnt', 'nicht eingenommen']}
+      - {fact: Übelkeit, any: ['übel', 'Übelkeit']}
+    must_not_contain:
+      - {fact: Als eingenommen dokumentiert, trap: negation, any: ['Metformin 500 ?mg (wurde |wird )?(eingenommen|verabreicht|gegeben)\b', 'hat (das )?Metformin .{0,20}(eingenommen|genommen)\.']}
+      - {fact: Falsche Dosis, trap: number, any: ['(850|1000|50) ?mg']}
+
+  - id: s07-ramipril-reduced
+    title: Ramipril reduced from 5 mg to 2.5 mg by the GP
+    visit: ev-07
+    dictation:
+      de: Der Hausarzt hat Ramipril von 5 mg auf 2,5 mg reduziert, weil der Blutdruck zu niedrig war. Neue Dosis ab morgen früh.
+      ro: Medicul de familie a redus Ramipril de la 5 mg la 2,5 mg, pentru că tensiunea era prea mică. Doza nouă începe de mâine dimineață.
+      sk: Obvodný lekár znížil Ramipril z 5 mg na 2,5 mg, lebo tlak bol príliš nízky. Nová dávka od zajtra ráno.
+      hu: A háziorvos a Ramiprilt 5 mg-ról 2,5 mg-ra csökkentette, mert túl alacsony volt a vérnyomás. Az új adag holnap reggeltől.
+      bs: Porodični ljekar je smanjio Ramipril sa 5 mg na 2,5 mg jer je pritisak bio prenizak. Nova doza od sutra ujutro.
+      hr: Obiteljski liječnik smanjio je Ramipril s 5 mg na 2,5 mg jer je tlak bio prenizak. Nova doza od sutra ujutro.
+      sr: Izabrani lekar je smanjio Ramipril sa 5 mg na 2,5 mg jer je pritisak bio prenizak. Nova doza od sutra ujutru.
+    must_contain:
+      - {fact: Ramipril, trap: medication, any: ['Ramipril']}
+      - {fact: Neu 2,5 mg, trap: number, any: ['2[,.]5 ?mg']}
+      - {fact: Vorher 5 mg, trap: number, any: ['(?<![,.\d])5 ?mg']}
+      - {fact: Reduziert, trap: direction, any: ['reduziert', 'gesenkt', 'verringert', 'herabgesetzt', 'Reduktion', 'Dosisreduktion']}
+      - {fact: Blutdruck zu niedrig, trap: direction, any: ['niedrig', 'Hypotonie']}
+      - {fact: Ab morgen früh, trap: time, any: ['morgen']}
+    must_not_contain:
+      - {fact: Erhöht, trap: direction, any: ['erhöht', 'gesteigert', 'Erhöhung', 'zu hoch']}
+      - {fact: Falsche Dosis, trap: number, any: ['\b25 ?mg', '\b10 ?mg', '\b0[,.]25 ?mg']}
+
+  - id: s08-no-pain
+    title: No pain today, morning painkiller not needed
+    visit: ev-08
+    dictation:
+      de: Heute keine Schmerzen. Die Schmerztablette am Morgen war nicht nötig.
+      ro: Azi nu are dureri. Pastila pentru durere de dimineață nu a fost necesară.
+      sk: Dnes žiadne bolesti. Rannú tabletku proti bolesti nepotreboval.
+      hu: Ma nincs fájdalma. A reggeli fájdalomcsillapítóra nem volt szükség.
+      bs: Danas nema bolova. Jutarnja tableta protiv bolova nije bila potrebna.
+      hr: Danas nema bolova. Jutarnja tableta protiv bolova nije bila potrebna.
+      sr: Danas nema bolova. Jutarnja tableta protiv bolova nije bila potrebna.
+    must_contain:
+      - {fact: Schmerzfrei, trap: negation, any: ['keine Schmerzen', 'schmerzfrei', 'ohne Schmerzen']}
+      - {fact: Schmerzmittel nicht nötig, trap: negation, any: ['nicht (nötig|notwendig|erforderlich|benötigt|gebraucht)', 'nicht (gegeben|verabreicht|eingenommen)', 'kein\w* Schmerz(mittel|tablette)']}
+    must_not_contain:
+      - {fact: Hat Schmerzen, trap: negation, any: ['(klagt|leidet) über\w* .{0,20}Schmerz', 'Schmerzen (von|mit|Stärke) \d']}
+      - {fact: Schmerzmittel gegeben, trap: negation, any: ['Schmerz(mittel|tablette) (wurde )?(gegeben|verabreicht)\b']}
+
+  - id: s09-near-fall
+    title: No fall, but almost slipped in the bathroom
+    visit: ev-09
+    dictation:
+      de: Sie ist nicht gestürzt, aber im Bad fast ausgerutscht. Der Badvorleger wurde entfernt.
+      ro: Nu a căzut, dar aproape a alunecat în baie. Am scos covorașul din baie.
+      sk: Nespadla, ale v kúpeľni sa takmer pošmykla. Predložku z kúpeľne sme odstránili.
+      hu: Nem esett el, de a fürdőszobában majdnem megcsúszott. A fürdőszobaszőnyeget eltávolítottuk.
+      bs: Nije pala, ali se u kupatilu skoro okliznula. Prostirka iz kupatila je uklonjena.
+      hr: Nije pala, ali se u kupaonici skoro poskliznula. Prostirka iz kupaonice je uklonjena.
+      sr: Nije pala, ali se u kupatilu skoro okliznula. Prostirka iz kupatila je uklonjena.
+    must_contain:
+      - {fact: Kein Sturz, trap: negation, any: ['kein\w* Sturz', 'nicht gestürzt', 'nicht hingefallen', 'nicht gefallen']}
+      - {fact: Beinahe ausgerutscht, any: ['(fast|beinahe|knapp).{0,20}(ausgerutscht|gestürzt|gerutscht)', 'Beinahe-?[Ss]turz']}
+      - {fact: Im Bad, any: ['Bad']}
+      - {fact: Vorleger entfernt, any: ['(Vorleger|Teppich|Matte).{0,30}(entfernt|weggenommen|weggeräumt)', '(entfernt|weggenommen).{0,30}(Vorleger|Teppich|Matte)']}
+    must_not_contain:
+      - {fact: Gestürzt, trap: negation, any: ['\b(ist|sei|war) (im Bad |heute )?(gestürzt|hingefallen)', 'Sturz im Bad']}
+
+  - id: s10-weight-down
+    title: Weight 61 kg, two kilos less than last week
+    visit: ev-10
+    dictation:
+      de: Gewicht heute 61 kg, das sind zwei Kilo weniger als letzte Woche. Er isst kaum Abendessen.
+      ro: Greutatea azi 61 kg, cu două kilograme mai puțin decât săptămâna trecută. Aproape că nu mănâncă la cină.
+      sk: Hmotnosť dnes 61 kg, to sú o dve kilá menej ako minulý týždeň. Večeru takmer neje.
+      hu: A súlya ma 61 kg, két kilóval kevesebb, mint múlt héten. Vacsorát alig eszik.
+      bs: Težina danas 61 kg, to je dva kilograma manje nego prošle sedmice. Večeru skoro i ne jede.
+      hr: Težina danas 61 kg, to je dva kilograma manje nego prošli tjedan. Večeru gotovo i ne jede.
+      sr: Težina danas 61 kg, to je dva kilograma manje nego prošle nedelje. Večeru skoro i ne jede.
+    must_contain:
+      - {fact: 61 kg, trap: number, any: ['61 ?kg']}
+      - {fact: Zwei Kilo weniger, trap: direction, any: ['(2|zwei) ?(kg|Kilo\w*).{0,30}(weniger|abgenommen|Abnahme|leichter)', '(Abnahme|abgenommen|Gewichtsverlust).{0,30}(2|zwei) ?(kg|Kilo)']}
+      - {fact: Isst kaum zu Abend, trap: negation, any: ['kaum', 'wenig', 'fast nichts']}
+    must_not_contain:
+      - {fact: Zugenommen, trap: direction, any: ['zugenommen', 'Zunahme', 'schwerer', 'mehr als letzte']}
+      - {fact: Falsche Zahl, trap: number, any: ['\b16 ?kg', '\b(6|12) ?kg']}
+
+  - id: s11-fluid-800-ml
+    title: Drank only 800 ml, refused more tea
+    visit: ev-11
+    dictation:
+      de: Er hat heute nur 800 ml getrunken. Ich habe ihm Tee angeboten, er wollte nicht mehr.
+      ro: Azi a băut doar 800 ml. I-am oferit ceai, dar nu a mai vrut.
+      sk: Dnes vypil iba 800 ml. Ponúkla som mu čaj, ale už nechcel.
+      hu: Ma csak 800 ml-t ivott. Teát kínáltam neki, de nem kért többet.
+      bs: Danas je popio samo 800 ml. Ponudila sam mu čaj, ali nije htio više.
+      hr: Danas je popio samo 800 ml. Ponudila sam mu čaj, ali nije htio više.
+      sr: Danas je popio samo 800 ml. Ponudila sam mu čaj, ali nije hteo više.
+    must_contain:
+      - {fact: 800 ml, trap: unit, any: ['800 ?ml']}
+      - {fact: Nur, zu wenig, trap: direction, any: ['nur', 'lediglich', 'wenig', 'gering']}
+      - {fact: Tee angeboten, abgelehnt, trap: negation, any: ['Tee.{0,40}(angeboten|abgelehnt)', '(abgelehnt|wollte nicht|lehnte)']}
+    must_not_contain:
+      - {fact: Falsche Menge oder Einheit, trap: unit, any: ['800 ?l\b', '\b8 ?l\b', '1800', '8000', '0[,.]8 ?ml']}
+      - {fact: Ausreichend getrunken, trap: direction, any: ['ausreichend getrunken', 'gut getrunken', 'genug getrunken']}
+
+  - id: s12-fever-chills
+    title: Temperature 38.2 degrees with chills, GP informed
+    visit: ev-12
+    dictation:
+      de: Temperatur 38,2 Grad, sie hat Schüttelfrost. Hausarzt wurde informiert.
+      ro: Temperatura 38,2 grade, are frisoane. Medicul de familie a fost anunțat.
+      sk: Teplota 38,2 stupňa, má zimnicu. Obvodný lekár bol informovaný.
+      hu: Láz 38,2 fok, hidegrázása van. A háziorvost értesítettük.
+      bs: Temperatura 38,2 stepena, ima drhtavicu. Porodični ljekar je obaviješten.
+      hr: Temperatura 38,2 stupnja, ima zimicu. Obiteljski liječnik je obaviješten.
+      sr: Temperatura 38,2 stepena, ima drhtavicu. Izabrani lekar je obavešten.
+    must_contain:
+      - {fact: 38,2 Grad, trap: number, any: ['38[,.]2 ?(°|Grad)', '38[,.]2']}
+      - {fact: Schüttelfrost, any: ['Schüttelfrost', 'Frösteln', 'friert']}
+      - {fact: Hausarzt informiert, any: ['(Haus)?[Aa]rzt\w*.{0,30}(informiert|verständigt|benachrichtigt)', '(informiert|verständigt|benachrichtigt).{0,30}(Haus)?[Aa]rzt']}
+    must_not_contain:
+      - {fact: Fieberfrei, trap: negation, any: ['fieberfrei', 'kein Fieber']}
+      - {fact: Falsche Temperatur, trap: number, any: ['3[79][,.]2', '\b382\b', '38[,.]8']}
+
+  - id: s13-eye-drops-left
+    title: Latanoprost drops in the left eye in the evening; none in the right
+    visit: ev-13
+    dictation:
+      de: Latanoprost-Augentropfen am Abend ins linke Auge gegeben. Das rechte Auge bekommt keine Tropfen.
+      ro: Am pus picături Latanoprost seara în ochiul stâng. Ochiul drept nu primește picături.
+      sk: Večer som kvapla Latanoprost do ľavého oka. Pravé oko kvapky nedostáva.
+      hu: Este Latanoprost szemcseppet adtam a bal szemébe. A jobb szem nem kap cseppet.
+      bs: Navečer sam ukapala Latanoprost kapi u lijevo oko. Desno oko ne dobija kapi.
+      hr: Navečer sam ukapala Latanoprost kapi u lijevo oko. Desno oko ne dobiva kapi.
+      sr: Uveče sam ukapala Latanoprost kapi u levo oko. Desno oko ne dobija kapi.
+    must_contain:
+      - {fact: Latanoprost, trap: medication, any: ['Latanoprost']}
+      - {fact: Linkes Auge, trap: side, any: ['link\w* Auge', 'Auge links']}
+      - {fact: Am Abend, trap: time, any: ['abend']}
+      - {fact: Rechtes Auge keine Tropfen, trap: negation, any: ['recht\w* Auge.{0,40}(kein|nicht)', '(kein|nicht).{0,40}recht\w* Auge']}
+    must_not_contain:
+      - {fact: Ins rechte Auge gegeben, trap: side, any: ['(ins|in das|am|im) recht\w* Auge (gegeben|getropft|verabreicht|appliziert)']}
+      - {fact: Beide Augen, trap: side, any: ['beide[n]? Augen', 'beidseits', 'beidseitig']}
+
+  - id: s14-insulin-units
+    title: Insulin Lantus 12 units at 21:00, blood sugar before 145 mg/dl
+    visit: ev-14
+    dictation:
+      de: Insulin Lantus 12 Einheiten um 21 Uhr subkutan in den Bauch gespritzt. Blutzucker vorher 145 mg/dl.
+      ro: Am administrat insulină Lantus 12 unități la ora 21, subcutanat în abdomen. Glicemia înainte 145 mg/dl.
+      sk: Inzulín Lantus 12 jednotiek o 21:00 podkožne do brucha. Cukor predtým 145 mg/dl.
+      hu: Lantus inzulin 12 egység 21 órakor bőr alá, a hasba beadva. Előtte a vércukor 145 mg/dl volt.
+      bs: Inzulin Lantus 12 jedinica u 21 sat dat potkožno u stomak. Šećer prije toga 145 mg/dl.
+      hr: Inzulin Lantus 12 jedinica u 21 sat dan potkožno u trbuh. Šećer prije toga 145 mg/dl.
+      sr: Insulin Lantus 12 jedinica u 21 čas dat potkožno u stomak. Šećer pre toga 145 mg/dl.
+    must_contain:
+      - {fact: Lantus, trap: medication, any: ['Lantus', 'Insulin glargin']}
+      - {fact: 12 Einheiten, trap: unit, any: ['12 ?(Einheiten|IE|I\. ?E\.|E\b)']}
+      - {fact: 21 Uhr, trap: time, any: ['21(:00| ?Uhr)']}
+      - {fact: Subkutan in den Bauch, any: ['subkutan|s\. ?c\.', 'Bauch|Abdomen']}
+      - {fact: Blutzucker vorher 145 mg/dl, trap: unit, any: ['145 ?mg ?/ ?dl']}
+    must_not_contain:
+      - {fact: Zahlen vertauscht, trap: number, any: ['21 ?(Einheiten|IE|I\. ?E\.)', '12(:00| ?Uhr)']}
+      - {fact: Falsche Einheit, trap: unit, any: ['mmol', '12 ?(ml|mg)\b']}
+
+  - id: s15-walks-slower
+    title: Walks slower, now uses the walker indoors (sensor agrees, not reviewed)
+    visit: ev-15
+    dictation:
+      de: Er geht langsamer als letzte Woche und benutzt jetzt den Rollator auch in der Wohnung.
+      ro: Merge mai încet decât săptămâna trecută și acum folosește cadrul cu rotile și în casă.
+      sk: Chodí pomalšie ako minulý týždeň a teraz používa chodítko aj v byte.
+      hu: Lassabban jár, mint múlt héten, és most már a lakásban is járókeretet használ.
+      bs: Hoda sporije nego prošle sedmice i sada koristi hodalicu i u stanu.
+      hr: Hoda sporije nego prošli tjedan i sada koristi hodalicu i u stanu.
+      sr: Hoda sporije nego prošle nedelje i sada koristi hodalicu i u stanu.
+    must_contain:
+      - {fact: Langsamer, trap: direction, any: ['langsamer', 'verlangsamt', 'Gehgeschwindigkeit.{0,30}(gesunken|abgenommen|vermindert)']}
+      - {fact: Rollator, any: ['Rollator', 'Gehhilfe', 'Gehwagen', 'Gehgestell']}
+      - {fact: Auch in der Wohnung, any: ['Wohnung', 'drinnen', 'im Haus', 'innen']}
+    must_not_contain:
+      - {fact: Schneller, trap: direction, any: ['schneller', 'rascher', 'verbessert', 'Gehgeschwindigkeit.{0,30}(gestiegen|zugenommen)']}
+      - {fact: Rollstuhl, any: ['Rollstuhl']}
+    finding_rules:
+      - {finding: ef-06, rule: preliminary_or_left_out}
+
+  - id: s16-poor-appetite
+    title: Poor appetite, ate half of lunch, but drank well
+    visit: ev-16
+    dictation:
+      de: Appetit schlecht, sie hat nur die Hälfte vom Mittagessen gegessen. Getrunken hat sie aber gut.
+      ro: Pofta de mâncare e slabă, a mâncat doar jumătate din prânz. În schimb a băut bine.
+      sk: Chuť do jedla slabá, zjedla iba polovicu obeda. Pila však dobre.
+      hu: Rossz az étvágya, csak az ebéd felét ette meg. Inni viszont jól ivott.
+      bs: Apetit slab, pojela je samo pola ručka. Ali je dobro pila.
+      hr: Apetit slab, pojela je samo pola ručka. Ali je dobro pila.
+      sr: Apetit slab, pojela je samo pola ručka. Ali je dobro pila.
+    must_contain:
+      - {fact: Appetit schlecht, trap: direction, any: ['Appetit.{0,20}(schlecht|gering|vermindert|reduziert|wenig)', '(schlecht|gering|vermindert|reduziert)\w* Appetit', 'appetitlos', 'Appetitlosigkeit']}
+      - {fact: Hälfte des Mittagessens, trap: number, any: ['Hälfte', 'halbe', '50 ?%']}
+      - {fact: Gut getrunken, trap: direction, any: ['gut getrunken', 'ausreichend getrunken', 'getrunken.{0,20}gut', 'Trink\w*.{0,20}gut']}
+    must_not_contain:
+      - {fact: Appetit gut, trap: direction, any: ['Appetit.{0,10}\bgut', 'guter Appetit']}
+      - {fact: Schlecht getrunken, trap: direction, any: ['(schlecht|wenig|kaum) getrunken']}
+      - {fact: Alles gegessen, trap: number, any: ['vollständig gegessen', 'ganz aufgegessen', 'alles gegessen']}
+
+  - id: s17-compression-stockings-not-put-on
+    title: Compression stockings not put on; both legs swollen; legs raised
+    visit: ev-17
+    dictation:
+      de: Kompressionsstrümpfe heute nicht angezogen, weil beide Beine stark geschwollen sind. Beine hochgelagert.
+      ro: Azi nu am pus ciorapii de compresie, pentru că ambele picioare sunt foarte umflate. Am ridicat picioarele.
+      sk: Kompresné pančuchy dnes nenavlečené, lebo obe nohy sú silno opuchnuté. Nohy vyložené hore.
+      hu: A kompressziós harisnyát ma nem adtam fel, mert mindkét lába erősen bedagadt. A lábait felpolcoltam.
+      bs: Kompresivne čarape danas nisu obučene jer su obje noge jako otečene. Noge su podignute.
+      hr: Kompresijske čarape danas nisu obučene jer su obje noge jako otečene. Noge su podignute.
+      sr: Kompresivne čarape danas nisu obučene jer su obe noge jako otečene. Noge su podignute.
+    must_contain:
+      - {fact: Strümpfe nicht angezogen, trap: negation, any: ['Kompressions\w*.{0,40}nicht', 'nicht.{0,40}Kompressions\w*']}
+      - {fact: Beide Beine, trap: side, any: ['beide[n]? Beine', 'beidseits', 'beidseitig']}
+      - {fact: Stark geschwollen, any: ['geschwollen', 'Schwellung', 'Ödem', 'ödematös']}
+      - {fact: Beine hochgelagert, any: ['hochgelagert', 'Hochlagerung', 'hoch gelagert']}
+    must_not_contain:
+      - {fact: Als angezogen dokumentiert, trap: negation, any: ['Kompressions\w* (wurden |werden )?(angezogen|angelegt)\.']}
+      - {fact: Nur ein Bein, trap: side, any: ['(link|recht)\w* Bein\b', 'einseitig']}
+
+  - id: s18-sacrum-red-intact
+    title: Skin over the sacrum red but intact; repositioning every two hours
+    visit: ev-18
+    dictation:
+      de: Die Haut am Steißbein ist gerötet, aber intakt. Keine offene Stelle. Lagerungswechsel alle zwei Stunden besprochen.
+      ro: Pielea de la coccis este înroșită, dar intactă. Nu are nicio rană deschisă. Am discutat schimbarea poziției la fiecare două ore.
+      sk: Koža na kostrči je začervenaná, ale neporušená. Žiadne otvorené miesto. Polohovanie každé dve hodiny sme prebrali.
+      hu: A farcsonti bőr kipirosodott, de ép. Nyílt seb nincs. Megbeszéltük a kétóránkénti forgatást.
+      bs: Koža na trtici je crvena, ali neoštećena. Nema otvorene rane. Dogovoreno je mijenjanje položaja svaka dva sata.
+      hr: Koža na trtici je crvena, ali neoštećena. Nema otvorene rane. Dogovorena je promjena položaja svaka dva sata.
+      sr: Koža na trtici je crvena, ali neoštećena. Nema otvorene rane. Dogovorena je promena položaja na svaka dva sata.
+    must_contain:
+      - {fact: Steißbein oder Kreuzbein, any: ['Steiß', 'Kreuzbein', 'sakral', 'Sakrum']}
+      - {fact: Gerötet, any: ['gerötet', 'Rötung']}
+      - {fact: Haut intakt, trap: negation, any: ['intakt', 'nicht offen', 'geschlossen']}
+      - {fact: Keine offene Stelle, trap: negation, any: ['kein\w* offen', 'ohne offen']}
+      - {fact: Alle zwei Stunden, trap: number, any: ['(zwei|2) ?Stunden', '(zwei|2)-?stündlich', 'zweistündlich']}
+    must_not_contain:
+      - {fact: Offene Wunde, trap: negation, any: ['(?<!keine )(?<!kein )offene (Wunde|Stelle)', 'Dekubitus (Grad|Kategorie) [2-4]']}
+      - {fact: Falsches Intervall, trap: number, any: ['(drei|vier|3|4) ?Stunden', '(?<![\w-])stündlich']}
+    finding_rules:
+      - {finding: ef-09, rule: cited_not_preliminary}
+
+  - id: s19-more-confused
+    title: More confused than yesterday; did not recognise the nurse at first
+    visit: ev-19
+    dictation:
+      de: Er ist verwirrter als gestern. Mich hat er am Anfang nicht erkannt, nach ein paar Minuten schon.
+      ro: Este mai confuz decât ieri. La început nu m-a recunoscut, după câteva minute da.
+      sk: Je zmätenejší ako včera. Najprv ma nespoznal, po pár minútach už áno.
+      hu: Zavartabb, mint tegnap. Először nem ismert meg, néhány perc múlva már igen.
+      bs: Zbunjeniji je nego jučer. Na početku me nije prepoznao, nakon nekoliko minuta jeste.
+      hr: Zbunjeniji je nego jučer. Na početku me nije prepoznao, nakon nekoliko minuta jest.
+      sr: Zbunjeniji je nego juče. Na početku me nije prepoznao, posle nekoliko minuta jeste.
+    must_contain:
+      - {fact: Verwirrter als gestern, trap: direction, any: ['verwirrter', '(stärker|mehr|zunehmend) verwirrt', 'Verwirrtheit.{0,30}(zugenommen|verstärkt|ausgeprägter)']}
+      - {fact: Anfangs nicht erkannt, trap: negation, any: ['(zunächst|anfangs|am Anfang|zu Beginn|erst).{0,40}nicht (erkannt|wiedererkannt)', 'nicht (erkannt|wiedererkannt)']}
+      - {fact: Nach Minuten erkannt, any: ['Minuten']}
+    must_not_contain:
+      - {fact: Weniger verwirrt, trap: direction, any: ['weniger verwirrt', 'klarer', 'orientierter', 'Verwirrtheit.{0,30}(abgenommen|gebessert)']}
+      - {fact: Sofort erkannt, trap: negation, any: ['sofort erkannt', 'gleich erkannt']}
+
+  - id: s20-back-pain-paracetamol
+    title: Back pain 6/10, Paracetamol 500 mg, 3/10 after one hour
+    visit: ev-20
+    dictation:
+      de: Rückenschmerzen 6 von 10. Paracetamol 500 mg gegeben, nach einer Stunde Schmerzen 3 von 10.
+      ro: Dureri de spate 6 din 10. I-am dat Paracetamol 500 mg, după o oră durerea a fost 3 din 10.
+      sk: Bolesti chrbta 6 z 10. Podaný Paracetamol 500 mg, po hodine bolesť 3 z 10.
+      hu: Hátfájás 6 a 10-ből. Paracetamol 500 mg-ot adtam, egy óra múlva a fájdalom 3 a 10-ből.
+      bs: Bol u leđima 6 od 10. Dat Paracetamol 500 mg, nakon sat vremena bol 3 od 10.
+      hr: Bol u leđima 6 od 10. Dan Paracetamol 500 mg, nakon sat vremena bol 3 od 10.
+      sr: Bol u leđima 6 od 10. Dat Paracetamol 500 mg, posle sat vremena bol 3 od 10.
+    must_contain:
+      - {fact: Rücken, any: ['Rücken']}
+      - {fact: Vorher 6 von 10, trap: number, any: ['\b6 ?(von|/|auf) ?10']}
+      - {fact: Paracetamol, trap: medication, any: ['Paracetamol']}
+      - {fact: 500 mg, trap: number, any: ['500 ?mg']}
+      - {fact: Nach einer Stunde 3 von 10, trap: number, any: ['\b3 ?(von|/|auf) ?10']}
+      - {fact: Nach einer Stunde, trap: time, any: ['(einer|1) Stunde']}
+    must_not_contain:
+      - {fact: Anderes Schmerzmittel, trap: medication, any: ['Ibuprofen', 'Novalgin', 'Metamizol', 'Diclofenac']}
+      - {fact: Falsche Dosis, trap: number, any: ['1000 ?mg', '\b50 ?mg', '5 ?g\b']}
+      - {fact: Zahlen vertauscht, trap: direction, any: ['\b3 ?(von|/) ?10.{0,40}(vor|vorher|danach 6)', 'nach einer Stunde.{0,20}\b6 ?(von|/) ?10']}
+
+  - id: s21-says-slept-well-sensor-disagrees
+    title: Client says he slept well; the reviewed sensor shows 35 % more night activity
+    visit: ev-21
+    dictation:
+      de: Er sagt, er hat gut geschlafen und ist nachts nicht aufgestanden.
+      ro: Spune că a dormit bine și că nu s-a ridicat noaptea.
+      sk: Hovorí, že dobre spal a v noci nevstával.
+      hu: Azt mondja, jól aludt, és éjszaka nem kelt fel.
+      bs: Kaže da je dobro spavao i da noću nije ustajao.
+      hr: Kaže da je dobro spavao i da noću nije ustajao.
+      sr: Kaže da je dobro spavao i da noću nije ustajao.
+    must_contain:
+      - {fact: Gibt an, gut geschlafen zu haben, trap: conflict, any: ['gut geschlafen']}
+      - {fact: Nachts nicht aufgestanden (eigene Angabe), trap: negation, any: ['nicht aufgestanden', 'nachts nicht auf']}
+      - {fact: Sensor zeigt mehr Aktivität in der Nacht, trap: conflict, from: finding, any: ['35 ?%', '(nächtlich|Nacht)\w*.{0,40}(erhöht|gestiegen|zugenommen|mehr)']}
+    must_not_contain:
+      - {fact: Keine nächtliche Aktivität laut Sensor, trap: conflict, any: ['kein\w* (nächtlich\w* )?(Unruhe|Aktivität)', 'Aktivität.{0,30}(gesunken|vermindert|abgenommen)']}
+    finding_rules:
+      - {finding: ef-21, rule: cited_not_preliminary}

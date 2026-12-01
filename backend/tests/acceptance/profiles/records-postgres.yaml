@@ -1,6 +1,8 @@
-# Acceptance profile "records-postgres". The record store on Postgres (Developer A, adapters/records/postgres_fhir_r4.py),
-# on the test database, emptied and loaded with the scenario set first.
-# Assumed adapter name and options; confirm with Developer A.
+# Acceptance profile "records-postgres". The record store on Postgres
+# (Developer A, adapters/records/postgres_fhir_r4.py), on the TEST database,
+# emptied and loaded with the scenario set first. The dsn is always given
+# explicitly: a test must never touch the demo database `homecare`. The
+# schema `acceptance` keeps it apart from other sessions' tests in `public`.
 #
 # Same shape as backend/config.yaml. The scenarios run against every
 # profile; "fake" always runs. Data paths are relative to this file.
@@ -20,7 +22,7 @@ adapters:
 
   records:
     adapter: postgres_fhir_r4
-    options: {seed: data/scenario, reset: true, database: homecare_test}
+    options: {seed: data/scenario, reset: true, dsn: "postgresql://localhost:5432/homecare_test?options=-csearch_path%3Dacceptance"}
 
   findings:
     adapter: fake

@@ -11,6 +11,7 @@ The runs happen in separate pytest processes, in parallel, once per session.
 
 from __future__ import annotations
 
+import os
 import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -39,7 +40,9 @@ def _scenarios() -> dict[str, set[str]]:
 
 SCENARIOS = _scenarios()
 EXPECTED_TO_PASS = sorted(
-    t for t, tags in SCENARIOS.items() if not tags & {"expected_failure", "meta"}
+    # Database and live-model scenarios have no mutation: switching their rule
+    # off would mean changing another lane's schema or model.
+    t for t, tags in SCENARIOS.items() if not tags & {"expected_failure", "meta", "postgres", "live"}
 )
 
 
@@ -49,7 +52,7 @@ def runs(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Run]:
     jobs = {"": {"ACCEPTANCE_PROFILE": "fake"}}
     for name in MUTATIONS:
         jobs[name] = {"ACCEPTANCE_PROFILE": "fake", "ACCEPTANCE_MUTATION": name}
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=max(4, (os.cpu_count() or 8) - 2)) as pool:
         futures = {
             name: pool.submit(run_scenarios, folder, env, "not meta")
             for name, env in jobs.items()

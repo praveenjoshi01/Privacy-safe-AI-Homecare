@@ -1,5 +1,5 @@
-# Acceptance profile "findings-fixtures". Findings from fixture files in the partner format (Developer A,
-# adapters/findings/fixtures.py). Assumed adapter name; confirm with Developer A.
+# Acceptance profile "findings-fixtures". Findings from fixture files in the
+# partner format (Developer A, adapters/findings/fixtures.py).
 #
 # Same shape as backend/config.yaml. The scenarios run against every
 # profile; "fake" always runs. Data paths are relative to this file.

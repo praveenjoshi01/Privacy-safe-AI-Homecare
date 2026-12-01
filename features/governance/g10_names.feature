@@ -11,10 +11,8 @@ Feature: G10 No name from the record reaches a language model
     Then no request to the language model contains the names "Hilde, Hildei, Musterfrau, Popescu"
     And the draft shows the name "Hilde" again
 
-  # Expected to fail: defect D1, reported to the Lead on 2026-12-01. The
-  # handover replaces only the client's and the reading nurse's names, so the
-  # name of the nurse who wrote the entry reaches the model.
-  @http @expected_failure @g10_handover
+  # Defect D1 (2026-12-01) made this fail; fixed at the Wave 1 merge.
+  @http @g10_handover
   Scenario: Names in approved entries do not reach the model when another nurse opens the handover
     Given the nurse "ana" has an approved entry from the dictation "Asistenta Popescu a vorbit cu doamna Musterfrau." in "ro" for visit "v-01"
     When the nurse "maria" opens the handover for client "c-01"

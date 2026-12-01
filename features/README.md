@@ -30,6 +30,8 @@ Visits: `v-01` Ana to Hilde, `v-02` Ana to Franz, `v-03` Maria to Hilde (the nex
 | `@core` | Runs directly only; there is no web endpoint for it |
 | `@expected_failure` | Not built yet, or a documented limit. The reason is written above the scenario. The test runner expects it to fail and reports it if it starts passing |
 | `@meta` | Runs other scenarios (adapter swap); not run inside itself |
+| `@postgres` | Writes to the test database `homecare_test` with plain SQL, in a schema of its own; skipped with the reason when the database is not reachable |
+| `@live` | Calls a real model; skipped unless run with `-m live` |
 | `@bo1_…`, `@g10_…` | The scenario's id, used by the mutation checks |
 
 ## Mutation checks

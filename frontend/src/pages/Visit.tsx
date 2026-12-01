@@ -69,6 +69,13 @@ export default function Visit() {
                   list.length === 0 ? (
                     <p>No entry yet.</p>
                   ) : (
+                    <>
+                    {list.filter((e) => e.status !== 'discarded').length > 1 && (
+                      <p className="notice">
+                        There are several drafts of this visit. Open each one in its own tab with
+                        "open in a new tab" and place the tabs side by side to compare them.
+                      </p>
+                    )}
                     <ul className="plain">
                       {list.map((e) => (
                         <li key={e.id}>
@@ -86,6 +93,7 @@ export default function Visit() {
                         </li>
                       ))}
                     </ul>
+                    </>
                   )
                 }
               </Waiting>

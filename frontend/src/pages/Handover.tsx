@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import * as api from '../api/client'
 import type { Handover as HandoverData } from '../api/client'
@@ -25,8 +25,13 @@ function Group({ title, items }: { title: string; items: string[] }) {
   )
 }
 
-function Sources({ ids }: { ids: string[] }) {
+function Sources({ ids, onClient }: { ids: string[]; onClient: (name: string) => void }) {
   const entries = useLoad(() => Promise.all(ids.map((id) => api.getEntry(id))), `sources-${ids.join(',')}`)
+  useEffect(() => {
+    if (entries.result.state === 'ready' && entries.result.data[0]) {
+      onClient(clientName(entries.result.data[0].client))
+    }
+  }, [entries.result, onClient])
   if (ids.length === 0) return <p className="hint">No approved entries yet. Drafts are never included.</p>
   return (
     <section aria-label="Built from">
@@ -70,7 +75,11 @@ export default function Handover() {
     async () => (await api.getVisits()).map((v) => v.client).find((c) => c.id === clientId) ?? null,
     `client-${clientId}`,
   )
-  const name = client.result.state === 'ready' && client.result.data ? clientName(client.result.data) : ''
+  const [fromEntries, setFromEntries] = useState('')
+  const name =
+    client.result.state === 'ready' && client.result.data
+      ? clientName(client.result.data)
+      : fromEntries
 
   return (
     <>
@@ -88,7 +97,7 @@ export default function Handover() {
             <Group title="What changed" items={h.changes} />
             <Group title="Still open" items={h.open_items} />
             <Group title="Watch" items={h.watch_items} />
-            <Sources ids={h.entry_ids} />
+            <Sources ids={h.entry_ids} onClient={setFromEntries} />
             <ErrorLine message={error} />
             {h.acknowledged_at ? (
               <p className="ack" role="status">

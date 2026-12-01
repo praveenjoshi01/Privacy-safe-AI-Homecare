@@ -46,7 +46,7 @@ Use a phone-width window for a second pass (browser developer tools, device tool
 ## 4. Ana edits and approves (2 minutes)
 
 1. On the draft of step 2 (Visit page → "Entries for this visit" → the draft), press **Edit**. Select the text of one sentence (triple-click) and type a new one. Press **Save changes**.
-   *Expected:* the draft comes back with your sentence. Its source now reads "Typed by the nurse", and the Romanian version is rewritten.
+   *Expected:* the draft comes back with your sentence. Open its "Sources": it now reads "Written by the nurse" with the nurse's name, and the Romanian version is rewritten.
 2. Press **Approve**, then **Yes, approve**.
    *Expected:* status "approved", "This entry is in the record and cannot be changed", no Edit or Discard button.
 3. On another draft, **Discard**, then **Yes, discard**.
@@ -69,10 +69,22 @@ Rosa Egger is ana's client. Maria is the next nurse who comes to her, so she rea
    *Expected:* after a minute or so a second draft is listed. Each draft names its model. Use "open in a new tab" on both and place the tabs side by side.
 3. A model that is not running appears in the Dictate form's model list as "(not available: not running or no key set)" and cannot be chosen. `claude-opus-5-5` is listed this way unless a key is in `.env`.
 
+## 6b. Claude as the third model (only when the app is started from the main checkout with a key; synthetic data only)
+
+Not walked by the session that wrote it. The key is in `.env` of the main checkout, so start `make demo` there. Nothing leaves the machine except the text of a synthetic dictation with names already replaced by placeholders.
+
+1. Sign in as `ana` and open **Gertrude Hofer**.
+2. In the Dictate form, open the "Model" list.
+   *Expected:* `claude-opus-5-5` is listed and selectable (without a key it reads "(not available: not running or no key set)" and is greyed out).
+3. Choose `claude-opus-5-5`, set the language to Română, type `Doamna a dormit bine. Pansamentul a fost schimbat.` and press **Create draft**.
+   *Expected:* the waiting state, then a review screen whose header says "by model claude-opus-5-5". The draft is grouped by section, with Romanian beside each German sentence.
+4. Go back to the visit. Beside this draft choose a local model in "Compare with model" and press **Compare models**.
+   *Expected:* two drafts listed, each with its model name. Open both in new tabs and compare.
+
 ## 7. The admin reads the audit log (30 seconds)
 
 1. Sign in as `admin` with `admin-demo-2026`.
-   *Expected:* the audit log, newest first, with names instead of ids. Filter "Action" by `approve`: only your approvals remain.
+   *Expected:* the audit log, newest first, with names instead of ids. Filter "Action" by `approve`: only approvals remain, including those of earlier runs, because `make seed` does not empty the audit log. Your own are at the top.
 
 ## Trying the microphone by hand
 

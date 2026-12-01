@@ -25,6 +25,7 @@ from app.ports.language_model import (
     ModelUnavailable,
 )
 
+_TYPE_WORDS = {"wound": "Wunde", "sensor": "Sensor"}
 _CONTEXT = re.compile(r"<context>\s*(.*?)\s*</context>", re.DOTALL)
 
 
@@ -83,7 +84,10 @@ class FakeLanguageModel:
             sentences.append(
                 {
                     "section": sections[min(1, len(sections) - 1)],
-                    "text": f"Befund ({finding['type']}): {json.dumps(finding['payload'])}",
+                    # German type words, so code that looks for a topic in
+                    # the text (the handover's conflict check) finds one.
+                    "text": f"Befund ({_TYPE_WORDS.get(finding['type'], finding['type'])}): "
+                    f"{json.dumps(finding['payload'])}",
                     "sources": [{"kind": "finding", "id": finding["id"]}],
                 }
             )

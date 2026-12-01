@@ -4,7 +4,7 @@
 #
 # Left empty on purpose: the Tester does not guess prices.
 claude-opus-5-5:
-  input_per_million_usd: null
-  output_per_million_usd: null
-  source: null
-  date: null
+  input_per_million_usd: 4.00
+  output_per_million_usd: 20.00
+  source: "Anthropic first-party API list price, as given in the Claude API reference bundled with Claude Code (cached 2026-11-03). Filled in by the Lead; check against the public price page before quoting."
+  date: "2026-12-01"

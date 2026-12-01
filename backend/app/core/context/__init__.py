@@ -8,7 +8,8 @@ what is left out here cannot reach the entry:
 - open tasks of the client
 - findings: those whose period ends on or after the day the client's previous
   visit started, so what the last nurse already saw is not repeated; all
-  findings when the client has no earlier visit
+  findings when the client has no earlier visit; never one whose period
+  starts after the day of this visit
 """
 
 from __future__ import annotations
@@ -35,7 +36,14 @@ def build_context(
         dictation=dictation,
         recent_entries=tuple(recent),
         open_tasks=tuple(store.list_open_tasks(client.id)),
-        findings=tuple(findings.findings_for(client.id, _since(store, visit))),
+        findings=tuple(
+            f
+            for f in findings.findings_for(client.id, _since(store, visit))
+            # Nothing from after the visit: a draft written later for an
+            # earlier visit must not see findings that did not exist then.
+            # (Tester's defect D4; added by the Lead at the Wave 4 merge.)
+            if f.period.start <= visit.started_at.date()
+        ),
     )
 
 

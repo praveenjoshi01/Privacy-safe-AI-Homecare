@@ -52,7 +52,10 @@ def check(
     source is proved. Whether the content is faithful is measured by the
     evaluation.
     """
-    valid = context.source_ids()
+    # A task is not a source for an entry: open tasks reach the next nurse
+    # through the handover, and the model is not shown them when drafting.
+    # (Tester's defect D3; added by the Lead at the Wave 4 merge.)
+    valid = {(kind, id_) for kind, id_ in context.source_ids() if kind is not SourceKind.TASK}
     if nurse_id is not None:
         valid.add((SourceKind.NURSE, nurse_id))
 

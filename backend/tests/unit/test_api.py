@@ -14,7 +14,7 @@ def client() -> TestClient:
 
 
 def _login(client: TestClient, username: str) -> dict[str, str]:
-    reply = client.post("/auth/login", json={"username": username})
+    reply = client.post("/auth/login", json={"username": username, "password": f"{username}-demo-2026"})
     assert reply.status_code == 200
     return {"Authorization": f"Bearer {reply.json()['token']}"}
 
@@ -116,3 +116,57 @@ def test_a_model_that_is_down_is_503_not_500(client):
     )
     assert reply.status_code == 503
     assert reply.json()["error"] == "ModelUnavailable"
+
+
+def test_login_checks_the_password(client):
+    wrong = client.post("/auth/login", json={"username": "ana", "password": "nope"})
+    assert wrong.status_code == 401
+    assert wrong.json() == {"error": "Unauthorized", "detail": "wrong user name or password"}
+    assert client.post("/auth/login", json={"username": "ana"}).status_code == 401
+    assert client.post("/auth/login", json={"username": "ana", "password": ""}).status_code == 401
+
+
+def test_a_made_up_token_is_refused(client):
+    reply = client.get("/visits", headers={"Authorization": "Bearer demo-n-01"})
+    assert reply.status_code == 401
+    assert reply.json()["error"] == "Unauthorized"
+
+
+def test_logout_ends_the_token(client):
+    ana = _login(client, "ana")
+    assert client.get("/me", headers=ana).status_code == 200
+    assert client.post("/auth/logout", headers=ana).status_code == 200
+    assert client.get("/me", headers=ana).status_code == 401
+
+
+def test_tokens_expire():
+    from app.api.auth import TokenStore
+
+    now = [0.0]
+    store = TokenStore(lifetime=10, clock=lambda: now[0])
+    token = store.issue("n-01")
+    assert store.user_id(token) == "n-01"
+    now[0] = 11
+    assert store.user_id(token) is None
+
+
+def test_every_error_has_the_same_shape(client):
+    ana = _login(client, "ana")
+    bad = client.post("/visits/v-01/dictation", headers=ana, json={"text": "x"})
+    assert bad.status_code == 422
+    assert bad.json()["error"] == "ValidationError"
+    assert "language" in bad.json()["detail"]
+    assert client.get("/nowhere", headers=ana).json()["error"] == "NotFound"
+    assert client.get("/audit", headers=ana).json()["error"] == "NotAllowed"
+    assert client.get("/entries/nope", headers=ana).json()["error"] == "NotFound"
+
+
+def test_audio_is_not_written_to_disk(client, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    ana = _login(client, "ana")
+    client.post(
+        "/visits/v-01/dictation/audio",
+        headers=ana,
+        files={"audio": ("note.webm", b"bytes", "audio/webm")},
+    )
+    assert list(tmp_path.iterdir()) == []

@@ -31,6 +31,19 @@ Then open http://localhost:5173. The backend answers at http://127.0.0.1:8000/he
 make test
 ```
 
+## Demo logins
+
+Synthetic users only. These passwords are for the demo; the salted hashes live in `backend/app/api/users.yaml`.
+
+| User | Role | Password |
+|---|---|---|
+| `ana` | Nurse (dictates in Romanian) | `ana-demo-2026` |
+| `maria` | Nurse (German) | `maria-demo-2026` |
+| `ruth` | Reviewer | `ruth-demo-2026` |
+| `admin` | Admin (audit log) | `admin-demo-2026` |
+
+Frontend tests: `cd frontend && pnpm test`.
+
 ## Replace a part
 
 Each outside dependency sits behind a port. To swap one, add a module under `backend/app/adapters/<folder>/` with a `build(options)` function and name it in `backend/config.yaml`. Details in [docs/CONTRACT.md](docs/CONTRACT.md).

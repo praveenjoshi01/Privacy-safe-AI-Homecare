@@ -1,0 +1,7 @@
+# Demo logins: user name to salted scrypt hash. Synthetic users only.
+# Demo passwords are listed in the README. Make a hash with app.api.auth.hash_password.
+users:
+  ana: "scrypt$+G/NwT+OQWQkadsztGLLOQ==$2hoH62zbqrdFTzp+EOeiMsnjzC2Gtm6hOJ3mMIyIeUAljgk2XTZUpyBCwfgY4j8BtVQscFr0nq3jlzHK+z9oeg=="
+  maria: "scrypt$MAxyA7gvxFHsw3SEZp2rwA==$Vk/sqBw1FPPffXET1MxUuc3d5QmchVUtFFI4IA4C5JS0KyZUfb5CtLyFn4J1C7cJH26QXX5kyBithgjaI2e2mQ=="
+  ruth: "scrypt$axYKOjkvfRgHLSQvCxPOWQ==$CJYE0SpqlqXMawTtRO5xc//CLBX9olEyzbRJQWnl6AkLRew2krmRnAA9sIbOjB+Pt1frVpzTsyi3j6TG+xSq5Q=="
+  admin: "scrypt$waOjx5VGOC5WR+h38ntHMA==$+eaqI0Epac7w+V6T/Jlhku0EJG76YpNy8udvzrd1iZwRspBYFMTWpxdLJsJ3KGPnua8JCixEBrjNQ6nCU8hStg=="

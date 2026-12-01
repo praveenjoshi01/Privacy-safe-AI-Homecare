@@ -1,10 +1,15 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 
 // The browser calls /api/...; the dev server forwards it to the backend.
 // The frontend never talks to anything but this one address.
 export default defineConfig({
   plugins: [react()],
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./src/test/setup.ts'],
+    globals: true,
+  },
   server: {
     port: 5173,
     proxy: {

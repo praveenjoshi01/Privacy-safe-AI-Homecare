@@ -9,12 +9,15 @@ parameter annotations of the route functions, which are defined inside
 
 from typing import Annotated, Any
 
-from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Header, Request, UploadFile
+from fastapi.exceptions import RequestValidationError
 from fastapi.encoders import jsonable_encoder
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.api.auth import Credentials, TokenStore
 from app.config.settings import load_settings
 from app.config.wiring import build_workflow
 from app.core.workflow import EntryView, Workflow
@@ -22,9 +25,8 @@ from app.domain.errors import DomainError, InvalidState, NotAllowed, NotFound
 from app.domain.models import EntryStatus, User
 from app.ports import ModelError, ModelUnavailable, SpeechError, SpeechUnavailable
 
-# Placeholder for real login: the token is this prefix plus the user id and
-# no password is checked. Developer C replaces this in Wave 1.
-TOKEN_PREFIX = "demo-"
+class Unauthorized(Exception):
+    """No valid token, or a wrong user name or password."""
 
 
 class LoginBody(BaseModel):
@@ -47,7 +49,13 @@ class EditBody(BaseModel):
     sentences: list[Line]
 
 
-def create_app(workflow: Workflow | None = None) -> FastAPI:
+def create_app(
+    workflow: Workflow | None = None,
+    credentials: Credentials | None = None,
+    tokens: TokenStore | None = None,
+) -> FastAPI:
+    credentials = credentials or Credentials.load()
+    tokens = tokens or TokenStore()
     settings = load_settings()
     app = FastAPI(title="Nursing documentation and handover MVP", version="0.1.0")
     app.state.workflow = workflow or build_workflow(settings)
@@ -60,6 +68,29 @@ def create_app(workflow: Workflow | None = None) -> FastAPI:
 
     def error(exc: Exception, status: int) -> JSONResponse:
         return JSONResponse({"error": type(exc).__name__, "detail": str(exc)}, status_code=status)
+
+    @app.exception_handler(Unauthorized)
+    async def unauthorized(_: Request, exc: Unauthorized) -> JSONResponse:
+        return JSONResponse(
+            {"error": "Unauthorized", "detail": str(exc)},
+            status_code=401,
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
+        detail = "; ".join(
+            f"{'.'.join(str(p) for p in e['loc'] if p != 'body')}: {e['msg']}" for e in exc.errors()
+        )
+        return JSONResponse({"error": "ValidationError", "detail": detail}, status_code=422)
+
+    @app.exception_handler(StarletteHTTPException)
+    async def http_error(_: Request, exc: StarletteHTTPException) -> JSONResponse:
+        names = {404: "NotFound", 405: "MethodNotAllowed"}
+        return JSONResponse(
+            {"error": names.get(exc.status_code, "HttpError"), "detail": str(exc.detail)},
+            status_code=exc.status_code,
+        )
 
     @app.exception_handler(DomainError)
     async def domain_error(_: Request, exc: DomainError) -> JSONResponse:
@@ -82,17 +113,22 @@ def create_app(workflow: Workflow | None = None) -> FastAPI:
     def wf() -> Workflow:
         return app.state.workflow
 
-    def current_user(
-        workflow: Annotated[Workflow, Depends(wf)],
-        authorization: Annotated[str | None, Header()] = None,
-    ) -> User:
-        token = (authorization or "").removeprefix("Bearer ").strip()
-        if not token.startswith(TOKEN_PREFIX):
-            raise HTTPException(401, "not logged in")
+    def bearer(authorization: Annotated[str | None, Header()] = None) -> str:
+        scheme, _, token = (authorization or "").partition(" ")
+        if scheme.lower() != "bearer" or not token.strip():
+            raise Unauthorized("not logged in")
+        return token.strip()
+
+    Token = Annotated[str, Depends(bearer)]
+
+    def current_user(workflow: Annotated[Workflow, Depends(wf)], token: Token) -> User:
+        user_id = tokens.user_id(token)
+        if user_id is None:
+            raise Unauthorized("not logged in")
         try:
-            return workflow.get_user(token.removeprefix(TOKEN_PREFIX))
+            return workflow.get_user(user_id)
         except NotFound:
-            raise HTTPException(401, "not logged in") from None
+            raise Unauthorized("not logged in") from None
 
     Wf = Annotated[Workflow, Depends(wf)]
     Me = Annotated[User, Depends(current_user)]
@@ -104,9 +140,14 @@ def create_app(workflow: Workflow | None = None) -> FastAPI:
     @app.post("/auth/login")
     def login(body: LoginBody, workflow: Wf) -> Any:
         user = workflow.find_user(body.username)
-        if user is None:
-            raise HTTPException(401, "unknown user")
-        return {"token": TOKEN_PREFIX + user.id, "user": jsonable_encoder(user)}
+        if user is None or not credentials.check(body.username, body.password):
+            raise Unauthorized("wrong user name or password")
+        return {"token": tokens.issue(user.id), "user": jsonable_encoder(user)}
+
+    @app.post("/auth/logout")
+    def logout(user: Me, token: Token) -> Any:
+        tokens.revoke(token)
+        return {}
 
     @app.get("/me")
     def me(user: Me) -> Any:

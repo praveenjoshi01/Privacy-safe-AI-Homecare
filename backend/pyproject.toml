@@ -21,7 +21,12 @@ dev = [
     "httpx2",
 ]
 records = []      # Developer A
-models = []       # Developer B
+models = [         # Developer B
+    "httpx>=0.27",
+    "anthropic>=0.40",
+    "mlx-whisper>=0.4",
+    "jsonschema>=4.20",
+]
 interface = []    # Developer C
 acceptance = []   # Tester
 

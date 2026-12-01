@@ -152,3 +152,12 @@ def test_maria_has_an_open_visit_on_dec_2_with_two_clients_that_ana_visits(seed)
     }
     assert len(marias & anas_clients) >= 2
     assert {"c-01", "c-09"} <= marias
+
+
+def test_every_client_has_a_gender_that_matches_the_given_name(seed):
+    from app.domain.models import Gender
+
+    assert all(c.gender in (Gender.FEMALE, Gender.MALE) for c in seed.clients)
+    female = {"Gertrude", "Elfriede", "Margarete", "Herta", "Rosa"}
+    for c in seed.clients:
+        assert (c.gender is Gender.FEMALE) == (c.given_name in female)

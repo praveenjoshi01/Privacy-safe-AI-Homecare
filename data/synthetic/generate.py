@@ -29,6 +29,11 @@ USERS = [
     {"id": "a-01", "name": "admin", "display_name": "Admin Demo", "role": "admin", "language": "de"},
 ]
 
+# Gender by given name (FHIR administrative-gender codes), so a draft says "der Klient" or "die Klientin" correctly.
+GENDER = {"Gertrude": "female", "Josef": "male", "Elfriede": "female", "Walter": "male",
+          "Margarete": "female", "Anton": "male", "Herta": "female", "Karl": "male",
+          "Rosa": "female", "Friedrich": "male"}
+
 # (given name, family name, birth date, nurse, has a wound, has a sensor)
 # Every client has at least one finding dated 2026-12-01, the day before the open
 # visit, so a draft for that visit always has fresh findings to cite.
@@ -170,7 +175,7 @@ def main() -> None:
     for index, (given, family, born, nurse, wound, sensor) in enumerate(CLIENTS, start=1):
         cid = f"{index:02d}"
         clients.append({"id": f"c-{cid}", "given_name": given, "family_name": family,
-                        "birth_date": born})
+                        "birth_date": born, "gender": GENDER[given]})
         client_findings = make_findings(cid, wound, sensor, index in SHOWCASE)
         findings += client_findings
 

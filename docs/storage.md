@@ -120,7 +120,7 @@ A Postgres audit record: `who` is a user id, `action` one of `read`, `create`, `
 
 | Our type | Resource | Notes |
 |---|---|---|
-| `Client` | `Patient` | |
+| `Client` | `Patient` | `Patient.gender` holds the client's gender: `female`, `male`, `other` or `unknown`, which are exactly FHIR's administrative-gender codes. The draft prompt needs it, because the name is masked and a model otherwise guesses (defect D5). A row stored before the field existed has no `gender` in its JSON and reads back as `unknown`; nothing is rewritten. Loading the data again (`make seed`) gives every client a gender |
 | `User` | `Practitioner` + `PractitionerRole` | login name in `identifier`, full name in `name.text`, language in `communication`, role in the `PractitionerRole` code |
 | `Visit` | `Encounter` | class `HH` (home health); status `finished` when it has an end, else `planned` |
 | `CareTask` | `Task` | open is `requested`, done is `completed` |
@@ -157,6 +157,7 @@ In short: a new mapper module and, for the version change, a one-line choice of 
 
 `data/synthetic` is built (by `generate.py`, deterministic) to give a demonstration a clear story:
 
+- Every client has a gender, taken from the given name in `generate.py` (five female, five male).
 - **c-01 Gertrude Hofer** has findings dated 2026-12-01, the day before her open visit: one reviewed (a wound) and one unreviewed (a sensor). A draft for that visit can cite one plainly and mark the other preliminary. An earlier entry already carries a preliminary sentence.
 - **c-01, c-05 Margarete Pichler and c-09 Rosa Egger** each have an unreviewed finding cited in one of their latest entries, and open tasks. After one new entry, their handover has something under "changes" (the new entry), "open items" (the open tasks) and "watch" (the preliminary sentence). A test (`test_two_clients_give_a_handover_something_to_say_under_every_heading`) keeps this true.
 - **Maria** (`n-02`) has an open visit on 2026-12-02 (14:00, `v-01-98` and `v-09-98`, no entry yet) with c-01 and c-09, who are Ana's clients, so she can open their handover from her own visit list. Ana's visits with them (`v-01-99`, `v-09-99`) are earlier that day. For Maria's visit the previous visit is Ana's of the same day, so a draft for it sees no findings since then; the story about findings is Ana's.

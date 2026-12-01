@@ -17,6 +17,9 @@ class FakeSpeechToText:
         self._text = text
         self._language = language
 
+    def available(self) -> bool:
+        return True
+
     def transcribe(self, audio: bytes, language: str | None = None) -> Transcript:
         return Transcript(self._text, language or self._language)
 

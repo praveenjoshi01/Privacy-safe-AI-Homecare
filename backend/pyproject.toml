@@ -11,11 +11,19 @@ dependencies = [
     "python-multipart>=0.0.9",
 ]
 
+# One group per lane, so that sessions working in parallel do not edit the
+# same lines. Add a dependency to your own group only. `make setup` installs
+# all groups. Heavy libraries are imported inside the adapter that needs
+# them, never at module top level, so the tests run without them.
 [dependency-groups]
 dev = [
     "pytest>=8",
     "httpx2",
 ]
+records = []      # Developer A
+models = []       # Developer B
+interface = []    # Developer C
+acceptance = []   # Tester
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

@@ -1,6 +1,10 @@
-"""HTTP API. Wave 0 skeleton that follows docs/CONTRACT.md; Developer C owns it.
+"""HTTP API. Skeleton that follows docs/CONTRACT.md; Developer C owns it.
 
 It calls `Workflow` and nothing else from the core.
+
+Note: no `from __future__ import annotations` here. FastAPI has to read the
+parameter annotations of the route functions, which are defined inside
+`create_app`, at runtime.
 """
 
 from typing import Annotated, Any
@@ -13,12 +17,13 @@ from pydantic import BaseModel
 
 from app.config.settings import load_settings
 from app.config.wiring import build_workflow
-from app.core.workflow import DraftResult, Workflow
+from app.core.workflow import EntryView, Workflow
 from app.domain.errors import DomainError, InvalidState, NotAllowed, NotFound
-from app.domain.models import User
+from app.domain.models import EntryStatus, User
+from app.ports import ModelError, ModelUnavailable, SpeechError, SpeechUnavailable
 
-# Wave 0 placeholder for real login: the token is this prefix plus the user id.
-# No password is checked. Developer C replaces this in Wave 1.
+# Placeholder for real login: the token is this prefix plus the user id and
+# no password is checked. Developer C replaces this in Wave 1.
 TOKEN_PREFIX = "demo-"
 
 
@@ -53,16 +58,26 @@ def create_app(workflow: Workflow | None = None) -> FastAPI:
         allow_headers=["*"],
     )
 
+    def error(exc: Exception, status: int) -> JSONResponse:
+        return JSONResponse({"error": type(exc).__name__, "detail": str(exc)}, status_code=status)
+
     @app.exception_handler(DomainError)
     async def domain_error(_: Request, exc: DomainError) -> JSONResponse:
-        status = 400
         if isinstance(exc, NotFound):
-            status = 404
-        elif isinstance(exc, NotAllowed):
-            status = 403
-        elif isinstance(exc, InvalidState):
-            status = 409
-        return JSONResponse({"error": type(exc).__name__, "detail": str(exc)}, status_code=status)
+            return error(exc, 404)
+        if isinstance(exc, NotAllowed):
+            return error(exc, 403)
+        if isinstance(exc, InvalidState):
+            return error(exc, 409)
+        return error(exc, 400)
+
+    @app.exception_handler(ModelError)
+    async def model_error(_: Request, exc: ModelError) -> JSONResponse:
+        return error(exc, 503 if isinstance(exc, ModelUnavailable) else 502)
+
+    @app.exception_handler(SpeechError)
+    async def speech_error(_: Request, exc: SpeechError) -> JSONResponse:
+        return error(exc, 503 if isinstance(exc, SpeechUnavailable) else 422)
 
     def wf() -> Workflow:
         return app.state.workflow
@@ -99,11 +114,15 @@ def create_app(workflow: Workflow | None = None) -> FastAPI:
 
     @app.get("/models")
     def models(workflow: Wf, user: Me) -> Any:
-        return {"models": sorted(workflow.models), "default": workflow.default_model}
+        return {"models": workflow.model_list(), "default": workflow.default_model}
 
     @app.get("/languages")
     def languages(user: Me) -> Any:
         return {"languages": settings.languages}
+
+    @app.get("/template")
+    def template(workflow: Wf, user: Me) -> Any:
+        return {"sections": workflow.sections}
 
     @app.get("/visits")
     def visits(workflow: Wf, user: Me) -> Any:
@@ -115,7 +134,7 @@ def create_app(workflow: Workflow | None = None) -> FastAPI:
 
     @app.post("/visits/{visit_id}/dictation", status_code=201)
     def dictation(visit_id: str, body: DictationBody, workflow: Wf, user: Me) -> Any:
-        return _draft(workflow.draft_from_text(user, visit_id, body.text, body.language, body.model))
+        return _view(workflow.draft_from_text(user, visit_id, body.text, body.language, body.model))
 
     @app.post("/visits/{visit_id}/dictation/audio", status_code=201)
     async def dictation_audio(
@@ -126,26 +145,33 @@ def create_app(workflow: Workflow | None = None) -> FastAPI:
         language: Annotated[str | None, Form()] = None,
         model: Annotated[str | None, Form()] = None,
     ) -> Any:
-        # The audio is held in memory for the call and never written to disk.
+        # Decision G7: the audio lives in memory for this call only.
+        # Nothing here writes it to disk.
         data = await audio.read()
-        return _draft(workflow.draft_from_audio(user, visit_id, data, language, model))
+        return _view(workflow.draft_from_audio(user, visit_id, data, language, model))
+
+    @app.get("/entries")
+    def entries(
+        workflow: Wf, user: Me, visit_id: str | None = None, status: EntryStatus | None = None
+    ) -> Any:
+        return jsonable_encoder(workflow.entries_for(user, visit_id, status))
 
     @app.get("/entries/{entry_id}")
     def get_entry(entry_id: str, workflow: Wf, user: Me) -> Any:
-        return jsonable_encoder(workflow.get_entry(user, entry_id))
+        return _view(workflow.get_entry(user, entry_id))
 
     @app.patch("/entries/{entry_id}")
     def edit_entry(entry_id: str, body: EditBody, workflow: Wf, user: Me) -> Any:
         lines = [(line.section, line.text) for line in body.sentences]
-        return jsonable_encoder(workflow.edit_entry(user, entry_id, lines))
+        return _view(workflow.edit_entry(user, entry_id, lines))
 
     @app.post("/entries/{entry_id}/approve")
     def approve_entry(entry_id: str, workflow: Wf, user: Me) -> Any:
-        return jsonable_encoder(workflow.approve_entry(user, entry_id))
+        return _view(workflow.approve_entry(user, entry_id))
 
     @app.post("/entries/{entry_id}/discard")
     def discard_entry(entry_id: str, workflow: Wf, user: Me) -> Any:
-        return jsonable_encoder(workflow.discard_entry(user, entry_id))
+        return _view(workflow.discard_entry(user, entry_id))
 
     @app.get("/clients/{client_id}/handover")
     def handover(client_id: str, workflow: Wf, user: Me) -> Any:
@@ -162,12 +188,15 @@ def create_app(workflow: Workflow | None = None) -> FastAPI:
     return app
 
 
-def _draft(result: DraftResult) -> Any:
+def _view(view: EntryView) -> Any:
+    """An entry as every entry endpoint returns it. Model call details stay inside."""
     return {
-        "entry": jsonable_encoder(result.entry),
+        "entry": jsonable_encoder(view.entry),
+        "client": jsonable_encoder(view.client),
+        "sources": jsonable_encoder(view.sources),
         "rejected": [
             {"text": r.sentence.text, "section": r.sentence.section, "reason": r.reason}
-            for r in result.rejected
+            for r in view.rejected
         ],
     }
 

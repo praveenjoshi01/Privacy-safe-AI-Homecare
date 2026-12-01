@@ -1,8 +1,14 @@
 """A stand-in language model with predictable replies.
 
 It reads the JSON block between <context> tags in the prompt and answers
-by rule, so tests can assert on exact output. `extra_draft_sentences`
-lets a test plant sentences, e.g. one with no valid source.
+by rule, so tests can assert on exact output.
+
+Hooks for tests:
+- `extra_draft_sentences`: sentences added to every draft, e.g. one with
+  no valid source.
+- `fail_back_translation`: return one line too few, as a real model might.
+- `is_available`: flip to False to act like a model that is down.
+- `requests`: everything the model was sent.
 """
 
 from __future__ import annotations
@@ -11,7 +17,13 @@ import json
 import re
 from typing import Any
 
-from app.ports.language_model import ModelError, ModelRequest
+from app.ports.language_model import (
+    CallInfo,
+    ModelError,
+    ModelReply,
+    ModelRequest,
+    ModelUnavailable,
+)
 
 _CONTEXT = re.compile(r"<context>\s*(.*?)\s*</context>", re.DOTALL)
 
@@ -22,20 +34,33 @@ class FakeLanguageModel:
     ) -> None:
         self.name = name
         self.extra_draft_sentences = list(extra_draft_sentences or [])
-        self.requests: list[ModelRequest] = []  # what the model was sent, for tests
+        self.fail_back_translation = False
+        self.is_available = True
+        self.requests: list[ModelRequest] = []
 
-    def generate(self, request: ModelRequest) -> dict[str, Any]:
+    def available(self) -> bool:
+        return self.is_available
+
+    def generate(self, request: ModelRequest) -> ModelReply:
+        if not self.is_available:
+            raise ModelUnavailable(f"model '{self.name}' is not available")
         self.requests.append(request)
         match = _CONTEXT.search(request.prompt)
         if match is None:
             raise ModelError("no <context> block in the prompt")
-        data = json.loads(match.group(1))
-        title = request.schema.get("title")
+        data = self._answer(request.schema.get("title"), json.loads(match.group(1)))
+        return ModelReply(
+            data=data,
+            info=CallInfo(model=self.name, raw_text=json.dumps(data, ensure_ascii=False)),
+        )
+
+    def _answer(self, title: str | None, data: dict[str, Any]) -> dict[str, Any]:
         if title == "Draft":
             return self._draft(data)
         if title == "BackTranslation":
             language = data["target_language"]
-            return {"sentences": [f"({language}) {s}" for s in data["sentences"]]}
+            lines = [f"({language}) {s}" for s in data["sentences"]]
+            return {"sentences": lines[:-1] if self.fail_back_translation else lines}
         if title == "Handover":
             return self._handover(data)
         raise ModelError(f"the fake model does not know the schema '{title}'")

@@ -1,0 +1,23 @@
+{
+  "_about": "Small fixed data set for tests and scenarios. All people are invented. Ids here are relied on by tests; add to it, do not renumber.",
+  "users": [
+    { "id": "n-01", "name": "ana", "display_name": "Ana Popescu", "role": "nurse", "language": "ro" },
+    { "id": "n-02", "name": "maria", "display_name": "Maria Huber", "role": "nurse", "language": "de" },
+    { "id": "r-01", "name": "ruth", "display_name": "Ruth Steiner", "role": "reviewer", "language": "de" },
+    { "id": "a-01", "name": "admin", "display_name": "Admin Demo", "role": "admin", "language": "de" }
+  ],
+  "clients": [
+    { "id": "c-01", "given_name": "Hilde", "family_name": "Musterfrau", "birth_date": "1941-03-14" },
+    { "id": "c-02", "given_name": "Franz", "family_name": "Beispiel", "birth_date": "1938-09-02" }
+  ],
+  "visits": [
+    { "id": "v-01", "client_id": "c-01", "nurse_id": "n-01", "started_at": "2026-12-01T08:30:00+00:00" },
+    { "id": "v-02", "client_id": "c-02", "nurse_id": "n-01", "started_at": "2026-12-01T10:00:00+00:00" },
+    { "id": "v-03", "client_id": "c-01", "nurse_id": "n-02", "started_at": "2026-12-02T08:30:00+00:00" }
+  ],
+  "tasks": [
+    { "id": "t-01", "client_id": "c-01", "description": "Hausarzt wegen Schlafmedikation kontaktieren" },
+    { "id": "t-02", "client_id": "c-02", "description": "Rezept für Verbandsmaterial abholen" }
+  ],
+  "entries": []
+}

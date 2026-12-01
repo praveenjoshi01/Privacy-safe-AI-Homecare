@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getHealth, type Health } from './api/client'
+import { getHealth, type Availability, type Health } from './api/client'
 import './App.css'
 
 // Wave 0 shell: proves the interface reaches the backend.
@@ -40,10 +40,10 @@ export default function App() {
             <table>
               <caption>Adapter behind each port</caption>
               <tbody>
-                <Row port="Speech to text" value={state.health.adapters.speech} />
+                <Row port="Speech to text" value={shown(state.health.adapters.speech)} />
                 <Row
                   port="Language models"
-                  value={state.health.adapters.language_models.join(', ')}
+                  value={state.health.adapters.language_models.map(shown).join(', ')}
                 />
                 <Row port="Default model" value={state.health.adapters.default_language_model} />
                 <Row port="Record store" value={state.health.adapters.records} />
@@ -56,6 +56,10 @@ export default function App() {
       </section>
     </main>
   )
+}
+
+function shown(adapter: Availability) {
+  return adapter.available ? adapter.name : `${adapter.name} (not available)`
 }
 
 function Row({ port, value }: { port: string; value: string }) {

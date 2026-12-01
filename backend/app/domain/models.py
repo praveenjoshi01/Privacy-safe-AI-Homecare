@@ -1,5 +1,8 @@
 """Plain data types used by the core.
 
+Every datetime carries a timezone. Ids match [A-Za-z0-9.-]{1,64}, so they
+are valid FHIR ids as they are.
+
 Standard library only. No FHIR, no database, no web framework. The
 RecordStore adapter converts these to and from its storage format.
 """
@@ -58,9 +61,14 @@ class SourceKind(StrEnum):
 @dataclass(frozen=True)
 class User:
     id: str
-    name: str
+    name: str  # login name
     role: Role
-    language: str = "de"  # the language this person dictates and reads in
+    language: str = "de"  # the language this person usually dictates and reads in
+    display_name: str = ""  # full name as shown to people; used for masking
+
+    @property
+    def shown_name(self) -> str:
+        return self.display_name or self.name
 
 
 @dataclass(frozen=True)
@@ -163,7 +171,8 @@ class Entry:
     sentences: tuple[Sentence, ...]
     created_at: datetime
     language: str = "de"
-    transcript: str = ""
+    dictation_id: str = ""  # the id sentences cite as their dictation source
+    transcript: str = ""  # the dictation text, in the spoken language
     transcript_language: str = "de"
     back_translation: tuple[str, ...] = ()  # one item per sentence, same order
     back_translation_language: str | None = None

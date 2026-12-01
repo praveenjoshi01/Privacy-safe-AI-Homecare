@@ -19,7 +19,7 @@ db-create:
 
 # Install everything once.
 setup:
-	cd backend && uv sync
+	cd backend && uv sync --all-groups
 	cd frontend && pnpm install
 
 # Start backend and frontend together. Ctrl-C stops both.

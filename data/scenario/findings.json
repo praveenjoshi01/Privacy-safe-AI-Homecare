@@ -1,0 +1,22 @@
+[
+  {
+    "id": "f-001",
+    "type": "sensor",
+    "client_id": "c-01",
+    "period": { "start": "2026-11-28", "end": "2026-11-30" },
+    "payload": { "measure": "night_time_activity", "change_percent": 40, "direction": "up" },
+    "confidence": "medium",
+    "review": { "status": "unreviewed", "by": null, "on": null },
+    "source": { "system": "sensor_fixture", "record_id": "s-118" }
+  },
+  {
+    "id": "f-002",
+    "type": "wound",
+    "client_id": "c-01",
+    "period": { "start": "2026-11-29", "end": "2026-11-29" },
+    "payload": { "location": "left_heel", "measure": "area_cm2", "value": 4.2, "previous_value": 5.0 },
+    "confidence": "high",
+    "review": { "status": "reviewed", "by": "r-01", "on": "2026-11-29" },
+    "source": { "system": "wound_fixture", "record_id": "w-042" }
+  }
+]

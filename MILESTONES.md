@@ -10,7 +10,7 @@ Last updated: 2026-12-01
 |---|---|---|---|
 | M0 | Spec agreed | done | [ ] |
 | M1 | Skeleton runs | done | [ ] |
-| W1 | Wave 1 contract check | in progress | |
+| W1 | Wave 1 contract check | done: contract frozen at version 1 | |
 | M2 | Data in place | not started | [ ] |
 | M3 | Models wired | not started | [ ] |
 | M4 | Draft loop works | not started | [ ] |
@@ -82,7 +82,7 @@ Done when: a dictated sample in a non-German language produces a sourced German 
 - [ ] Edit, approve, discard
 - [ ] Database refuses an entry without an approver
 - [ ] Audit log records read, create, edit, approve
-- [ ] Audio deleted after approve or discard
+- [ ] Audio never written to disk: none exists after a draft, an approval or a discard
 - [ ] Login with nurse, reviewer, admin roles
 
 Done when: a nurse can go from dictation to an approved entry in the browser, and an attempt to write an unapproved entry straight to the record fails.

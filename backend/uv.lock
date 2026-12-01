@@ -106,10 +106,14 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
+acceptance = []
 dev = [
     { name = "httpx2" },
     { name = "pytest", specifier = ">=8" },
 ]
+interface = []
+models = []
+records = []
 
 [[package]]
 name = "httpcore2"

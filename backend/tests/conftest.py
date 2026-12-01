@@ -27,5 +27,5 @@ def workflow(model: FakeLanguageModel) -> Workflow:
         findings=FakeFindingSource(),
         audit=FakeAuditLog(),
         sections=SECTIONS,
-        languages=["de", "ro"],
+        languages=["de", "ro", "hu"],
     )

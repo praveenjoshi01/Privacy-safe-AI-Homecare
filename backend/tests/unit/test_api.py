@@ -25,7 +25,8 @@ def test_health_names_the_adapters(client):
     body = reply.json()
     assert body["status"] == "ok"
     assert body["adapters"]["records"] == "fake"
-    assert body["adapters"]["language_models"] == ["fake"]
+    assert body["adapters"]["language_models"] == [{"name": "fake", "available": True}]
+    assert body["adapters"]["speech"] == {"name": "fake", "available": True}
 
 
 def test_everything_else_needs_a_login(client):
@@ -50,9 +51,18 @@ def test_dictate_approve_handover_over_http(client):
         json={"text": "Doamna a dormit prost.", "language": "ro"},
     )
     assert draft.status_code == 201
-    entry = draft.json()["entry"]
+    body = draft.json()
+    entry = body["entry"]
     assert entry["status"] == "draft"
     assert entry["sentences"][0]["sources"][0]["kind"] == "dictation"
+    assert body["client"]["family_name"] == "Musterfrau"
+    assert {s["kind"] for s in body["sources"]} == {"dictation", "finding"}
+    assert body["rejected"] == []
+
+    # The nurse finds the draft again from the visit.
+    mine = client.get("/entries", headers=ana, params={"visit_id": "v-01"}).json()
+    assert [e["id"] for e in mine] == [entry["id"]]
+    assert client.get("/visits", headers=ana).json()[0]["entries"][0]["status"] == "draft"
 
     # Another nurse cannot see or approve the draft.
     assert client.get(f"/entries/{entry['id']}", headers=maria).status_code == 403
@@ -60,7 +70,7 @@ def test_dictate_approve_handover_over_http(client):
 
     approved = client.post(f"/entries/{entry['id']}/approve", headers=ana)
     assert approved.status_code == 200
-    assert approved.json()["approved_by"] == "n-01"
+    assert approved.json()["entry"]["approved_by"] == "n-01"
 
     # Approving twice is a conflict, not a second approval.
     assert client.post(f"/entries/{entry['id']}/approve", headers=ana).status_code == 409
@@ -91,3 +101,18 @@ def test_unknown_ids_are_404(client):
     ana = _login(client, "ana")
     assert client.get("/entries/nope", headers=ana).status_code == 404
     assert client.get("/visits/nope/context", headers=ana).status_code == 404
+
+
+def test_models_report_availability(client):
+    reply = client.get("/models", headers=_login(client, "ana")).json()
+    assert reply == {"models": [{"name": "fake", "available": True}], "default": "fake"}
+
+
+def test_a_model_that_is_down_is_503_not_500(client):
+    ana = _login(client, "ana")
+    client.app.state.workflow.models["fake"].is_available = False
+    reply = client.post(
+        "/visits/v-01/dictation", headers=ana, json={"text": "Bine.", "language": "ro"}
+    )
+    assert reply.status_code == 503
+    assert reply.json()["error"] == "ModelUnavailable"

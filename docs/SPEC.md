@@ -98,7 +98,7 @@ The life of one entry, which is where the approval rule sits:
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Dictated: nurse speaks or types
+    [*] --> Dictated: nurse speaks or types, audio dropped after transcription (G7)
     Dictated --> Drafted: model writes German draft
     Drafted --> Rejected: a sentence has no valid source
     Rejected --> Drafted: redraft
@@ -106,9 +106,9 @@ stateDiagram-v2
     InReview --> InReview: nurse edits
     InReview --> Approved: nurse approves (G5)
     InReview --> Discarded: nurse discards
-    Approved --> InRecord: stored as final, audio deleted (G7)
+    Approved --> InRecord: stored as final
     InRecord --> InHandover: included in next handover
-    Discarded --> [*]: audio deleted
+    Discarded --> [*]
     InHandover --> [*]
 ```
 
@@ -266,12 +266,12 @@ These are the decisions the build will follow. Items marked "needs sign-off" are
 | G4 | Sending real data to any hosted model requires: a data processing agreement, agreed retention terms, placeholder names in the text, and written approval | Needs sign-off |
 | G5 | Nothing enters the record without a named nurse's approval. The database enforces this, not the screen | Decided |
 | G6 | Unreviewed findings are shown as preliminary in a draft, or left out | Decided |
-| G7 | Audio is deleted once the entry is approved or discarded. The transcript is kept with the entry as its source | Needs sign-off |
+| G7 | Audio is never stored. It is held in memory while it is transcribed and then dropped. The transcript is kept with the entry as its source. (Changed 2026-12-01 after the contract check: stricter than the first draft, which kept audio until approval) | Needs sign-off |
 | G8 | Every read, create, edit and approval is written to the audit log with who, what, when | Decided |
 | G9 | Application logs contain IDs and timings only, never dictation or entry text | Decided |
-| G10 | Names are replaced with placeholders before text reaches any model, local or hosted, so the same pipeline is ready for real data | Decided |
+| G10 | Names known to the record (client, nurse) are replaced with placeholders before text reaches any model, local or hosted. Names of other people mentioned in a dictation are not recognised yet; see the open points | Decided, with a known limit |
 | G11 | The API key lives in a local `.env` file that is never committed. The app runs without it, with Claude switched off | Decided |
-| G12 | Roles: nurse (write, approve own entries), reviewer (mark findings reviewed), admin (read audit log). No role can edit an approved entry; corrections are new entries | Needs sign-off |
+| G12 | Roles: nurse (write and approve own entries, read approved entries and handovers), reviewer (read approved entries; the review of a finding happens in the partner's system and arrives with the finding), admin (read the audit log only). No role can edit an approved entry; corrections are new entries | Needs sign-off |
 
 ## 6. Rules that do not bend
 
@@ -287,5 +287,6 @@ These are the decisions the build will follow. Items marked "needs sign-off" are
 | Which languages to support first | Care provider partners | Nothing. Defaults until then: German, Romanian, Slovak, Hungarian, Bosnian/Croatian/Serbian, kept in a data file |
 | Entry template: sections and wording | Care provider partners | Nothing. A placeholder template in a data file is used until then |
 | Sign-off on G4, G7, G12 | Data protection lead | Any real data. Not the MVP |
+| Recognising names of third parties in a dictation (relatives, doctors) so they are also replaced | Lead, with the data protection lead | Any real data. Not the MVP |
 | Claude API key in `.env` | Project owner | Evaluation of the third model only |
 | Nursing expert time for scoring | Project lead | Final evaluation report |

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from app.adapters import fake_data
+from app.adapters.common import seed_from_options
 from app.domain.errors import ApprovalRequired, InvalidState, NotFound
 from app.domain.models import (
     CareTask,
@@ -16,17 +16,19 @@ from app.domain.models import (
     User,
     Visit,
 )
+from app.domain.seed import SeedData
 
 
 class FakeRecordStore:
     name = "fake"
 
-    def __init__(self) -> None:
-        self._users = {u.id: u for u in fake_data.USERS}
-        self._clients = {c.id: c for c in fake_data.CLIENTS}
-        self._visits = {v.id: v for v in fake_data.VISITS}
-        self._tasks = {t.id: t for t in fake_data.TASKS}
-        self._entries: dict[str, Entry] = {}
+    def __init__(self, seed: SeedData | None = None) -> None:
+        seed = seed if seed is not None else seed_from_options({})
+        self._users = {u.id: u for u in seed.users}
+        self._clients = {c.id: c for c in seed.clients}
+        self._visits = {v.id: v for v in seed.visits}
+        self._tasks = {t.id: t for t in seed.tasks}
+        self._entries: dict[str, Entry] = {e.id: e for e in seed.entries}
         self._handovers: dict[str, Handover] = {}
 
     def get_user(self, user_id: str) -> User:
@@ -45,6 +47,13 @@ class FakeRecordStore:
         visits = [v for v in self._visits.values() if v.nurse_id == nurse_id]
         return sorted(visits, key=lambda v: v.started_at)
 
+    def list_visits_for_client(self, client_id: str) -> list[Visit]:
+        visits = [v for v in self._visits.values() if v.client_id == client_id]
+        return sorted(visits, key=lambda v: v.started_at)
+
+    def get_task(self, task_id: str) -> CareTask:
+        return _get(self._tasks, task_id, "task")
+
     def list_open_tasks(self, client_id: str) -> list[CareTask]:
         return [
             t
@@ -56,12 +65,14 @@ class FakeRecordStore:
         return _get(self._entries, entry_id, "entry")
 
     def list_entries(self, client_id: str, status: EntryStatus | None = None) -> list[Entry]:
-        entries = [
+        return _newest_first(
             e
             for e in self._entries.values()
             if e.client_id == client_id and (status is None or e.status is status)
-        ]
-        return sorted(entries, key=lambda e: e.approved_at or e.created_at, reverse=True)
+        )
+
+    def list_entries_for_visit(self, visit_id: str) -> list[Entry]:
+        return _newest_first(e for e in self._entries.values() if e.visit_id == visit_id)
 
     def save_entry(self, entry: Entry) -> None:
         existing = self._entries.get(entry.id)
@@ -87,6 +98,10 @@ class FakeRecordStore:
         self._handovers[handover.id] = handover
 
 
+def _newest_first(entries: Any) -> list[Entry]:
+    return sorted(entries, key=lambda e: e.approved_at or e.created_at, reverse=True)
+
+
 def _get(table: dict[str, Any], key: str, kind: str) -> Any:
     try:
         return table[key]
@@ -95,4 +110,4 @@ def _get(table: dict[str, Any], key: str, kind: str) -> Any:
 
 
 def build(options: dict[str, Any]) -> FakeRecordStore:
-    return FakeRecordStore()
+    return FakeRecordStore(seed_from_options(options))

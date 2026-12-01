@@ -8,11 +8,24 @@ that must stay: input goes to the model as a JSON block between
 from __future__ import annotations
 
 import json
+from dataclasses import dataclass
 from typing import Any
 
 from app.core.placeholders import Masker
 from app.domain.models import Context, Sentence, SourceKind, SourceRef
-from app.ports import LanguageModel, ModelRequest
+from app.ports import CallInfo, LanguageModel, ModelRequest
+
+
+@dataclass(frozen=True)
+class Drafted:
+    sentences: tuple[Sentence, ...]  # NOT yet checked for sources
+    call: CallInfo
+
+
+@dataclass(frozen=True)
+class Translated:
+    lines: tuple[str, ...]  # one per sentence; empty when it did not line up
+    call: CallInfo | None  # None when there was nothing to translate
 
 DRAFT_SCHEMA: dict[str, Any] = {
     "title": "Draft",
@@ -103,29 +116,34 @@ def context_to_data(context: Context, sections: list[str]) -> dict[str, Any]:
 
 def draft_sentences(
     context: Context, model: LanguageModel, sections: list[str], masker: Masker
-) -> tuple[Sentence, ...]:
+) -> Drafted:
     """Ask the model for a draft. The result is NOT yet checked for sources."""
     prompt = (
         "Write the entry for this visit. Put each sentence in one of the given sections.\n"
         + masker.mask(wrap_context(context_to_data(context, sections)))
     )
     reply = model.generate(ModelRequest(system=DRAFT_SYSTEM, prompt=prompt, schema=DRAFT_SCHEMA))
-    return tuple(
+    sentences = tuple(
         Sentence(
             section=str(item.get("section", "")),
             text=masker.unmask(str(item.get("text", ""))),
             sources=tuple(_source_refs(item.get("sources", []))),
         )
-        for item in reply.get("sentences", [])
+        for item in reply.data.get("sentences", [])
     )
+    return Drafted(sentences, reply.info)
 
 
 def back_translate(
     sentences: tuple[Sentence, ...], language: str, model: LanguageModel, masker: Masker
-) -> tuple[str, ...]:
-    """One translated sentence per draft sentence. Empty when it does not line up."""
+) -> Translated:
+    """One translated sentence per draft sentence, in the same order.
+
+    When the model returns a different number of lines the result is empty,
+    and the entry cannot be approved until a translation lines up.
+    """
     if not sentences:
-        return ()
+        return Translated((), None)
     data = {"target_language": language, "sentences": [s.text for s in sentences]}
     prompt = f"Translate each sentence into the language '{language}'.\n" + masker.mask(
         wrap_context(data)
@@ -133,8 +151,8 @@ def back_translate(
     reply = model.generate(
         ModelRequest(system=BACK_TRANSLATION_SYSTEM, prompt=prompt, schema=BACK_TRANSLATION_SCHEMA)
     )
-    translated = tuple(masker.unmask(str(t)) for t in reply.get("sentences", []))
-    return translated if len(translated) == len(sentences) else ()
+    lines = tuple(masker.unmask(str(t)) for t in reply.data.get("sentences", []))
+    return Translated(lines if len(lines) == len(sentences) else (), reply.info)
 
 
 def _source_refs(items: list[dict[str, Any]]) -> list[SourceRef]:

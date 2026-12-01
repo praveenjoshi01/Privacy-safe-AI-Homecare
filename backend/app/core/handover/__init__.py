@@ -69,7 +69,7 @@ def build_handover(
     prompt = "Write the handover for the next nurse.\n" + masker.mask(wrap_context(data))
     reply = model.generate(
         ModelRequest(system=HANDOVER_SYSTEM, prompt=prompt, schema=HANDOVER_SCHEMA)
-    )
+    ).data
     handover = Handover(
         id=handover_id,
         client_id=client_id,

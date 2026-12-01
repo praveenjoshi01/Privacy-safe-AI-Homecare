@@ -3,11 +3,13 @@
 
 const BASE = '/api'
 
+export type Availability = { name: string; available: boolean }
+
 export type Health = {
   status: string
   adapters: {
-    speech: string
-    language_models: string[]
+    speech: Availability
+    language_models: Availability[]
     default_language_model: string
     records: string
     findings: string

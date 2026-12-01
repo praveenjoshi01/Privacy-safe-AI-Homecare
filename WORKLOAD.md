@@ -38,10 +38,10 @@ Two sessions never write the same files. If a session needs a change in someone 
 
 | Area | Owner |
 |---|---|
-| `backend/app/domain/`, `backend/app/ports/`, `backend/app/config/`, `backend/app/core/workflow.py`, `backend/app/core/placeholders/`, every `fake.py` adapter and `adapters/fake_data.py`, `backend/tests/thin_path/`, `data/languages.yaml`, `data/templates/`, `docs/`, root files | Lead |
+| `backend/app/domain/`, `backend/app/ports/`, `backend/app/config/`, `backend/app/core/workflow.py`, `backend/app/core/placeholders/`, `backend/app/domain/seed.py`, every `fake.py` adapter and `adapters/common.py`, `backend/tests/thin_path/`, `data/languages.yaml`, `data/templates/`, `data/scenario/`, `docs/`, root files | Lead |
 | `backend/app/adapters/records/`, `adapters/audit/`, `adapters/findings/`, `backend/app/core/review/`, `core/context/`, `data/synthetic/` | Developer A |
 | `backend/app/adapters/speech/`, `adapters/llm/`, `backend/app/core/drafting/`, `core/source_check/`, `core/handover/` | Developer B |
-| `backend/app/api/` (including audio upload, storage and deletion), `frontend/` | Developer C |
+| `backend/app/api/` (including login and audio upload), `frontend/` | Developer C |
 | `features/` (business scenarios), `backend/tests/acceptance/`, `evaluation/` | Tester |
 | `backend/tests/unit/<area>/` | Whoever owns that area |
 
@@ -119,7 +119,7 @@ Gate: Tester confirms M2 and M3. Lead merges the four branches and checks the co
 |---|---|---|---|
 | A | Collect context from stored records and findings; review logic: hold draft, edit, approve, discard; database refuses an entry without an approver; audit adapter | BO2, BO4 | A direct write of an unapproved entry fails; each action appears in the audit log; context for a visit contains its recent entries, open tasks and findings |
 | B | German draft with sources, using the Lead's placeholder step; source check; back-translation | BO1, BO3, BO5 | A dictation in another language gives a sourced German draft and a back-translation; a planted invented sentence is rejected (M4) |
-| C | Connect the screens to the real logic: audio upload, draft, review, approve; audio deleted on approve or discard | BO1, BO2, BO3 | A nurse goes from dictation to an approved entry in the browser, and the audio file is gone afterwards (M5) |
+| C | Connect the screens to the real logic: audio upload, draft, review, approve. Audio is never written to disk | BO1, BO2, BO3 | A nurse goes from dictation to an approved entry in the browser, and no audio file exists anywhere afterwards (M5) |
 | Tester | Check Wave 1 results independently; switch on scenarios BO1 to BO5 as they become possible; write the model comparison test set | BO7 | Test set exists; defects from Wave 1 are reported to the Lead |
 
 Order inside the wave: C's connection work needs A's review logic and B's drafting. C starts on audio upload against the fakes and switches to the real parts as A and B land them. The Lead merges A and B first, then C.
@@ -157,6 +157,7 @@ Gate: scenario BO6 passes. M6 is met.
 | Questions | A session that is blocked asks the Lead. The Lead answers from the spec, or brings the question to the owner |
 | Synthetic data only | No session loads real client data. The Claude API key is never given to a session; the owner puts it in `.env` |
 | Spec changes | Made in the spec first by the Lead, then announced |
+| Dependencies | One dependency group per lane in `backend/pyproject.toml`. Sessions do not commit the lock file; the Lead rebuilds it at each merge |
 | Live model runs | Everyday tests use saved model replies, so they are fast and need no model running. Runs against a live model are marked as such and only one session does them at a time: Developer B in Waves 1 and 2, the Tester in Waves 3 and 4 |
 
 ## 6. What the owner gets from the Lead
@@ -175,7 +176,7 @@ Each risk from the first draft is now handled by a change in the plan above. The
 | Risk | What the plan now does | Where | What remains |
 |---|---|---|---|
 | Ports turn out wrong after Wave 0 | The Lead proves the ports with a thin end-to-end path, and every session checks its lane's contract before the freeze | Wave 0, start of Wave 1 | A late change is still possible; it goes through the Lead |
-| Developer B overloaded in Wave 2 | Three steps moved off B: placeholder names to the Lead (built in Wave 1), context to A, audio deletion to C | Section 3, Waves 1 and 2 | None expected; A's Wave 2 is now the fullest lane and is watched at the gate |
+| Developer B overloaded in Wave 2 | Three steps moved off B: placeholder names to the Lead (done in Wave 0), context to A, audio handling to C | Section 3, Waves 1 and 2 | None expected; A's Wave 2 is now the fullest lane and is watched at the gate |
 | No Claude API key yet | The adapter is tested on saved replies, so the build never waits. The key has a deadline: start of Wave 3. Without it the comparison runs on two models and the report says so | Wave 1 gate, Section 8 | The third model's results depend on the owner supplying the key |
 | Languages and entry template still open | Defaults are set now and stored as data files, so the partners' answer is a file change and a rerun, not a rebuild | Wave 0, Section 8 | Results on the defaults may shift once the real template arrives |
 | Local models slow when several sessions use them | Everyday tests use saved replies; live runs belong to one session at a time; the comparison runs one model at a time in the background | Section 5 | The comparison still takes as long as the models take |

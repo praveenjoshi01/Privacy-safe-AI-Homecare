@@ -22,7 +22,7 @@ def main() -> None:
     parser.add_argument("--dsn-env", default="DATABASE_URL")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(name)s: %(message)s")
-    postgres_fhir_r4.build({"seed": args.seed, "dsn_env": args.dsn_env, "reset": True})
+    postgres_fhir_r4.build({"seed": args.seed, "dsn_env": args.dsn_env, "reset": True, "force_reset": True})
     print(f"Loaded {args.seed} into Postgres.")
 
 

@@ -30,6 +30,8 @@ USERS = [
 ]
 
 # (given name, family name, birth date, nurse, has a wound, has a sensor)
+# Every client has at least one finding dated 2026-12-01, the day before the open
+# visit, so a draft for that visit always has fresh findings to cite.
 CLIENTS = [
     ("Gertrude", "Hofer", "1938-02-11", "n-01", True, True),
     ("Josef", "Brandl", "1942-06-30", "n-02", False, True),
@@ -37,7 +39,7 @@ CLIENTS = [
     ("Walter", "Leitner", "1940-04-19", "n-02", False, True),
     ("Margarete", "Pichler", "1945-09-23", "n-01", False, True),
     ("Anton", "Moser", "1937-01-08", "n-02", True, True),
-    ("Herta", "Wallner", "1943-12-02", "n-01", False, False),
+    ("Herta", "Wallner", "1943-12-02", "n-01", False, True),
     ("Karl", "Aigner", "1939-07-17", "n-02", True, False),
     ("Rosa", "Egger", "1941-03-29", "n-01", False, True),
     ("Friedrich", "Holzer", "1944-10-14", "n-02", True, True),
@@ -102,7 +104,7 @@ def make_findings(cid: str, has_wound: bool, has_sensor: bool) -> list[dict]:
     def add(kind, end, payload, confidence, reviewed, record):
         nonlocal n
         n += 1
-        start = end - timedelta(days=2 if kind == "sensor" else 0)
+        start = end - timedelta(days=3 if kind == "sensor" else 0)
         found.append({
             "id": f"f-{cid}-{n}",
             "type": kind,
@@ -120,8 +122,8 @@ def make_findings(cid: str, has_wound: bool, has_sensor: bool) -> list[dict]:
     if has_sensor:
         add("sensor", date(2026, 11, 22), {"measure": "night_time_activity",
             "change_percent": rng.choice([20, 35, 40, 55]), "direction": "up"},
-            rng.choice(["medium", "high"]), True, "s")
-        add("sensor", date(2026, 11, 29), rng.choice([
+            rng.choice(["medium", "high"]), rng.random() < 0.6, "s")
+        add("sensor", date(2026, 12, 1), rng.choice([
             {"measure": "night_time_activity", "change_percent": rng.choice([30, 45]), "direction": "up"},
             {"measure": "bathroom_visits_per_night", "value": rng.choice([3, 4, 5]), "previous_value": 2},
             {"measure": "walking_speed_m_per_s", "value": 0.6, "previous_value": 0.8},
@@ -131,7 +133,7 @@ def make_findings(cid: str, has_wound: bool, has_sensor: bool) -> list[dict]:
         area = round(rng.uniform(3.0, 7.0), 1)
         add("wound", date(2026, 11, 20), {"location": loc, "measure": "area_cm2",
             "value": area, "previous_value": round(area + 1.0, 1)}, "high", True, "w")
-        add("wound", date(2026, 11, 30), {"location": loc, "measure": "area_cm2",
+        add("wound", date(2026, 12, 1), {"location": loc, "measure": "area_cm2",
             "value": round(area - 0.6, 1), "previous_value": area,
             "note": rng.choice(["wound edge clean", "slight redness", "less exudate"])},
             rng.choice(["medium", "high"]), rng.random() < 0.5, "w")

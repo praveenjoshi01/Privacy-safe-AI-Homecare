@@ -19,6 +19,7 @@ from html import escape
 from typing import Any
 
 from app.domain.models import (
+    AuditRecord,
     CareTask,
     Client,
     Entry,
@@ -447,6 +448,42 @@ def handover_from_fhir(resource: dict[str, Any]) -> Handover:
         watch_items=tuple(groups["watch_items"]),
         acknowledged_by=_ref_id(attester["party"], "Practitioner") if attester else None,
         acknowledged_at=_moment(attester["time"]) if attester else None,
+    )
+
+
+# --- AuditEvent ---------------------------------------------------------------
+
+SYSTEM_AUDIT_ACTION = f"{BASE}/CodeSystem/audit-action"
+SYSTEM_AUDIT_TARGET = f"{BASE}/audit-target"
+# AuditEvent.action allows only create, read, update, delete, execute. Our finer
+# action goes in `subtype`; this is the closest of the five.
+AUDIT_ACTION = {"create": "C", "read": "R", "delete": "D"}
+
+
+def audit_to_fhir(record: AuditRecord) -> dict[str, Any]:
+    return {
+        "resourceType": "AuditEvent",
+        "type": {
+            "system": "http://dicom.nema.org/resources/ontology/DCM",
+            "code": "110100",
+            "display": "Application Activity",
+        },
+        "subtype": [{"system": SYSTEM_AUDIT_ACTION, "code": record.action}],
+        "action": AUDIT_ACTION.get(record.action, "U"),
+        "recorded": _iso(record.when),
+        "outcome": "0",
+        "agent": [{"who": _ref("Practitioner", record.who), "requestor": True}],
+        "source": {"observer": {"display": "homecare-docs"}},
+        "entity": [{"what": {"identifier": {"system": SYSTEM_AUDIT_TARGET, "value": record.what}}}],
+    }
+
+
+def audit_from_fhir(resource: dict[str, Any]) -> AuditRecord:
+    return AuditRecord(
+        who=_ref_id(resource["agent"][0]["who"], "Practitioner"),
+        action=resource["subtype"][0]["code"],
+        what=resource["entity"][0]["what"]["identifier"]["value"],
+        when=_moment(resource["recorded"]),
     )
 
 

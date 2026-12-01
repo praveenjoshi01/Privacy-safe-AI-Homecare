@@ -9,15 +9,16 @@ Options (config.yaml):
     dsn_env   name of the environment variable holding the connection string
               (default DATABASE_URL; without it, a local database `homecare`)
     dsn       a connection string, instead of `dsn_env`
+    database  another database on the same server (replaces the name in the string)
     seed      folder with record.json (see app.domain.seed); default: scenario set
-    reset     true: empty the store first, then load the seed. Without it the
-              seed is loaded only when the store is empty.
+    reset     true: empty the store first, then load the seed. Only allowed on a
+              database whose name contains "test". Without it the seed is loaded
+              only when the store is empty.
 """
 
 from __future__ import annotations
 
 import logging
-import os
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
@@ -25,6 +26,7 @@ from typing import TYPE_CHECKING, Any
 
 from app.adapters.common import seed_from_options
 from app.adapters.records import fhir_r4 as fhir
+from app.adapters.records.connection import check_may_reset, resolve_dsn
 from app.domain.errors import ApprovalRequired, InvalidState, NotFound
 from app.domain.models import (
     CareTask,
@@ -42,7 +44,6 @@ if TYPE_CHECKING:
 
 log = logging.getLogger("app.adapters.records")
 
-DEFAULT_DSN = "postgresql://localhost:5432/homecare"
 SCHEMA = Path(__file__).with_name("schema_r4.sql")
 TABLES = (
     "handover, entry_provenance, entry, task, encounter, practitioner_role, practitioner, patient"
@@ -330,6 +331,8 @@ def _domain_error(exc: Exception) -> Exception:
             return ApprovalRequired("an approved entry needs an approver and a time")
         if constraint == "entry_approver_only_when_final":
             return InvalidState("only an approved entry may carry an approver")
+        if constraint == "entry_approver_is_author":
+            return InvalidState("an entry is approved by its author, nobody else")
     if isinstance(exc, psycopg.errors.ForeignKeyViolation):
         return NotFound("the entry refers to a client, visit or nurse that does not exist")
     if getattr(exc, "sqlstate", None) in ("HC001", "HC002"):
@@ -338,15 +341,13 @@ def _domain_error(exc: Exception) -> Exception:
 
 
 def build(options: dict[str, Any]) -> PostgresFhirR4Store:
-    dsn_env = options.get("dsn_env", "DATABASE_URL")
-    dsn = options.get("dsn") or os.environ.get(dsn_env)
-    if not dsn:
-        if dsn_env != "DATABASE_URL":  # a named variable that is missing is a mistake
-            raise ValueError(f"the environment variable {dsn_env} is not set")
-        dsn = DEFAULT_DSN
+    dsn = resolve_dsn(options)
+    reset = bool(options.get("reset"))
+    if reset and not options.get("force_reset"):
+        check_may_reset(dsn)
     store = PostgresFhirR4Store(dsn)
-    if options.get("reset"):
+    if reset:
         store.reset()
-    if options.get("reset") or store.is_empty():
+    if reset or store.is_empty():
         store.load(seed_from_options(options))
     return store

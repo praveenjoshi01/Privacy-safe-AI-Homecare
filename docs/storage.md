@@ -9,7 +9,10 @@ Owner: Developer A. This describes the record store adapter `postgres_fhir_r4` (
 | `fhir_r4.py` | The FHIR mapper. The only module that knows FHIR. Pure functions: domain type to FHIR resource (a dict) and back. A later R5 mapper sits beside it as `fhir_r5.py` |
 | `postgres_fhir_r4.py` | The store: the `RecordStore` port on top of Postgres, plus loading a data set |
 | `schema_r4.sql` | Tables, constraints and triggers. Run at every start; safe to run again |
+| `connection.py` | Which database to use (`dsn`, `dsn_env`, `database`) and the guard on `reset` |
 | `seed.py` | Command line: load a data set |
+
+The audit log is `adapters/audit/postgres.py` with `adapters/audit/schema.sql`. It keeps each record as an `AuditEvent` (the mapper is `audit_to_fhir` in `fhir_r4.py`).
 
 ## Using it
 
@@ -20,7 +23,9 @@ records:
   options: {seed: data/synthetic}      # reset: true empties the store at start-up
 ```
 
-The connection string is `DATABASE_URL` (see `.env.example`); without it, the local database `homecare`. Tests use `TEST_DATABASE_URL`. The seed is loaded only when the store is empty, or always when `reset: true`.
+The connection string is `DATABASE_URL` (see `.env.example`); without it, the local database `homecare`. Options for both Postgres adapters: `dsn` (a connection string), `dsn_env` (name of the variable that holds it), `database` (another database on the same server, e.g. `homecare_test`). The seed is loaded only when the store is empty, or always when `reset: true`.
+
+**`reset: true` only works on a database whose name contains `test`**; on any other it raises an error. Only `make seed` (the command below) empties the demo database, because it says so explicitly. The unit tests of this lane use their own database `homecare_test_records` (`RECORDS_TEST_DATABASE_URL`), so they never collide with the Tester's runs on `homecare_test`.
 
 Load the demo data, emptying the store first:
 
@@ -52,11 +57,12 @@ All of it is in `entry` and its triggers. The store checks nothing in Python bef
 | Name | Kind | Refuses | Domain error |
 |---|---|---|---|
 | `entry_approval_complete` | check on `entry` | status `final` without `approved_by` and `approved_at` | `ApprovalRequired` |
+| `entry_approver_is_author` | check on `entry` | an approver who is not the entry's `author_id` (rule 4) | `InvalidState` |
 | `entry_approver_only_when_final` | check on `entry` | an approver on a `preliminary` or `entered-in-error` entry | `InvalidState` |
 | `entry_resource_matches_columns` | check on `entry` | a row whose JSON disagrees with its columns (status, approver, time) | not mapped (a bug, not a user error) |
 | `entry_status_known` | check on `entry` | any status but `preliminary`, `final`, `entered-in-error` | not mapped |
 | `entry_frozen` | trigger on `entry`, error code `HC001` | any change to a `final` or `entered-in-error` entry | `InvalidState` |
-| `entry_no_delete` (part of `entry_frozen`) | trigger, error code `HC002` | deleting an entry | `InvalidState` |
+| `entry_frozen`, delete branch | same trigger, error code `HC002` | deleting any entry | `InvalidState` |
 | `entry_provenance_frozen` | trigger on `entry_provenance`, `HC001` | changing the sources of a `final` or `entered-in-error` entry | `InvalidState` |
 | foreign keys | on `entry` | an unknown client, visit or author | `NotFound` |
 
@@ -70,7 +76,22 @@ insert into entry (id, patient_id, encounter_id, author_id, status, created_at, 
 values ('x-1', 'c-01', 'v-01', 'n-01', 'final', now(), '{}');
 ```
 
-(`entry_status_known` and the other checks can also fire on a hand-written row; the checks are evaluated in name order.) The tests in `backend/tests/unit/records/test_postgres_store.py` do exactly this.
+Postgres evaluates check constraints in name order, and a `BEFORE` trigger runs before any check. So a row that breaks several rules reports the first by name: `entry_approval_complete`, then `entry_approver_is_author`, then `entry_approver_only_when_final`, then `entry_resource_matches_columns`, then `entry_status_known`. A hand-written row must also keep `resource` consistent with the columns (status, approver, time), or `entry_resource_matches_columns` fires. The tests in `backend/tests/unit/records/test_postgres_store.py` write raw SQL like this.
+
+Other raw-SQL facts a tester can rely on: `update entry set status = 'final' where id = ...` on a draft with no approver fails with `entry_approval_complete`; any `update` or `delete` of a `final` or `entered-in-error` entry fails with SQLSTATE `HC001` (`HC002` for delete); `truncate` is the one way to remove entries, and `reset` is the only code that does it.
+
+## The audit table (decision G8)
+
+| Name | Kind | Refuses |
+|---|---|---|
+| `audit_event` | table: `seq` (order of writing), `recorded`, `who`, `action`, `what`, `resource` (an `AuditEvent`) | |
+| `audit_event_append_only` | trigger, SQLSTATE `HC003` | `UPDATE` and `DELETE` of any row |
+| `audit_event_no_truncate` | trigger, SQLSTATE `HC003` | `TRUNCATE` |
+| `audit_event_resource_matches_columns` | check | a row whose JSON disagrees with `who`, `action`, `what` or `recorded` |
+
+The log is read in order of `seq`, which is the order of writing. The adapter's `reset: true` (test databases only) switches off `audit_event_no_truncate` for the one statement that empties the log and switches it on again; nothing else bypasses the triggers.
+
+A Postgres audit record: `who` is a user id, `action` one of `read`, `create`, `update`, `approve`, `discard`, `acknowledge`, `what` as in `docs/CONTRACT.md` section 7. In the `AuditEvent` the action is the code in `subtype`, the actor is `agent[0].who`, the target is `entity[0].what.identifier.value`, the time is `recorded`.
 
 ## How our types map to FHIR
 
@@ -80,6 +101,7 @@ values ('x-1', 'c-01', 'v-01', 'n-01', 'final', now(), '{}');
 | `User` | `Practitioner` + `PractitionerRole` | login name in `identifier`, full name in `name.text`, language in `communication`, role in the `PractitionerRole` code |
 | `Visit` | `Encounter` | class `HH` (home health); status `finished` when it has an end, else `planned` |
 | `CareTask` | `Task` | open is `requested`, done is `completed` |
+| `AuditRecord` | `AuditEvent` | action in `subtype` (`AuditEvent.action` only has create/read/update/delete/execute) |
 | `Entry` | `Composition` | `status` as above; the nurse who approved is `attester` (mode `legal`) with the time; **one `section` per sentence**, in order, so sections need not be contiguous |
 | sentence sources, model | `Provenance` | one `entity` (role `source`) per cited source with the sentence index in an extension; the model is an `agent` |
 | `Handover` | `Composition` | one `section` per item; the nurse who acknowledged is `attester` (mode `professional`) |
@@ -101,5 +123,7 @@ So: our resources are valid against R4 as far as structural validation can tell,
 ## Known limits
 
 - A save of an entry and its audit record are two calls; see `docs/CONTRACT.md` section 3.
+- `core/review` writes the audit record only after the change is saved, and writes none for a refused action.
+- `core/context` takes findings whose period ends on or after the day the client's previous visit started (all findings when there is no earlier visit), the five newest approved entries, and the open tasks.
 - Handover rules (an unapproved entry never appears in stored handover data; an acknowledged handover is frozen) come in Wave 3.
 - A connection is opened per call. Fine for the MVP; a pool is the first thing to add under load.

@@ -1,6 +1,19 @@
-"""Collect what is known about a visit. Wave 0 skeleton; Developer A owns it."""
+"""Collect what is known about a visit before a draft is written.
+
+The context is the only thing a sentence may cite (`Context.source_ids`), so
+what is left out here cannot reach the entry:
+
+- recent entries: approved ones only, because only approved entries are part of
+  the record; newest first, at most `RECENT_ENTRIES`
+- open tasks of the client
+- findings: those whose period ends on or after the day the client's previous
+  visit started, so what the last nurse already saw is not repeated; all
+  findings when the client has no earlier visit
+"""
 
 from __future__ import annotations
+
+from datetime import date
 
 from app.domain.models import Context, Dictation, EntryStatus, Visit
 from app.ports import FindingSource, RecordStore
@@ -15,7 +28,6 @@ def build_context(
     dictation: Dictation | None = None,
 ) -> Context:
     client = store.get_client(visit.client_id)
-    # Only approved entries are part of the record, so only they are context.
     recent = store.list_entries(client.id, EntryStatus.APPROVED)[:RECENT_ENTRIES]
     return Context(
         client=client,
@@ -23,5 +35,15 @@ def build_context(
         dictation=dictation,
         recent_entries=tuple(recent),
         open_tasks=tuple(store.list_open_tasks(client.id)),
-        findings=tuple(findings.findings_for(client.id)),
+        findings=tuple(findings.findings_for(client.id, _since(store, visit))),
     )
+
+
+def _since(store: RecordStore, visit: Visit) -> date | None:
+    """The day the previous visit of this client started, or None if there was none."""
+    earlier = [
+        v
+        for v in store.list_visits_for_client(visit.client_id)
+        if v.id != visit.id and v.started_at < visit.started_at
+    ]
+    return max(earlier, key=lambda v: v.started_at).started_at.date() if earlier else None

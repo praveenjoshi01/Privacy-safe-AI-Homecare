@@ -4,7 +4,7 @@
     "type": "sensor",
     "client_id": "c-01",
     "period": {
-      "start": "2026-11-20",
+      "start": "2026-11-19",
       "end": "2026-11-22"
     },
     "payload": {
@@ -28,8 +28,8 @@
     "type": "sensor",
     "client_id": "c-01",
     "period": {
-      "start": "2026-11-27",
-      "end": "2026-11-29"
+      "start": "2026-11-28",
+      "end": "2026-12-01"
     },
     "payload": {
       "measure": "walking_speed_m_per_s",
@@ -77,8 +77,8 @@
     "type": "wound",
     "client_id": "c-01",
     "period": {
-      "start": "2026-11-30",
-      "end": "2026-11-30"
+      "start": "2026-12-01",
+      "end": "2026-12-01"
     },
     "payload": {
       "location": "right_shin",
@@ -91,7 +91,7 @@
     "review": {
       "status": "reviewed",
       "by": "r-01",
-      "on": "2026-12-01"
+      "on": "2026-12-02"
     },
     "source": {
       "system": "wound_fixture",
@@ -103,7 +103,7 @@
     "type": "sensor",
     "client_id": "c-02",
     "period": {
-      "start": "2026-11-20",
+      "start": "2026-11-19",
       "end": "2026-11-22"
     },
     "payload": {
@@ -113,9 +113,9 @@
     },
     "confidence": "high",
     "review": {
-      "status": "reviewed",
-      "by": "r-01",
-      "on": "2026-11-23"
+      "status": "unreviewed",
+      "by": null,
+      "on": null
     },
     "source": {
       "system": "sensor_fixture",
@@ -127,8 +127,8 @@
     "type": "sensor",
     "client_id": "c-02",
     "period": {
-      "start": "2026-11-27",
-      "end": "2026-11-29"
+      "start": "2026-11-28",
+      "end": "2026-12-01"
     },
     "payload": {
       "measure": "bathroom_visits_per_night",
@@ -139,7 +139,7 @@
     "review": {
       "status": "reviewed",
       "by": "r-01",
-      "on": "2026-11-30"
+      "on": "2026-12-02"
     },
     "source": {
       "system": "sensor_fixture",
@@ -176,8 +176,8 @@
     "type": "wound",
     "client_id": "c-03",
     "period": {
-      "start": "2026-11-30",
-      "end": "2026-11-30"
+      "start": "2026-12-01",
+      "end": "2026-12-01"
     },
     "payload": {
       "location": "sacrum",
@@ -202,7 +202,7 @@
     "type": "sensor",
     "client_id": "c-04",
     "period": {
-      "start": "2026-11-20",
+      "start": "2026-11-19",
       "end": "2026-11-22"
     },
     "payload": {
@@ -226,19 +226,19 @@
     "type": "sensor",
     "client_id": "c-04",
     "period": {
-      "start": "2026-11-27",
-      "end": "2026-11-29"
+      "start": "2026-11-28",
+      "end": "2026-12-01"
     },
     "payload": {
-      "measure": "walking_speed_m_per_s",
-      "value": 0.6,
-      "previous_value": 0.8
+      "measure": "night_time_activity",
+      "change_percent": 45,
+      "direction": "up"
     },
-    "confidence": "low",
+    "confidence": "medium",
     "review": {
-      "status": "unreviewed",
-      "by": null,
-      "on": null
+      "status": "reviewed",
+      "by": "r-01",
+      "on": "2026-12-02"
     },
     "source": {
       "system": "sensor_fixture",
@@ -250,19 +250,19 @@
     "type": "sensor",
     "client_id": "c-05",
     "period": {
-      "start": "2026-11-20",
+      "start": "2026-11-19",
       "end": "2026-11-22"
     },
     "payload": {
       "measure": "night_time_activity",
-      "change_percent": 20,
+      "change_percent": 35,
       "direction": "up"
     },
     "confidence": "high",
     "review": {
-      "status": "reviewed",
-      "by": "r-01",
-      "on": "2026-11-23"
+      "status": "unreviewed",
+      "by": null,
+      "on": null
     },
     "source": {
       "system": "sensor_fixture",
@@ -274,19 +274,19 @@
     "type": "sensor",
     "client_id": "c-05",
     "period": {
-      "start": "2026-11-27",
-      "end": "2026-11-29"
+      "start": "2026-11-28",
+      "end": "2026-12-01"
     },
     "payload": {
-      "measure": "walking_speed_m_per_s",
-      "value": 0.6,
-      "previous_value": 0.8
+      "measure": "night_time_activity",
+      "change_percent": 45,
+      "direction": "up"
     },
     "confidence": "low",
     "review": {
-      "status": "reviewed",
-      "by": "r-01",
-      "on": "2026-11-30"
+      "status": "unreviewed",
+      "by": null,
+      "on": null
     },
     "source": {
       "system": "sensor_fixture",
@@ -298,15 +298,15 @@
     "type": "sensor",
     "client_id": "c-06",
     "period": {
-      "start": "2026-11-20",
+      "start": "2026-11-19",
       "end": "2026-11-22"
     },
     "payload": {
       "measure": "night_time_activity",
-      "change_percent": 20,
+      "change_percent": 55,
       "direction": "up"
     },
-    "confidence": "medium",
+    "confidence": "high",
     "review": {
       "status": "reviewed",
       "by": "r-01",
@@ -322,19 +322,19 @@
     "type": "sensor",
     "client_id": "c-06",
     "period": {
-      "start": "2026-11-27",
-      "end": "2026-11-29"
+      "start": "2026-11-28",
+      "end": "2026-12-01"
     },
     "payload": {
-      "measure": "night_time_activity",
-      "change_percent": 30,
-      "direction": "up"
+      "measure": "bathroom_visits_per_night",
+      "value": 3,
+      "previous_value": 2
     },
-    "confidence": "medium",
+    "confidence": "low",
     "review": {
-      "status": "unreviewed",
-      "by": null,
-      "on": null
+      "status": "reviewed",
+      "by": "r-01",
+      "on": "2026-12-02"
     },
     "source": {
       "system": "sensor_fixture",
@@ -350,10 +350,10 @@
       "end": "2026-11-20"
     },
     "payload": {
-      "location": "sacrum",
+      "location": "right_shin",
       "measure": "area_cm2",
-      "value": 5.2,
-      "previous_value": 6.2
+      "value": 5.3,
+      "previous_value": 6.3
     },
     "confidence": "high",
     "review": {
@@ -371,15 +371,63 @@
     "type": "wound",
     "client_id": "c-06",
     "period": {
-      "start": "2026-11-30",
-      "end": "2026-11-30"
+      "start": "2026-12-01",
+      "end": "2026-12-01"
     },
     "payload": {
-      "location": "sacrum",
+      "location": "right_shin",
       "measure": "area_cm2",
-      "value": 4.6,
-      "previous_value": 5.2,
+      "value": 4.7,
+      "previous_value": 5.3,
       "note": "less exudate"
+    },
+    "confidence": "medium",
+    "review": {
+      "status": "reviewed",
+      "by": "r-01",
+      "on": "2026-12-02"
+    },
+    "source": {
+      "system": "wound_fixture",
+      "record_id": "w-064"
+    }
+  },
+  {
+    "id": "f-07-1",
+    "type": "sensor",
+    "client_id": "c-07",
+    "period": {
+      "start": "2026-11-19",
+      "end": "2026-11-22"
+    },
+    "payload": {
+      "measure": "night_time_activity",
+      "change_percent": 20,
+      "direction": "up"
+    },
+    "confidence": "high",
+    "review": {
+      "status": "reviewed",
+      "by": "r-01",
+      "on": "2026-11-23"
+    },
+    "source": {
+      "system": "sensor_fixture",
+      "record_id": "s-071"
+    }
+  },
+  {
+    "id": "f-07-2",
+    "type": "sensor",
+    "client_id": "c-07",
+    "period": {
+      "start": "2026-11-28",
+      "end": "2026-12-01"
+    },
+    "payload": {
+      "measure": "bathroom_visits_per_night",
+      "value": 5,
+      "previous_value": 2
     },
     "confidence": "medium",
     "review": {
@@ -388,8 +436,8 @@
       "on": null
     },
     "source": {
-      "system": "wound_fixture",
-      "record_id": "w-064"
+      "system": "sensor_fixture",
+      "record_id": "s-072"
     }
   },
   {
@@ -401,10 +449,10 @@
       "end": "2026-11-20"
     },
     "payload": {
-      "location": "sacrum",
+      "location": "left_heel",
       "measure": "area_cm2",
-      "value": 6.5,
-      "previous_value": 7.5
+      "value": 3.9,
+      "previous_value": 4.9
     },
     "confidence": "high",
     "review": {
@@ -422,21 +470,21 @@
     "type": "wound",
     "client_id": "c-08",
     "period": {
-      "start": "2026-11-30",
-      "end": "2026-11-30"
+      "start": "2026-12-01",
+      "end": "2026-12-01"
     },
     "payload": {
-      "location": "sacrum",
+      "location": "left_heel",
       "measure": "area_cm2",
-      "value": 5.9,
-      "previous_value": 6.5,
-      "note": "slight redness"
+      "value": 3.3,
+      "previous_value": 3.9,
+      "note": "wound edge clean"
     },
     "confidence": "high",
     "review": {
-      "status": "reviewed",
-      "by": "r-01",
-      "on": "2026-12-01"
+      "status": "unreviewed",
+      "by": null,
+      "on": null
     },
     "source": {
       "system": "wound_fixture",
@@ -448,19 +496,19 @@
     "type": "sensor",
     "client_id": "c-09",
     "period": {
-      "start": "2026-11-20",
+      "start": "2026-11-19",
       "end": "2026-11-22"
     },
     "payload": {
       "measure": "night_time_activity",
-      "change_percent": 40,
+      "change_percent": 20,
       "direction": "up"
     },
-    "confidence": "medium",
+    "confidence": "high",
     "review": {
-      "status": "reviewed",
-      "by": "r-01",
-      "on": "2026-11-23"
+      "status": "unreviewed",
+      "by": null,
+      "on": null
     },
     "source": {
       "system": "sensor_fixture",
@@ -472,8 +520,8 @@
     "type": "sensor",
     "client_id": "c-09",
     "period": {
-      "start": "2026-11-27",
-      "end": "2026-11-29"
+      "start": "2026-11-28",
+      "end": "2026-12-01"
     },
     "payload": {
       "measure": "walking_speed_m_per_s",
@@ -482,9 +530,9 @@
     },
     "confidence": "low",
     "review": {
-      "status": "unreviewed",
-      "by": null,
-      "on": null
+      "status": "reviewed",
+      "by": "r-01",
+      "on": "2026-12-02"
     },
     "source": {
       "system": "sensor_fixture",
@@ -496,7 +544,7 @@
     "type": "sensor",
     "client_id": "c-10",
     "period": {
-      "start": "2026-11-20",
+      "start": "2026-11-19",
       "end": "2026-11-22"
     },
     "payload": {
@@ -520,19 +568,19 @@
     "type": "sensor",
     "client_id": "c-10",
     "period": {
-      "start": "2026-11-27",
-      "end": "2026-11-29"
+      "start": "2026-11-28",
+      "end": "2026-12-01"
     },
     "payload": {
       "measure": "walking_speed_m_per_s",
       "value": 0.6,
       "previous_value": 0.8
     },
-    "confidence": "medium",
+    "confidence": "low",
     "review": {
-      "status": "reviewed",
-      "by": "r-01",
-      "on": "2026-11-30"
+      "status": "unreviewed",
+      "by": null,
+      "on": null
     },
     "source": {
       "system": "sensor_fixture",
@@ -548,10 +596,10 @@
       "end": "2026-11-20"
     },
     "payload": {
-      "location": "right_shin",
+      "location": "left_heel",
       "measure": "area_cm2",
-      "value": 3.4,
-      "previous_value": 4.4
+      "value": 4.5,
+      "previous_value": 5.5
     },
     "confidence": "high",
     "review": {
@@ -569,14 +617,14 @@
     "type": "wound",
     "client_id": "c-10",
     "period": {
-      "start": "2026-11-30",
-      "end": "2026-11-30"
+      "start": "2026-12-01",
+      "end": "2026-12-01"
     },
     "payload": {
-      "location": "right_shin",
+      "location": "left_heel",
       "measure": "area_cm2",
-      "value": 2.8,
-      "previous_value": 3.4,
+      "value": 3.9,
+      "previous_value": 4.5,
       "note": "wound edge clean"
     },
     "confidence": "medium",

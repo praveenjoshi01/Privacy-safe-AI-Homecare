@@ -1141,3 +1141,49 @@ def handover_unchanged(system: System) -> None:
     stored = system.workflow.store.get_handover(system.story["acknowledged"]["id"])
     assert list(stored.changes) == system.story["acknowledged_changes"]
     assert stored.acknowledged_by is not None
+
+
+# --- Wave 4 preparation: rules as built ----------------------------------
+
+
+@then(parsers.parse('the language model was not shown the open task "{tid}" "{description}"'))
+def task_not_shown(system: System, tid: str, description: str) -> None:
+    drafts = [r for p in system.probes.values() for r in p.requests if r.schema.get("title") == "Draft"]
+    assert drafts, "the model was never asked for a draft"
+    for request in drafts:
+        assert description not in request.prompt, "the open task was in the draft prompt"
+        assert not re.search(rf"\b{re.escape(tid)}\b", request.prompt), "the task id was in the draft prompt"
+
+
+@then("no sentence of the draft rests on an open task")
+def no_task_sentence(system: System) -> None:
+    assert _last(system).ok, _last(system).body
+    for s in _entry(system)["sentences"]:
+        assert not any(r["kind"] == "task" for r in s["sources"]), s["text"]
+
+
+@given(parsers.parse('the language model will report under things to watch "{text}"'))
+def plant_watch_item(system: System, text: str) -> None:
+    system.model.extra_handover.setdefault("watch_items", []).append(text)
+
+
+@then(parsers.parse('the handover lists "{word}" under things to watch'))
+def watch_lists(system: System, word: str) -> None:
+    watch = system.story["handovers"][-1]["watch_items"]
+    assert any(word in item for item in watch), watch
+
+
+@then(parsers.parse('no part of the handover mentions "{text}"'))
+def handover_silent(system: System, text: str) -> None:
+    handover = system.story["handovers"][-1]
+    items = handover["changes"] + handover["open_items"] + handover["watch_items"]
+    assert not any(text in item for item in items), items
+
+
+@given(parsers.parse('the language model of the profile "{profile}"'))
+def live_profile(system: System, profile: str) -> None:
+    from tests.acceptance.harness import WorkflowDriver, build_system
+
+    workflow, probes = build_system(profile)
+    assert all(p.available() for p in probes.values()), f"a model of {profile} is not available"
+    system.workflow, system.probes, system.driver = workflow, probes, WorkflowDriver(workflow)

@@ -258,7 +258,61 @@ def _no_name_endings(mp: MP) -> None:
     mp.setattr(placeholders_mod, "MAX_ENDING", 0)
 
 
+import app.core.drafting as drafting_mod
+
+
+def _tasks_shown(mp: MP) -> None:
+    original = drafting_mod.context_to_data
+
+    def context_to_data(context: Any, sections: Any) -> Any:
+        data = original(context, sections)
+        data["open_tasks"] = [{"id": t.id, "description": t.description} for t in context.open_tasks]
+        return data
+
+    mp.setattr(drafting_mod, "context_to_data", context_to_data)
+
+
+def _handover_store_rules_off(mp: MP, system: Any) -> None:
+    store = system.workflow.store
+    handovers = store._handovers  # fake store only; mutation checks run on the fake profile
+    mp.setattr(store, "save_handover", lambda h: handovers.__setitem__(h.id, h))
+
+
+def _model_watch_items_dropped(mp: MP) -> None:
+    original = handover_mod._model_items
+
+    def model_items(reply: Any, key: str, *rest: Any) -> Any:
+        return [] if key == "watch_items" else original(reply, key, *rest)
+
+    mp.setattr(handover_mod, "_model_items", model_items)
+
+
 MUTATIONS: dict[str, Mutation] = {
+    "ids-kept": Mutation(
+        "ids a model writes into a sentence are not removed",
+        ("bo1_no_ids",),
+        before=lambda mp: mp.setattr(drafting_mod, "strip_ids", lambda text: text),
+    ),
+    "tasks-shown-to-model": Mutation(
+        "the open tasks are given to the model when it drafts",
+        ("bo5_task_not_dictated",),
+        before=_tasks_shown,
+    ),
+    "handover-store-rules-off": Mutation(
+        "the record store saves any handover it is given",
+        ("g5_handover_approved_only", "g5_handover_frozen"),
+        after=_handover_store_rules_off,
+    ),
+    "model-watch-items-dropped": Mutation(
+        "the model's watch items are thrown away",
+        ("bo6_disagreement",),
+        before=_model_watch_items_dropped,
+    ),
+    "untraceable-items-kept": Mutation(
+        "handover items that cannot be traced to the entries are kept",
+        ("bo6_untraceable",),
+        before=lambda mp: mp.setattr(handover_mod._Known, "traceable", lambda self, item: True),
+    ),
     "hosted-model-default": Mutation(
         "the hosted model is the default",
         ("g3_not_default", "g3_only_when_named"),

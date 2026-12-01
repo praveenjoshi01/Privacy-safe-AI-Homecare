@@ -18,8 +18,12 @@ Owner: Tester. Status: test set and scoring plan (Wave 2); runner, automatic sco
 | `run.py` | The comparison runner |
 | `score.py` | Automatic scoring, the report, and the expert's sheets for the chosen sample |
 | `speech_check.py` | Whisper large-v3-turbo against large-v3 on synthetic voices |
+| `blind_sample.py` | The blind sample for the rater: both expert sheets with a code per entry, shuffled, and the key in a separate folder |
+| `report.py` | The comparison report: one table per measure, per model, language and error type; speech; limits; recommendation |
+| `prices.yaml` | Hosted-model prices for the cost table; filled in on the day of the run, with source and date |
+| `review/` | The Reviewer's phase 1 review of the test set, and `tester-response.md` (what was applied) |
 | `runs/<run-id>/` | Raw results: one JSON line per draft and model, and a manifest |
-| `reports/<run-id>/` | `results.json`, `report.md`, the expert sheets and the blind key |
+| `reports/<run-id>/` | `results.json`, `automatic.md` (automatic scores), `report.md` (the comparison report), `expert/` (sheets and instructions for the rater) and `expert_key/` (code to model; not for the rater) |
 
 ## Commands
 
@@ -28,8 +32,15 @@ From `backend/`:
 ```
 uv run python ../evaluation/run.py --models gemma3-27b --limit 2 --run-id dry-run   # short dry run
 uv run python ../evaluation/run.py --run-id 2026-12-10                              # all models, one at a time
-uv run python ../evaluation/score.py evaluation/runs/2026-12-10 --sheets minimum     # or full, or none
+uv run python ../evaluation/score.py evaluation/runs/2026-12-10 --sheets minimum     # scores + blind sample (or full, none)
+uv run python ../evaluation/report.py evaluation/runs/2026-12-10                     # the report (uses the latest speech check)
 uv run python ../evaluation/speech_check.py                                          # speech check
+```
+
+For the hosted model, load the key in the same shell as the run, from the main checkout's `.env`, without printing it:
+
+```
+set -a; . "<main checkout>/.env"; set +a; uv run python ../evaluation/run.py --models claude-opus-5-5 --run-id 2026-12-10
 ```
 
 The runner is resumable: start it again with the same `--run-id` and it continues where it stopped. A model that is not available (Ollama down, model not pulled, no API key) is skipped and the manifest says why. `backend/tests/acceptance/test_evaluation_runner.py` runs runner and scoring end to end on the fake model in every `make test`.
@@ -65,6 +76,17 @@ The names test decision G10 on the way: client surnames appear in the dictations
 6. One model at a time, in the background, on the Mac; the hosted model over the API. The first draft of each local model is a warm-up and is run twice; only the second counts for speed.
 
 Size: 21 scenarios × 7 languages × 3 models = 441 drafts. If the Claude key is missing at the start of Wave 3, the comparison runs on two models and the report says so.
+
+**Time estimate** (from the dry run of 2026-12-01, `gemma3:27b`, 14 drafts, 147 per model in a full run; about 1,765 input and 366 output tokens per draft):
+
+| Model | Basis | Estimate for 147 drafts |
+|---|---|---|
+| gemma3-27b | 61 s per draft when the machine was otherwise quiet (median of s02); 93 s median with another session using Ollama | 2.5 h quiet, 3.8 h shared; up to 6 h if shared heavily (mean 151 s) |
+| qwen3.8-27b | not measured; same size and server as gemma | assume the same as gemma: 2.5 to 4 h |
+| claude-opus-5-5 | not measured; two API calls per draft | roughly 15 to 30 s per draft: 40 to 75 min |
+| **All three, one after the other** | | **about 6 to 9 h**; run overnight, with no other session using Ollama |
+
+The runner is resumable, so it can be stopped and continued.
 
 ## How each measure is computed
 

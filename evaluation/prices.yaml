@@ -1,0 +1,10 @@
+# Prices per million tokens for the hosted model, used for the cost table of
+# the report. Fill in on the day of the full run, with the source and date;
+# the report prints them. Local models cost no money (seconds only).
+#
+# Left empty on purpose: the Tester does not guess prices.
+claude-opus-5-5:
+  input_per_million_usd: null
+  output_per_million_usd: null
+  source: null
+  date: null

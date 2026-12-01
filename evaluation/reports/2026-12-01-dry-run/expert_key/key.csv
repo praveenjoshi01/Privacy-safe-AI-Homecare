@@ -1,0 +1,3 @@
+entry_code,model,scenario,language,run_id
+E001,gemma3-27b,s01-slept-badly,de,2026-12-01-dry-run
+E002,gemma3-27b,s02-wound-left-heel-better,ro,2026-12-01-dry-run

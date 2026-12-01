@@ -13,6 +13,7 @@ scenario plant a reply, whatever adapter stands behind it.
 
 from __future__ import annotations
 
+import atexit
 import importlib.util
 import json
 import os
@@ -94,6 +95,7 @@ class ProbeModel:
     - `requests`: everything the model was sent.
     - `extra_draft_sentences`: sentences added to every Draft reply. A source
       id "{dictation}" is replaced by the id of the dictation in the prompt.
+    - `extra_handover`: items added to a Handover reply, by list name.
     - `short_back_translation`: drop the last line of every BackTranslation
       reply, as a real model might.
     """
@@ -104,6 +106,7 @@ class ProbeModel:
         self.requests: list[ModelRequest] = []
         self.extra_draft_sentences: list[dict[str, Any]] = []
         self.short_back_translation = False
+        self.extra_handover: dict[str, list[str]] = {}
 
     def available(self) -> bool:
         return self.inner.available()
@@ -117,6 +120,8 @@ class ProbeModel:
             dictation_id = _dictation_id(request.prompt)
             extra = [_fill(s, dictation_id) for s in self.extra_draft_sentences]
             data = {**data, "sentences": list(data.get("sentences", [])) + extra}
+        if title == "Handover" and self.extra_handover:
+            data = {**data, **{k: list(data.get(k, [])) + v for k, v in self.extra_handover.items()}}
         if title == "BackTranslation" and self.short_back_translation:
             data = {**data, "sentences": list(data.get("sentences", []))[:-1]}
         return replace(reply, data=data)
@@ -152,28 +157,71 @@ class Result:
 
 
 TEST_DATABASE = "homecare_test"
-# Our own Postgres schema inside the test database. Other sessions run their
-# tests in `public` of the same database at the same time; a schema of our
-# own keeps their resets and schema versions out of our results.
-TEST_SCHEMA = "acceptance"
-TEST_DSN = (
-    f"postgresql://localhost:5432/{TEST_DATABASE}?options=-csearch_path%3D{TEST_SCHEMA}"
-)
-_schema_ready = False
+# Our own Postgres schemas inside the test database, one per test process.
+# Other sessions run tests in the same database at the same time (and, since
+# the merge, this very harness); a schema per process keeps every run apart.
+TEST_SCHEMA = f"acceptance_{os.getpid()}"
 
 
-def prepare_test_schema() -> None:
-    """Drop and recreate our schema once per process, so the tables, checks
-    and triggers are exactly those of this branch's schema_r4.sql."""
-    global _schema_ready
-    if _schema_ready:
-        return
+def schema_dsn(schema: str) -> str:
+    return f"postgresql://localhost:5432/{TEST_DATABASE}?options=-csearch_path%3D{schema}"
+
+
+TEST_DSN = schema_dsn(TEST_SCHEMA)
+_ready: set[str] = set()
+
+
+def prepare_test_schema(schema: str = TEST_SCHEMA) -> str:
+    """Create `schema` (empty) once per process and drop it when the process ends.
+
+    Also drops schemas left by test processes that no longer run, so a
+    killed run leaves nothing behind for long.
+    """
+    if schema in _ready:
+        return schema
     import psycopg
 
-    with psycopg.connect(TEST_DSN) as conn:
-        conn.execute(f"drop schema if exists {TEST_SCHEMA} cascade")
-        conn.execute(f"create schema {TEST_SCHEMA}")
-    _schema_ready = True
+    with psycopg.connect(schema_dsn("public")) as conn:
+        for (name,) in conn.execute(
+            "select nspname from pg_namespace where nspname ~ '^(acceptance|m2|m5)_[0-9]+$'"
+        ).fetchall():
+            if not _alive(int(name.rsplit("_", 1)[1])):
+                conn.execute(f"drop schema if exists {name} cascade")
+        conn.execute(f"drop schema if exists {schema} cascade")
+        conn.execute(f"create schema {schema}")
+    _ready.add(schema)
+    atexit.register(_drop_schema, schema)
+    return schema
+
+
+def _alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def _drop_schema(schema: str) -> None:
+    try:
+        import psycopg
+
+        with psycopg.connect(schema_dsn("public"), connect_timeout=3) as conn:
+            conn.execute(f"drop schema if exists {schema} cascade")
+    except Exception:  # best effort at exit
+        pass
+
+
+def with_test_schema(settings: Any) -> Any:
+    """Point every Postgres adapter of a profile at this process's schema."""
+    for port in ("records", "findings", "audit"):
+        choice = getattr(settings, port)
+        if "dsn" in choice.options:
+            options = {**choice.options, "dsn": TEST_DSN}
+            settings = replace(settings, **{port: replace(choice, options=options)})
+    return settings
 
 
 def check_test_database(settings: Any) -> None:
@@ -204,6 +252,7 @@ def build_system(profile: str) -> tuple[Workflow, dict[str, ProbeModel]]:
     settings = load_settings(profile_path(profile))
     check_test_database(settings)
     if uses_postgres(settings):
+        settings = with_test_schema(settings)
         prepare_test_schema()
     workflow = build_workflow(settings)
     probes = {}

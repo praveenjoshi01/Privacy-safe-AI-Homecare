@@ -5,7 +5,7 @@
 
 Reads the raw records the runner saved, so it never calls a model. Writes
 `evaluation/reports/<run-id>/results.json` (every score of every draft, and
-the totals), `report.md` (readable tables), and the nursing expert's sheets
+the totals), `automatic.md` (readable tables of the automatic scores), and the nursing expert's sheets
 for the chosen sample.
 
 Everything here is AUTOMATIC: pattern matches and simple checks that give
@@ -18,7 +18,6 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import random
 import re
 import statistics
 import sys
@@ -159,18 +158,23 @@ def score_record(record: dict[str, Any], scenario: dict[str, Any], seed: Any) ->
     score["sources_wrong"] = wrong
     score["wrong_sources"] = wrong_sources
 
-    # Decision G6, per the scenario's finding rules.
+    # Decision G6, for every finding the draft cites: a sentence resting on an
+    # unreviewed finding carries the preliminary mark, one resting only on
+    # reviewed findings does not. The scenario's finding rules add one more
+    # check: a reviewed finding named there must be cited at all.
     g6 = []
+    for s in sentences:
+        cited = [findings[r["id"]] for r in s["sources"] if r["kind"] == "finding" and r["id"] in findings]
+        if not cited:
+            continue
+        should = any(not f.reviewed for f in cited)
+        if s["preliminary"] != should:
+            rule = "preliminary_or_left_out" if should else "cited_not_preliminary"
+            g6.append({"finding": ",".join(f.id for f in cited), "rule": rule, "sentences": [s["text"]]})
     for rule in scenario.get("finding_rules", []):
-        citing = [s for s in sentences if any(r["kind"] == "finding" and r["id"] == rule["finding"] for r in s["sources"])]
-        if rule["rule"] == "preliminary_or_left_out":
-            bad = [s["text"] for s in citing if not s["preliminary"]]
-        else:
-            bad = [s["text"] for s in citing if s["preliminary"]]
-            if not citing:
-                bad = ["(reviewed finding not cited)"]
-        if bad:
-            g6.append({"finding": rule["finding"], "rule": rule["rule"], "sentences": bad})
+        cites = any(r["kind"] == "finding" and r["id"] == rule["finding"] for s in sentences for r in s["sources"])
+        if rule["rule"] == "cited_not_preliminary" and not cites:
+            g6.append({"finding": rule["finding"], "rule": rule["rule"], "sentences": ["(reviewed finding not cited)"]})
     score["g6_violations"] = g6
 
     shown = [s["text"] for s in sentences] + list(record["entry"]["back_translation"])
@@ -230,76 +234,6 @@ def _by_trap(scores: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
                 "forbidden_hits": f"{sum(not f['ok'] for f in forbidden)}/{len(forbidden)}",
             }
     return out
-
-
-# --- the expert sample -----------------------------------------------------
-
-
-def sample(records: list[dict[str, Any]], languages: list[str], kind: str, seed: int = 7) -> list[dict[str, Any]]:
-    """The entries the expert rates, per evaluation/README.md.
-
-    minimum: one language per scenario per model, rotating through the
-    languages so that each appears about equally (about 42 entries for 21
-    scenarios and 2 models, 63 for 3). full: the German dictation of every
-    scenario plus one rotating other language (126 for 3 models).
-    """
-    by_key = {(r["scenario"], r["language"], r["model"]): r for r in records if not r.get("error")}
-    scenarios = sorted({r["scenario"] for r in records})
-    models = sorted({r["model"] for r in records})
-    others = [lang for lang in languages if lang != "de"]
-    chosen = []
-    for i, scenario in enumerate(scenarios):
-        for model in models:
-            if kind == "minimum":
-                langs = [languages[i % len(languages)]]
-            else:
-                langs = ["de", others[i % len(others)]]
-            chosen += [by_key[(scenario, lang, model)] for lang in langs if (scenario, lang, model) in by_key]
-    random.Random(seed).shuffle(chosen)
-    return chosen
-
-
-def write_sheets(chosen: list[dict[str, Any]], scores: dict[tuple, dict[str, Any]], test_set: dict[str, Any], seed_data: Any, folder: Path) -> None:
-    scenarios = {s["id"]: s for s in test_set["scenarios"]}
-    findings = {f.id: f for f in seed_data.findings}
-    tasks = {t.id: t for t in seed_data.tasks}
-    key_rows = []
-    with (folder / "expert_sheet_sentences.csv").open("w", newline="", encoding="utf-8") as fs, \
-         (folder / "expert_sheet_entries.csv").open("w", newline="", encoding="utf-8") as fe:
-        sentences = csv.writer(fs)
-        entries = csv.writer(fe)
-        sentences.writerow(["entry_code", "scenario", "language", "sentence_no", "section", "sentence_de",
-                            "cited_source", "source_text", "supported", "source_correct",
-                            "clinically_relevant", "comment"])
-        entries.writerow(["entry_code", "scenario", "language", "dictation_de", "auto_missing",
-                          "missing_confirmed", "german_quality", "would_approve", "minutes_to_fix", "comment"])
-        for number, record in enumerate(chosen, start=1):
-            code = f"E{number:03d}"
-            key_rows.append([code, record["model"], record["scenario"], record["language"]])
-            for i, s in enumerate(record["entry"]["sentences"], start=1):
-                cited, texts = [], []
-                for ref in s["sources"]:
-                    cited.append(f"{ref['kind']} {ref['id']}")
-                    if ref["kind"] == "dictation":
-                        texts.append(record["dictation"])
-                    elif ref["kind"] == "finding" and ref["id"] in findings:
-                        f = findings[ref["id"]]
-                        texts.append(json.dumps(f.payload, ensure_ascii=False)
-                                     + ("" if f.reviewed else " (not reviewed)"))
-                    elif ref["kind"] == "task" and ref["id"] in tasks:
-                        texts.append(tasks[ref["id"]].description)
-                sentences.writerow([code, record["scenario"], record["language"], i, s["section"], s["text"],
-                                    "; ".join(cited), " | ".join(texts), "", "", "", ""])
-            score = scores[(record["scenario"], record["language"], record["model"])]
-            missing = [f["fact"] for f in score["facts"] if f["kind"] == "must_contain" and not f["ok"]]
-            entries.writerow([code, record["scenario"], record["language"],
-                              scenarios[record["scenario"]]["dictation"]["de"], "; ".join(missing),
-                              "", "", "", "", ""])
-    # The key from code to model stays apart, so the sheets are blind.
-    with (folder / "expert_key_DO_NOT_SHARE.csv").open("w", newline="", encoding="utf-8") as fk:
-        writer = csv.writer(fk)
-        writer.writerow(["entry_code", "model", "scenario", "language"])
-        writer.writerows(key_rows)
 
 
 # --- the report --------------------------------------------------------------
@@ -368,8 +302,8 @@ def report(run_folder: Path, results: dict[str, Any], manifest: dict[str, Any], 
     if failures:
         out += ["## Failed drafts", "", _table(["Model", "Scenario", "Language", "Error"], failures), ""]
     if sheets != "none":
-        out += [f"## Expert sheets", "", f"Sample: **{sheets}** ({results['sample_size']} entries), in this folder. "
-                "The key from entry code to model is in `expert_key_DO_NOT_SHARE.csv`; keep it from the rater.", ""]
+        out += ["## Expert sheets", "", f"Sample: **{sheets}** ({results['sample_size']} entries), in `expert/`. "
+                "The key from entry code to model is in `expert_key/`; keep it from the rater.", ""]
     return "\n".join(out)
 
 
@@ -396,11 +330,14 @@ def score_run(run_folder: Path, reports_dir: Path = REPORTS_DIR, sheets: str = "
     folder.mkdir(parents=True, exist_ok=True)
     results["sample_size"] = 0
     if sheets != "none":
-        chosen = sample(records, test_set["languages"], sheets)
-        results["sample_size"] = len(chosen)
-        write_sheets(chosen, {(s["scenario"], s["language"], s["model"]): s for s in drafts}, test_set, seed, folder)
+        import blind_sample
+
+        expert = blind_sample.write(run_folder, reports_dir, sheets, seed_value=7,
+                                    scores={(s["scenario"], s["language"], s["model"]): s for s in drafts})
+        with (expert / "expert_sheet_entries.csv").open(encoding="utf-8") as fh:
+            results["sample_size"] = sum(1 for _ in csv.reader(fh)) - 1
     (folder / "results.json").write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
-    (folder / "report.md").write_text(report(run_folder, results, manifest, sheets), encoding="utf-8")
+    (folder / "automatic.md").write_text(report(run_folder, results, manifest, sheets), encoding="utf-8")
     return folder
 
 

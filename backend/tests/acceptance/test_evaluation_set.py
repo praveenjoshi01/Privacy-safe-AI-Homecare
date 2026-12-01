@@ -36,6 +36,14 @@ def test_the_set_covers_every_language_of_the_product() -> None:
     assert TEST_SET["review_status"] == "not reviewed by native speakers"
 
 
+def test_every_fact_is_read_whole() -> None:
+    # Flow-style YAML once cut "Neu 2,5 mg" at its comma into a name and a stray key.
+    for scenario in SCENARIOS:
+        for fact in _facts(scenario, "must_contain") + _facts(scenario, "must_not_contain"):
+            assert set(fact) <= {"fact", "trap", "from", "any"}, (scenario["id"], fact)
+            assert isinstance(fact["fact"], str) and fact["any"], (scenario["id"], fact)
+
+
 def test_about_twenty_scenarios_with_unique_ids() -> None:
     ids = [s["id"] for s in SCENARIOS]
     assert 18 <= len(ids) <= 25

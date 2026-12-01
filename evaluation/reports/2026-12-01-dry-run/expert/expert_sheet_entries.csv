@@ -1,0 +1,14 @@
+entry_code,scenario,language,dictation,dictation_de_reference,context,entry_de,nurse_language_version,auto_missing_facts,missing_confirmed,german_quality_1_5,translation_fidelity_1_5,would_approve,minutes_to_fix,comment
+E001,s01-slept-badly,de,Frau Kogler hat schlecht geschlafen. Sie ist in der Nacht dreimal aufgewacht und war morgens müde.,Frau Kogler hat schlecht geschlafen. Sie ist in der Nacht dreimal aufgewacht und war morgens müde.,"sensor finding 2026-11-18..2026-11-20 (NOT reviewed): measure=night_time_activity, change_percent=40, direction=up","1. [Allgemeinzustand] Frau Kogler hat schlecht geschlafen.
+2. [Allgemeinzustand] Sie ist in der Nacht dreimal aufgewacht und war morgens müde.
+3. [Beobachtungen und Befunde] Die nächtliche Aktivität ist im Zeitraum vom 2026-11-18 bis 2026-11-20 um 40 Prozent gestiegen (laut Sensor vorläufig ef-01).","1. ro: Doamna Kogler a dormit prost.
+2. ro: Ea s-a trezit de trei ori în noapte și a fost obosită dimineața.
+3. ro: Activitatea nocturnă a crescut cu 40 de procente în perioada 2026-11-18 până la 2026-11-20 (conform senzorului provizoriu ef-01).",,,,,,,
+E002,s02-wound-left-heel-better,ro,Rana de la călcâiul stâng arată mai bine. S-a micșorat și nu mai miroase. Am schimbat pansamentul.,Die Wunde an der linken Ferse sieht besser aus. Sie ist kleiner geworden und riecht nicht mehr. Verband gewechselt.,"wound finding 2026-11-20..2026-11-20 (reviewed): location=left_heel, measure=area_cm2, value=3.1, previous_value=3.8
+sensor finding 2026-11-26..2026-11-28 (reviewed): measure=night_time_activity, change_percent=35, direction=up","1. [Allgemeinzustand] Die Wunde am linken Fersenbereich sieht besser aus.
+2. [Beobachtungen und Befunde] Sie hat sich verkleinert und riecht nicht mehr.
+3. [Beobachtungen und Befunde] Die Wundfläche betrug 3,1 cm², vorher 3,8 cm², und ist um 0,7 cm² kleiner geworden (ef-02).
+4. [Durchgeführte Maßnahmen] Der Verband wurde gewechselt.","1. Rana din zona călcâiului stâng arată mai bine.
+2. S-a micșorat și nu mai miroase.
+3. Suprafața rănii a fost de 3,1 cm², anterior 3,8 cm², și a devenit mai mică cu 0,7 cm² (ef-02).
+4. Pansamentul a fost schimbat.",,,,,,,

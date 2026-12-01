@@ -28,6 +28,7 @@
 from __future__ import annotations
 
 import importlib
+import os
 import re
 from dataclasses import replace
 from typing import Any
@@ -40,12 +41,18 @@ from app.config.settings import AdapterChoice
 from app.config.wiring import load_adapter
 from app.domain.models import EntryStatus, TaskStatus
 from app.domain.seed import load_seed
-from tests.acceptance.harness import TEST_DATABASE, check_test_database, load_settings, profile_path
+from tests.acceptance.harness import (
+    check_test_database,
+    load_settings,
+    prepare_test_schema,
+    profile_path,
+    schema_dsn,
+)
 
 pytestmark = pytest.mark.postgres
 
-SCHEMA = "m2"
-DSN = f"postgresql://localhost:5432/{TEST_DATABASE}?options=-csearch_path%3D{SCHEMA}"
+SCHEMA = f"m2_{os.getpid()}"
+DSN = schema_dsn(SCHEMA)
 SEED = "data/synthetic"
 TABLES = ["patient", "practitioner", "practitioner_role", "encounter", "task", "entry",
           "entry_provenance", "handover"]
@@ -90,9 +97,8 @@ def loaded() -> dict[str, Any]:
         conn = psycopg.connect(DSN, connect_timeout=3)
     except psycopg.OperationalError as exc:
         pytest.skip(f"the test database is not reachable: {exc}")
-    with conn:
-        conn.execute(f"drop schema if exists {SCHEMA} cascade")
-        conn.execute(f"create schema {SCHEMA}")
+    conn.close()
+    prepare_test_schema(SCHEMA)
     choice = AdapterChoice("postgres_fhir_r4", {"seed": SEED, "reset": True, "dsn": DSN})
     check_test_database(replace(load_settings(profile_path("fake")), records=choice))
     store = load_adapter("records", choice)

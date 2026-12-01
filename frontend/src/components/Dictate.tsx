@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import * as api from '../api/client'
 import type { EntryView } from '../api/client'
 import { useAuth } from '../auth'
+import { explain } from '../errors'
 import { ErrorLine } from './Status'
 import { Recorder } from './Recorder'
 import { useLoad } from './useLoad'
@@ -19,6 +20,16 @@ export function Dictate({ visitId }: { visitId: string }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  const [elapsed, setElapsed] = useState(0)
+
+  useEffect(() => {
+    if (!busy) return
+    const started = Date.now()
+    setElapsed(0)
+    const timer = setInterval(() => setElapsed(Math.floor((Date.now() - started) / 1000)), 1000)
+    return () => clearInterval(timer)
+  }, [busy])
+
   const modelList = models.result.state === 'ready' ? models.result.data : null
   const chosen = model || modelList?.default || ''
 
@@ -29,7 +40,7 @@ export function Dictate({ visitId }: { visitId: string }) {
       const view = await make()
       navigate(`/entries/${view.entry.id}`, { state: { rejected: view.rejected } })
     } catch (e) {
-      setError((e as Error).message)
+      setError(explain(e))
       setBusy(false)
     }
   }
@@ -37,6 +48,7 @@ export function Dictate({ visitId }: { visitId: string }) {
   return (
     <section aria-labelledby="dictate-h" className="stack">
       <h2 id="dictate-h">Dictate</h2>
+      <fieldset className="plain" disabled={busy}>
       <div className="row">
         <label>
           Spoken language
@@ -94,7 +106,12 @@ export function Dictate({ visitId }: { visitId: string }) {
           }
         />
       )}
-      {busy && <p role="status">This can take a minute with a real model.</p>}
+      </fieldset>
+      {busy && (
+        <p role="status" className="notice">
+          Drafting, this takes about a minute. Please stay on this page. {elapsed} s so far.
+        </p>
+      )}
       <ErrorLine message={error} />
       <p className="hint">Audio is used once for the draft and is not stored.</p>
     </section>

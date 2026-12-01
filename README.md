@@ -44,6 +44,14 @@ Synthetic users only. These passwords are for the demo; the salted hashes live i
 
 Frontend tests: `cd frontend && pnpm test`.
 
+In dev mode React renders every page twice, so each read shows up twice in the audit log. A production build does not do this.
+
+### Trying the microphone by hand
+
+1. Run `make db-start`, `make seed` and `make demo`, open http://localhost:5173 and sign in as `ana`.
+2. Open a visit, choose "Record audio", press "Start recording" (allow the microphone), speak for 10 to 20 seconds, then press "Stop recording".
+3. Press "Create draft from audio" and wait about a minute and a half. The draft appears for review. No audio file is stored anywhere. "or choose an audio file" sends a file the same way.
+
 ## Replace a part
 
 Each outside dependency sits behind a port. To swap one, add a module under `backend/app/adapters/<folder>/` with a `build(options)` function and name it in `backend/config.yaml`. Details in [docs/CONTRACT.md](docs/CONTRACT.md).

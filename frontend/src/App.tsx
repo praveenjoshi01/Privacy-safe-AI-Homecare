@@ -40,7 +40,7 @@ function Home() {
   return (
     <>
       <h1>Reviewer</h1>
-      <p>The reviewer role has no screen in this demo. Approved entries can be read through their link.</p>
+      <p>A reviewer's work happens in the partner's system, so this demo has no reviewer screen.</p>
     </>
   )
 }

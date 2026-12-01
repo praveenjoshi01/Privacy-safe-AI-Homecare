@@ -16,6 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.formparsers import MultiPartParser
 
 from app.api.auth import Credentials, TokenStore
 from app.config.settings import load_settings
@@ -24,6 +25,13 @@ from app.core.workflow import EntryView, Workflow
 from app.domain.errors import DomainError, InvalidState, NotAllowed, NotFound
 from app.domain.models import EntryStatus, User
 from app.ports import ModelError, ModelUnavailable, SpeechError, SpeechUnavailable
+
+# Audio stays in memory. Starlette would move an upload over 1 MB to a temporary file,
+# so the limit is raised above the largest upload accepted here (decision G7).
+MAX_AUDIO_BYTES = 50 * 1024 * 1024
+MultiPartParser.spool_max_size = MAX_AUDIO_BYTES + 1024 * 1024
+MultiPartParser.max_part_size = MAX_AUDIO_BYTES + 1024 * 1024
+
 
 class Unauthorized(Exception):
     """No valid token, or a wrong user name or password."""
@@ -68,6 +76,16 @@ def create_app(
 
     def error(exc: Exception, status: int) -> JSONResponse:
         return JSONResponse({"error": type(exc).__name__, "detail": str(exc)}, status_code=status)
+
+    @app.middleware("http")
+    async def limit_audio(request: Request, call_next):
+        size = request.headers.get("content-length", "0")
+        if request.url.path.endswith("/dictation/audio") and size.isdigit() and int(size) > MAX_AUDIO_BYTES:
+            return JSONResponse(
+                {"error": "ValidationError", "detail": "the audio is larger than 50 MB"},
+                status_code=422,
+            )
+        return await call_next(request)
 
     @app.exception_handler(Unauthorized)
     async def unauthorized(_: Request, exc: Unauthorized) -> JSONResponse:

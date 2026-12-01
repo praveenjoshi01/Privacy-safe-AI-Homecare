@@ -4,6 +4,7 @@ import * as api from '../api/client'
 import type { Handover as HandoverData } from '../api/client'
 import { ErrorLine, Waiting } from '../components/Status'
 import { useLoad } from '../components/useLoad'
+import { explain } from '../errors'
 import { formatTime } from '../format'
 
 function Group({ title, items }: { title: string; items: string[] }) {
@@ -35,7 +36,7 @@ export default function Handover() {
     try {
       set(await api.acknowledgeHandover(h.id))
     } catch (e) {
-      setError((e as Error).message)
+      setError(explain(e))
     } finally {
       setBusy(false)
     }

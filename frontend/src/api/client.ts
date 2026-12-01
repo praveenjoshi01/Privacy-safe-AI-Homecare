@@ -2,6 +2,7 @@
 // Endpoints and shapes are described in docs/CONTRACT.md section 6.
 
 const BASE = '/api'
+export const REQUEST_TIMEOUT_MS = 10 * 60 * 1000
 
 export type Availability = { name: string; available: boolean }
 
@@ -102,11 +103,13 @@ export type Language = { code: string; name: string }
 export class ApiError extends Error {
   status: number
   kind: string
+  detail: string
 
   constructor(status: number, kind: string, message: string) {
     super(message)
     this.status = status
     this.kind = kind
+    this.detail = message
   }
 }
 
@@ -130,8 +133,15 @@ export async function request<T>(path: string, init: RequestInit = {}): Promise<
   }
   let reply: Response
   try {
-    reply = await fetch(BASE + path, { ...init, headers })
-  } catch {
+    // A real draft takes one to two minutes on the local models, so the limit is generous.
+    reply = await fetch(BASE + path, {
+      ...init,
+      headers,
+      signal: init.signal ?? AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    })
+  } catch (e) {
+    if ((e as Error).name === 'TimeoutError')
+      throw new ApiError(0, 'Timeout', 'The server took too long to answer.')
     throw new ApiError(0, 'Network', 'The server cannot be reached.')
   }
   if (!reply.ok) {

@@ -347,6 +347,18 @@ wheels = [
 ]
 
 [[package]]
+name = "fhirclient"
+version = "4.4.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "requests" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/65/49/bd3afa53c5d3ba4ee32fffadc19b31a64ffc5371fde5784c7dd4bad9b79a/fhirclient-4.4.0.tar.gz", hash = "sha256:922d6110f941741a67fdb8dc3afdeba21b8d1f30beafde7d2fbe523cf9192188", size = 264766, upload-time = "2026-02-10T15:37:59.339Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e9/8b/e830f6034b05ab3eecea02648b78f3c9b0218443c77a8fa83c5a423e4848/fhirclient-4.4.0-py3-none-any.whl", hash = "sha256:85f25b11b2303ded7780708edc85aaf21be60fbd6439409b44085bcc1a991589", size = 425925, upload-time = "2026-02-10T15:37:57.862Z" },
+]
+
+[[package]]
 name = "filelock"
 version = "4.3.2"
 source = { registry = "https://pypi.org/simple" }
@@ -423,6 +435,7 @@ dependencies = [
 
 [package.dev-dependencies]
 acceptance = [
+    { name = "fhirclient" },
     { name = "pytest-bdd" },
 ]
 dev = [
@@ -450,7 +463,10 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-acceptance = [{ name = "pytest-bdd", specifier = ">=9.0.1" }]
+acceptance = [
+    { name = "fhirclient", specifier = ">=4.4.0" },
+    { name = "pytest-bdd", specifier = ">=9.0.1" },
+]
 dev = [
     { name = "httpx2" },
     { name = "pytest", specifier = ">=8" },

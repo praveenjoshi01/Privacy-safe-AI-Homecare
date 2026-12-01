@@ -266,7 +266,7 @@ These are the decisions the build will follow. Items marked "needs sign-off" are
 | G4 | Sending real data to any hosted model requires: a data processing agreement, agreed retention terms, placeholder names in the text, and written approval | Needs sign-off |
 | G5 | Nothing enters the record without a named nurse's approval. The database enforces this, not the screen | Decided |
 | G6 | Unreviewed findings are shown as preliminary in a draft, or left out | Decided |
-| G7 | Audio is never stored. It is held in memory while it is transcribed and then dropped. The transcript is kept with the entry as its source. (Changed 2026-12-01 after the contract check: stricter than the first draft, which kept audio until approval) | Needs sign-off |
+| G7 | Audio is never kept. The upload is held in memory, transcribed, and dropped. For one audio format the speech step needs a temporary file; it is removed before the request returns, also on failure. The transcript is kept with the entry as its source. (Changed 2026-12-01 after the contract check: stricter than the first draft, which kept audio until approval) | Needs sign-off |
 | G8 | Every read, create, edit and approval is written to the audit log with who, what, when | Decided |
 | G9 | Application logs contain IDs and timings only, never dictation or entry text | Decided |
 | G10 | Names known to the record (client, nurse) are replaced with placeholders before text reaches any model, local or hosted. Names of other people mentioned in a dictation are not recognised yet; see the open points | Decided, with a known limit |

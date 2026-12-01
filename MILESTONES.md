@@ -11,10 +11,10 @@ Last updated: 2026-12-01
 | M0 | Spec agreed | done | [ ] |
 | M1 | Skeleton runs | done | [ ] |
 | W1 | Wave 1 contract check | done: contract frozen at version 1 | |
-| M2 | Data in place | done, Tester confirmation pending | [ ] |
+| M2 | Data in place | done, confirmed independently by the Tester | [ ] |
 | M3 | Models wired | done for local models and speech; Claude waits for the key | [ ] |
-| M4 | Draft loop works | not started | [ ] |
-| M5 | Review and approval | not started | [ ] |
+| M4 | Draft loop works | done on both local models | [ ] |
+| M5 | Review and approval | done; microphone still to be tried by hand | [ ] |
 | M6 | Handover | not started | [ ] |
 | M7 | Model comparison | not started | [ ] |
 | M8 | Demo ready | not started | [ ] |
@@ -55,7 +55,7 @@ State: met. `make dev` starts backend and frontend, Postgres runs as a backgroun
 
 Done when: the synthetic clients load into Postgres as valid FHIR R4 and read back unchanged.
 
-State: the Lead ran the test for this on the merged main line and it passed against the real `homecare_test` database (2026-12-01). Validation is structural, against the R4B models of the library; Developer A also parsed all 188 resources once with the true R4 models. Details in [docs/storage.md](docs/storage.md). The Tester's independent confirmation is pending.
+State: the Lead ran the test for this on the merged main line and it passed against the real `homecare_test` database (2026-12-01). Validation is structural, against the R4B models of the library; Developer A also parsed all 188 resources once with the true R4 models. Details in [docs/storage.md](docs/storage.md). The Tester confirmed it independently on 2026-12-01 with a second library (`fhirclient`, built from FHIR 4.0.1) and hand checks from the R4 specification. Not checked: profiles, extensible bindings, the official HL7 validator.
 
 ## M3 Models wired
 
@@ -71,25 +71,29 @@ State: met for the two local models, as reported by Developer B from live runs; 
 
 ## M4 Draft loop works
 
-- [ ] Context collected for a visit: recent entries, open tasks, findings
-- [ ] Names replaced with placeholders before the model call, restored after
-- [ ] German draft with a source on every sentence
-- [ ] Source check rejects sentences with missing or invalid sources
-- [ ] Unreviewed findings marked preliminary
-- [ ] Back-translation into the nurse's language
+- [x] Context collected for a visit: recent entries, open tasks, findings
+- [x] Names replaced with placeholders before the model call, restored after
+- [x] German draft with a source on every sentence
+- [x] Source check rejects sentences with missing or invalid sources
+- [x] Unreviewed findings marked preliminary
+- [x] Back-translation into the nurse's language
 
 Done when: a dictated sample in a non-German language produces a sourced German draft and a back-translation, and a planted invented fact is rejected.
 
+State: met. The Lead ran a Romanian dictation with four negations on the demo setup (`qwen3.8-27b`, 43 seconds): every negation survived, the sensor finding was marked preliminary, nothing was rejected. Developer B ran 7 dictations in 6 languages on both local models; all kept their meaning by B's own reading. Known limits: an invented sentence that cites the dictation still passes the source check, and only names known to the record are masked.
+
 ## M5 Review and approval
 
-- [ ] Screen: dictate or type, see draft and back-translation side by side, sources visible
-- [ ] Edit, approve, discard
-- [ ] Database refuses an entry without an approver
-- [ ] Audit log records read, create, edit, approve
-- [ ] Audio never written to disk: none exists after a draft, an approval or a discard
-- [ ] Login with nurse, reviewer, admin roles
+- [x] Screen: dictate or type, see draft and back-translation side by side, sources visible
+- [x] Edit, approve, discard
+- [x] Database refuses an entry without an approver
+- [x] Audit log records read, create, edit, approve
+- [x] Audio never written to disk: none exists after a draft, an approval or a discard
+- [x] Login with nurse, reviewer, admin roles
 
 Done when: a nurse can go from dictation to an approved entry in the browser, and an attempt to write an unapproved entry straight to the record fails.
+
+State: met for typed dictation and for an uploaded audio file. The Lead did the typed path in the browser on the demo setup: Romanian dictation, German and Romanian side by side, approval, 13 audit records in Postgres, no audio file left anywhere. Raw SQL writes of an unapproved entry are refused by the database. Open: recording with a real microphone has not been tried by anyone; see the README for how.
 
 ## M6 Handover
 

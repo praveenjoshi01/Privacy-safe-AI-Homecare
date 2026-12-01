@@ -8,6 +8,12 @@
       "port": 8000
     },
     {
+      "name": "backend-demo",
+      "runtimeExecutable": "make",
+      "runtimeArgs": ["backend-demo"],
+      "port": 8000
+    },
+    {
       "name": "frontend",
       "runtimeExecutable": "make",
       "runtimeArgs": ["frontend"],

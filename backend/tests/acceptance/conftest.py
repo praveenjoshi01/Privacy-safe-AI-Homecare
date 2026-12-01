@@ -34,21 +34,12 @@ EXPECTED_FAILURES = {
 }
 
 # Expected failures that hold only for one profile: profile -> {tag: reason}.
-EXPECTED_FAILURES_BY_PROFILE = {
-    "records-postgres": {
-        "g5_author_approves": (
-            "defect D2 (reported 2026-12-01): the Postgres store does not enforce store "
-            "rule 4; an entry approved by someone other than its author is saved"
-        ),
-    },
-}
+# Defect D2 (Postgres store did not enforce rule 4) was fixed in Developer A's
+# Wave 2; the Lead removed its marks at the Wave 2 merge.
+EXPECTED_FAILURES_BY_PROFILE: dict[str, dict[str, str]] = {}
 
 # Examples of a scenario outline that are expected to fail: (tag, first column) -> reason.
-EXPECTED_FAILING_EXAMPLES = {
-    ("g5_database", "an approved entry approved by someone else"): (
-        "defect D2 (reported 2026-12-01): schema_r4.sql has no constraint for store rule 4"
-    ),
-}
+EXPECTED_FAILING_EXAMPLES: dict[tuple[str, str], str] = {}
 
 DRIVERS = ["workflow", "http"]
 

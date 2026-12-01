@@ -9,6 +9,7 @@ from __future__ import annotations
 import importlib
 from typing import Any
 
+from app.config.logging_setup import configure_logging
 from app.config.settings import AdapterChoice, Settings, load_settings
 from app.core.workflow import Workflow
 
@@ -36,6 +37,7 @@ def load_adapter(port: str, choice: AdapterChoice) -> Any:
 
 
 def build_workflow(settings: Settings | None = None) -> Workflow:
+    configure_logging()
     settings = settings or load_settings()
     models = {}
     for choice in settings.language_models:

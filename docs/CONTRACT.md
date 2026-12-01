@@ -19,7 +19,7 @@ The code is the source of truth. This document explains it; where they differ, t
 
 Two rules for all code:
 
-- **Logging:** only through the standard `logging` module, with logger names under `app.`. A log line holds ids, names of models, counts and timings. It never holds dictation, entry, transcript or prompt text, and never a person's name (decision G9).
+- **Logging:** only through the standard `logging` module, with logger names under `app.`. `app.config.logging_setup` pins the HTTP and model client libraries to WARNING, because at debug level they log prompts. A log line holds ids, names of models, counts and timings. It never holds dictation, entry, transcript or prompt text, and never a person's name (decision G9).
 - **Heavy libraries:** imported inside the function or adapter that needs them, not at the top of a module, so the tests run without them.
 
 ## 2. Domain types
@@ -216,7 +216,9 @@ The API owns login. User names and salted password hashes live in a file inside 
 
 ### Audio
 
-The uploaded audio is held in memory for the one request, handed to the speech port, and dropped. The API never writes it to disk and keeps no reference to it. There is nothing to delete later (decision G7).
+The uploaded audio is held in memory for the one request, handed to the speech port, and dropped. The API never writes it to disk and keeps no reference to it, and it refuses uploads over 50 MB. The speech adapter may write a temporary file for a format it cannot read from memory, and removes it before returning. Nothing is left to delete later (decision G7).
+
+The transcript of what was understood is part of the entry (`entry.transcript`) and is shown to the nurse beside the draft, so a speech recognition error can be seen.
 
 ### Errors
 

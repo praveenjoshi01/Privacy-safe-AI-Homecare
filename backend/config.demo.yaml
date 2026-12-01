@@ -20,7 +20,7 @@ adapters:
     - name: claude-opus-5-5
       adapter: claude
       options: {model: claude-opus-5-5}
-  default_language_model: gemma3-27b
+  default_language_model: qwen3.8-27b
 
   records:
     adapter: postgres_fhir_r4
@@ -31,10 +31,10 @@ adapters:
     adapter: fixtures
     options: {seed: data/synthetic}
 
-  # In memory until the Postgres audit adapter lands in Wave 2.
+  # Append-only table in Postgres.
   audit:
-    adapter: fake
-    options: {}
+    adapter: postgres
+    options: {dsn: "postgresql://localhost:5432/homecare"}
 
 data:
   languages: ../data/languages.yaml

@@ -16,8 +16,8 @@ Last updated: 2026-12-01
 | M4 | Draft loop works | done on both local models | [ ] |
 | M5 | Review and approval | done; microphone still to be tried by hand | [ ] |
 | M6 | Handover | done | [ ] |
-| M7 | Model comparison | in progress: test set, runner and scoring built; full run in Wave 4 | [ ] |
-| M8 | Demo ready | in progress: demo script written; final walk-through in Wave 4 | [ ] |
+| M7 | Model comparison | in progress: the full run of 441 drafts started 2026-12-01 | [ ] |
+| M8 | Demo ready | done from a fresh clone; microphone and the Claude step in the browser are for the owner | [ ] |
 
 ## M0 Spec agreed
 
@@ -118,12 +118,14 @@ Done when: the report exists and names a model, with the human ratings included 
 
 ## M8 Demo ready
 
-- [ ] Seeded demo data and a short demo script
-- [ ] Model picker in the interface, for showing the three side by side
-- [ ] One command to start everything from a clean checkout
-- [ ] README: what it is, how to run it, how to swap an adapter
+- [x] Seeded demo data and a short demo script
+- [x] Model picker in the interface, for showing the three side by side
+- [x] One command to start everything from a clean checkout
+- [x] README: what it is, how to run it, how to swap an adapter
 
 Done when: someone other than the builder follows the README and completes the demo script.
+
+State: met on 2026-12-01. The Lead cloned the repository fresh from GitHub, followed the README (`make setup`, `make seed`, `make demo`) and walked [docs/demo-script.md](docs/demo-script.md) in the browser: ana signs in, types a Romanian dictation, gets the German draft with the Romanian version and a preliminary mark in under 20 seconds, approves; maria opens her own visit for the same client, reads the handover built from the approved entries, acknowledges; the admin sees it all in the audit log. The audio path was done by uploading a synthetic Romanian clip: transcribed, drafted, and no audio file left anywhere. Developer C walked the edit, discard and compare-models steps. Not walked by anyone: recording with a real microphone, and the Claude step in the browser (Claude was verified live through the same drafting path, without the browser).
 
 ## Waiting on
 

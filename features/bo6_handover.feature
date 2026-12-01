@@ -33,3 +33,12 @@ Feature: BO6 The next nurse gets a handover of what changed
     When the nurse "maria" opens the handover for client "c-01"
     And "ruth" acknowledges the handover
     Then this is refused as not allowed
+
+  # Expected to fail: a Wave 3 rule, not merged yet. The reviewed wound
+  # finding f-002 says the heel wound got smaller; the nurse dictated that
+  # it got larger. The next nurse must be told to look.
+  @http @expected_failure @bo6_disagreement
+  Scenario: A disagreement between the dictation and a finding is listed under things to watch
+    Given the nurse "ana" has an approved entry from the dictation "Rana de la călcâiul stâng s-a mărit." in "ro" for visit "v-01"
+    When the nurse "maria" opens the handover for client "c-01"
+    Then the handover lists the heel wound under things to watch

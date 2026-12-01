@@ -27,6 +27,14 @@ from tests.acceptance.mutations import MUTATIONS
 
 EXPECTED_FAILURES = {
     "bo7_report": "Wave 2 and 3: the model comparison test set, runner and report do not exist yet",
+    "bo1_no_ids": "Wave 3 rule, not merged yet: no ids or placeholders in any text shown to a nurse",
+    "bo5_task_not_dictated": "Wave 3 rule, not merged yet: a task appears in an entry only when dictated",
+    "bo6_disagreement": (
+        "Wave 3 rule, not merged yet: the handover lists a disagreement between "
+        "dictation and finding under watch"
+    ),
+    "g5_handover_approved_only": "Wave 3 store rule (Developer A), not merged yet: a stored handover references approved entries only",
+    "g5_handover_frozen": "Wave 3 store rule (Developer A), not merged yet: an acknowledged handover cannot be changed",
     "g10_third_person": (
         "documented limit (docs/CONTRACT.md section 5): only names the record knows "
         "are replaced; a third person named in a dictation reaches the model"
@@ -73,17 +81,17 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
             item.add_marker(pytest.mark.skip(reason="calls a real model; run with -m live"))
         for tag, reason in EXPECTED_FAILURES_BY_PROFILE.get(selected_profile(), {}).items():
             if item.get_closest_marker(tag) is not None:
-                item.add_marker(pytest.mark.xfail(reason=reason, strict=True))
+                item.add_marker(pytest.mark.xfail(reason=reason, strict=True, raises=AssertionError))
         example = callspec.params.get("_pytest_bdd_example", {}) if callspec else {}
         for (tag, first), reason in EXPECTED_FAILING_EXAMPLES.items():
             if item.get_closest_marker(tag) is not None and first in example.values():
-                item.add_marker(pytest.mark.xfail(reason=reason, strict=True))
+                item.add_marker(pytest.mark.xfail(reason=reason, strict=True, raises=AssertionError))
         if item.get_closest_marker("expected_failure") is not None:
             reason = next(
                 (r for tag, r in EXPECTED_FAILURES.items() if item.get_closest_marker(tag)),
                 "expected failure without a stated reason",
             )
-            item.add_marker(pytest.mark.xfail(reason=reason, strict=True))
+            item.add_marker(pytest.mark.xfail(reason=reason, strict=True, raises=AssertionError))
         keep.append(item)
     if drop:
         config.hook.pytest_deselected(items=drop)

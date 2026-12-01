@@ -26,6 +26,7 @@ from app.domain.models import (
     EntryStatus,
     Finding,
     FindingType,
+    Gender,
     Origin,
     Period,
     Review,
@@ -123,7 +124,11 @@ def _user(raw: dict[str, Any]) -> User:
 
 def _client(raw: dict[str, Any]) -> Client:
     return Client(
-        raw["id"], raw["given_name"], raw["family_name"], date.fromisoformat(raw["birth_date"])
+        raw["id"],
+        raw["given_name"],
+        raw["family_name"],
+        date.fromisoformat(raw["birth_date"]),
+        Gender(raw.get("gender", "unknown")),
     )
 
 

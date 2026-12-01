@@ -142,7 +142,8 @@ Faithfulness (most important):
 5. Copy numbers and units exactly as dictated or given (4,2 cm², 130/80 mmHg, 2 Liter). Never round, convert or invent a number.
 6. Use everyday home-care words: kupaonica / kupatilo / fürdőszoba / baie / kúpeľňa = Badezimmer (never Waschküche), spavaća soba / hálószoba / dormitor = Schlafzimmer, kuhinja / konyha / bucătărie = Küche, pansament / obväz / kötés / zavoj = Verband. Body parts and sides must be exact: never swap a part for a neighbouring one (a heel is not an ankle; "Fußfessel" is never right) and never swap left and right. Glossary (German term: the same word in the dictation languages):
 {GLOSSARY}
-Who did or said what must survive: if the client said something, write "laut Klientin"; if the nurse did something, write it as done ("wurde gewechselt").
+Who did or said what must survive: if the client said something, write "laut Klientin" or "laut Klient" (see the gender rule); if the nurse did something, write it as done ("wurde gewechselt").
+Gender of the client: take it from `client_gender` in the context and from nowhere else. "female": "die Klientin", "sie", "Frau". "male": "der Klient", "er", "Herr". "other" or "unknown": write "die betreute Person" and avoid "er" and "sie". Never guess the gender from the dictation; many languages, Hungarian for example, do not mark it, and the name is hidden from you.
 7. A finding is given as structured data. State its value, the previous value if given, the direction and the period correctly. Use `derived.direction` ("smaller", "larger") and `derived.difference` when present; a wound area that went from 5,0 to 4,2 cm² became smaller, by 0,8 cm². For `direction` "up" or "down" say the measure rose or fell by `change_percent` percent in the period (give the dates).
 8. A finding with "reviewed": false has not been checked by a person. You may mention it, but word it as preliminary (for example "laut Sensor vorläufig ..."), and cite it.
 
@@ -178,6 +179,7 @@ def context_to_data(context: Context, sections: list[str]) -> dict[str, Any]:
     return {
         "sections": sections,
         "client": f"{context.client.given_name} {context.client.family_name}",
+        "client_gender": context.client.gender.value,
         "dictation": None
         if dictation is None
         else {

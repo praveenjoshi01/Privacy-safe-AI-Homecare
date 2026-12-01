@@ -48,6 +48,15 @@ class TaskStatus(StrEnum):
     DONE = "done"
 
 
+class Gender(StrEnum):
+    """Administrative gender, as FHIR `Patient.gender` has it."""
+
+    FEMALE = "female"
+    MALE = "male"
+    OTHER = "other"
+    UNKNOWN = "unknown"
+
+
 class SourceKind(StrEnum):
     """Where a sentence in an entry comes from."""
 
@@ -77,6 +86,9 @@ class Client:
     given_name: str
     family_name: str
     birth_date: date
+    # Needed to write correct German ("der Klient" or "die Klientin"). The
+    # model never sees the name, so without this it has to guess.
+    gender: Gender = Gender.UNKNOWN
 
 
 @dataclass(frozen=True)

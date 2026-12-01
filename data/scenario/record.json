@@ -7,8 +7,8 @@
     { "id": "a-01", "name": "admin", "display_name": "Admin Demo", "role": "admin", "language": "de" }
   ],
   "clients": [
-    { "id": "c-01", "given_name": "Hilde", "family_name": "Musterfrau", "birth_date": "1941-03-14" },
-    { "id": "c-02", "given_name": "Franz", "family_name": "Beispiel", "birth_date": "1938-09-02" }
+    { "id": "c-01", "given_name": "Hilde", "family_name": "Musterfrau", "birth_date": "1941-03-14", "gender": "female" },
+    { "id": "c-02", "given_name": "Franz", "family_name": "Beispiel", "birth_date": "1938-09-02", "gender": "male" }
   ],
   "visits": [
     { "id": "v-01", "client_id": "c-01", "nurse_id": "n-01", "started_at": "2026-12-01T08:30:00+00:00" },

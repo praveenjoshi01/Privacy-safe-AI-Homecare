@@ -1,0 +1,46 @@
+# The demo configuration: real parts instead of stand-ins. Owned by the Lead.
+#
+# Start with `make demo`. Needs Postgres running (`make db-start`), the demo
+# data loaded once (`make seed`), and Ollama running with the two models.
+# Everything here runs on this machine. The Claude entry is listed but is
+# unavailable, and never the default, unless a key is in `.env`.
+
+adapters:
+  speech:
+    adapter: whisper
+    options: {model: mlx-community/whisper-large-v3-turbo}
+
+  language_models:
+    - name: gemma3-27b
+      adapter: ollama
+      options: {model: "gemma3:27b", temperature: 0, seed: 0}
+    - name: qwen3.8-27b
+      adapter: ollama
+      options: {model: "qwen3.8:27b-mlx", temperature: 0, seed: 0, think: false}
+    - name: claude-opus-5-5
+      adapter: claude
+      options: {model: claude-opus-5-5}
+  default_language_model: gemma3-27b
+
+  records:
+    adapter: postgres_fhir_r4
+    # No `reset`: the demo keeps what was entered. `make seed` starts over.
+    options: {seed: data/synthetic, dsn: "postgresql://localhost:5432/homecare"}
+
+  findings:
+    adapter: fixtures
+    options: {seed: data/synthetic}
+
+  # In memory until the Postgres audit adapter lands in Wave 2.
+  audit:
+    adapter: fake
+    options: {}
+
+data:
+  languages: ../data/languages.yaml
+  entry_template: ../data/templates/entry_template.de.yaml
+
+api:
+  cors_origins:
+    - http://localhost:5173
+    - http://127.0.0.1:5173

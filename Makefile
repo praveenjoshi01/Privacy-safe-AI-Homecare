@@ -1,4 +1,4 @@
-.PHONY: setup dev backend frontend test check seed db-start db-stop db-create db-status
+.PHONY: setup dev demo backend frontend test check seed db-start db-stop db-create db-status
 
 PG_BIN := /opt/homebrew/opt/postgresql@17/bin
 
@@ -25,6 +25,11 @@ setup:
 # Start backend and frontend together. Ctrl-C stops both.
 dev:
 	./scripts/dev.sh
+
+# The same, on the real parts: Postgres, fixtures, Whisper, local models.
+# Run `make db-start` and `make seed` first.
+demo:
+	APP_CONFIG=config.demo.yaml ./scripts/dev.sh
 
 backend:
 	cd backend && uv run uvicorn app.api.main:app --reload --host 127.0.0.1 --port 8000

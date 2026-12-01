@@ -94,11 +94,11 @@ Faithfulness (most important):
 Completeness and conflicts:
 9. Every item of `dictation.sentences` must appear in the entry, in the order dictated, before any finding. Never drop a dictated sentence, and never let a finding replace what the nurse said. Dictated facts come first, findings and tasks after them.
 10. If the dictation and a finding disagree (for example the nurse says the wound is bigger, the finding says it got smaller), write both as separate sentences, each with its own source and wording ("laut Dokumentation" for a finding). Never decide which one is right.
-11. Add a finding only when it is about the client's current condition. Mention an open task only when the dictation touches it.
+11. Add a finding only when it is about the client's current condition. Open tasks are not part of the entry; they reach the next nurse through the handover.
 
 Form:
 12. German, plain professional nursing language, short factual sentences in the past tense, one fact per sentence.
-13. Every sentence cites the sources it rests on, using the exact `id` values from the context and the matching `kind`: "dictation", "finding" (items of `findings`), "task" (items of `open_tasks`), "entry" (items of `recent_entries`). Never invent an id. A sentence about a finding cites that finding, not the dictation.
+13. Every sentence cites the sources it rests on, using the exact `id` values from the context and the matching `kind`: "dictation", "finding" (items of `findings`), "entry" (items of `recent_entries`). Never invent an id. A sentence about a finding cites that finding, not the dictation.
 14. `section` must be copied exactly from the list `sections`. Choose by each section's hint when given, otherwise by meaning.
 15. Names appear as placeholders such as [[PERSON_1]]. Copy a placeholder exactly as written, with both pairs of square brackets. Never write a real name and never invent a placeholder.
 16. No greetings, headings or explanations. Return only the JSON object.
@@ -142,7 +142,6 @@ def context_to_data(context: Context, sections: list[str]) -> dict[str, Any]:
             }
             for f in context.findings
         ],
-        "open_tasks": [{"id": t.id, "description": t.description} for t in context.open_tasks],
         "recent_entries": [
             {"id": e.id, "sentences": [s.text for s in e.sentences]}
             for e in context.recent_entries
@@ -211,9 +210,40 @@ def back_translate(
 _MANGLED_PLACEHOLDER = re.compile(r"\[{1,2}\s*PERSON[_ ]?(\d+)\s*\]{1,2}", re.IGNORECASE)
 
 
+_ID = r"\b[a-z]-(?=[0-9a-f]*\d)[0-9a-f]{1,12}\b"
+_ID_GROUP = re.compile(
+    rf"\s*[(\[]\s*(?:ids?\s*[:=]\s*)?{_ID}(?:\s*[,;]\s*(?:ids?\s*[:=]\s*)?{_ID})*\s*[)\]]"
+)
+_ID_BARE = re.compile(rf"\s*(?:\bids?\s*[:=]\s*)?{_ID}")
+
+
+def strip_ids(text: str) -> str:
+    """Remove record ids (d-3b41, f-001, ...) a model wrote into a sentence.
+
+    Ids belong in `sources` only. Handles "(id: d-3b41)", "(f-001, t-01)" and bare ids.
+    """
+    text = _ID_BARE.sub("", _ID_GROUP.sub("", text))
+    text = re.sub(r"\(\s*\)", "", text)
+    text = re.sub(r"\s+([.,;:!?])", r"\1", text)
+    return re.sub(r"\s{2,}", " ", text).strip()
+
+
+_ISO_DATE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
+
+
+def normalize_dates(text: str) -> str:
+    """2026-11-28 becomes 28.11.2026."""
+    return _ISO_DATE.sub(lambda m: f"{m[3]}.{m[2]}.{m[1]}", text)
+
+
 def _restore(masker: Masker, text: str) -> str:
-    """Put names back. Models sometimes write [PERSON_1] or [[Person 1]]; fix those first."""
-    return masker.unmask(_MANGLED_PLACEHOLDER.sub(r"[[PERSON_\1]]", text))
+    """Put names back. Models sometimes write [PERSON_1] or [[Person 1]]; fix those first.
+
+    Record ids a model wrote into the text are removed.
+    """
+    return masker.unmask(
+        _MANGLED_PLACEHOLDER.sub(r"[[PERSON_\1]]", normalize_dates(strip_ids(text)))
+    )
 
 
 def _source_refs(items: list[dict[str, Any]]) -> list[SourceRef]:

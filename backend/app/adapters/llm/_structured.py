@@ -41,8 +41,13 @@ def parse_json(text: str) -> Any:
     return json.loads(text)
 
 
-def problem_with(data: Any, schema: dict[str, Any]) -> str | None:
-    """Return a short description of how `data` breaks `schema`, or None."""
+def problem_with(data: Any, schema: dict[str, Any], detail: bool = False) -> str | None:
+    """Say how `data` breaks `schema`, or return None.
+
+    The default wording is general (which rule, where) and never quotes the
+    reply, because it ends up in error messages that reach the client.
+    `detail=True` adds the library's message, for feeding back to the model.
+    """
     import jsonschema
 
     validator = jsonschema.Draft202012Validator(schema)
@@ -51,7 +56,8 @@ def problem_with(data: Any, schema: dict[str, Any]) -> str | None:
         return None
     first = errors[0]
     where = "/".join(str(p) for p in first.absolute_path) or "top level"
-    return f"{first.message[:200]} (at {where})"
+    general = f"the reply breaks the schema rule '{first.validator}' at {where}"
+    return f"{general}: {first.message[:200]}" if detail else general
 
 
 def structured_reply(
@@ -64,21 +70,21 @@ def structured_reply(
     in_tokens: int | None = None
     out_tokens: int | None = None
     current = request
-    last_text = ""
-    last_problem = "no reply"
+    general = "no reply"
 
     for attempt in range(1, max_attempts + 1):
         answer = ask(current)
-        last_text = answer.text
         if answer.input_tokens is not None:
             in_tokens = (in_tokens or 0) + answer.input_tokens
         if answer.output_tokens is not None:
             out_tokens = (out_tokens or 0) + answer.output_tokens
 
+        feedback = ""
         try:
             data = parse_json(answer.text)
-        except json.JSONDecodeError as exc:
-            last_problem = f"the reply is not valid JSON ({exc.msg})"
+        except json.JSONDecodeError:
+            general = "the reply is not valid JSON"
+            feedback = general
         else:
             found = problem_with(data, request.schema)
             if found is None:
@@ -94,19 +100,20 @@ def structured_reply(
                         raw_text=answer.text,
                     ),
                 )
-            last_problem = found
+            general = found
+            feedback = problem_with(data, request.schema, detail=True) or found
 
-        if attempt == 1:
-                current = ModelRequest(
+        current = ModelRequest(
             system=request.system,
             prompt=(
                 request.prompt
-                + f"\n\nYour previous reply was rejected: {last_problem}. "
+                + f"\n\nYour previous reply was rejected: {feedback}. "
                 "Answer again with JSON that matches the schema exactly."
             ),
             schema=request.schema,
         )
 
+    # The message names what was wrong, never the model's reply (it reaches the 502 body).
     raise ModelError(
-        f"model '{model_name}' gave no valid reply after {max_attempts} attempts: {last_problem}"
+        f"model '{model_name}' gave no valid reply after {max_attempts} attempts: {general}"
     )

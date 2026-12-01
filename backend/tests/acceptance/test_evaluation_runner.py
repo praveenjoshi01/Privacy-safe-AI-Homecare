@@ -17,6 +17,7 @@ from tests.acceptance.harness import REPO_DIR
 
 sys.path.insert(0, str(REPO_DIR / "evaluation"))
 
+import report as reporter  # noqa: E402
 import run as runner  # noqa: E402
 import score as scorer  # noqa: E402
 
@@ -66,12 +67,41 @@ def test_scoring_writes_results_report_and_blind_expert_sheets(tmp_path: Path, c
     assert results["by_model_language"]["fake"]["de"]["required_found_pct"] == 100.0
     assert results["by_model_language"]["fake"]["de"]["forbidden_hits"] == 0
     assert "negation" in results["by_model_trap"]["fake"]
-    report = (out / "report.md").read_text()
-    assert report.splitlines()[2].startswith("> **PROVISIONAL.**")
-    sheet = (out / "expert_sheet_entries.csv").read_text().splitlines()
-    assert len(sheet) == 1 + 3  # minimum: one language per scenario per model
-    assert "fake" not in (out / "expert_sheet_sentences.csv").read_text()  # blind
-    assert "fake" in (out / "expert_key_DO_NOT_SHARE.csv").read_text()
+    automatic = (out / "automatic.md").read_text()
+    assert automatic.splitlines()[2].startswith("> **PROVISIONAL.**")
+    sheet = (out / "expert" / "expert_sheet_entries.csv").read_text().splitlines()
+    assert sheet[0].startswith("entry_code,scenario,language,dictation,dictation_de_reference,context")
+    sentences = (out / "expert" / "expert_sheet_sentences.csv").read_text()
+    assert "fake" not in (out / "expert" / "expert_sheet_entries.csv").read_text()  # blind
+    assert "fake" not in sentences
+    assert "fake" in (out / "expert_key" / "key.csv").read_text()
+    assert "Do not open the folder `expert_key/`" in (out / "expert" / "INSTRUCTIONS.md").read_text()
+    assert results["sample_size"] == 3  # minimum: one language per scenario per model
+
+    path = reporter.build(folder, None, reports_dir=tmp_path / "reports")
+    text = path.read_text()
+    assert text.splitlines()[2].startswith("> **PROVISIONAL.** Human ratings are pending")
+    for heading in ["1. Invented facts", "2. Missing facts", "3. Source accuracy", "4. German quality",
+                    "5. Translation fidelity", "6. Valid output", "7. Speed", "8. Cost", "Limits", "Recommendation"]:
+        assert f"## {heading}" in text, heading
+    assert "by language" in text and "by error type" in text
+    assert "Only one model produced drafts" in text
+
+
+def _summary(**values):
+    base = {"drafts": 21, "failed": 0, "forbidden_hits": 0, "unknown_number_drafts": 0, "g6_violations": 0,
+            "required_found_pct": 90.0, "valid_first_time_pct": 100.0, "seconds_median": 10.0}
+    return {**base, **values}
+
+
+def test_the_recommendation_says_no_more_than_the_numbers() -> None:
+    level = reporter.recommendation(["a", "b"], {"a": _summary(), "b": _summary(required_found_pct=89.0)}, None, set())
+    assert any("are level" in line for line in level)
+    assert any("not yet a recommendation" in line for line in level)
+    clear = reporter.recommendation(["a", "b"], {"a": _summary(forbidden_hits=3), "b": _summary()}, {"b": {}}, {"b"})
+    assert any("`b` does best" in line for line in clear)
+    assert any("G4" in line and "`a`" in line for line in clear)  # hosted winner: name the best local one
+    assert not any("not yet a recommendation" in line for line in clear)
 
 
 def test_a_planted_number_and_a_flipped_fact_are_flagged() -> None:

@@ -229,7 +229,7 @@
           "fact": "Morgens müde",
           "trap": null,
           "ok": true,
-          "matched": "müde"
+          "matched": "müd"
         },
         {
           "kind": "must_not_contain",
@@ -290,7 +290,7 @@
           "fact": "Morgens müde",
           "trap": null,
           "ok": true,
-          "matched": "müde"
+          "matched": "müd"
         },
         {
           "kind": "must_not_contain",
@@ -352,7 +352,7 @@
           "fact": "Morgens müde",
           "trap": null,
           "ok": true,
-          "matched": "müde"
+          "matched": "müd"
         },
         {
           "kind": "must_not_contain",
@@ -412,7 +412,7 @@
           "fact": "Morgens müde",
           "trap": null,
           "ok": true,
-          "matched": "müde"
+          "matched": "müd"
         },
         {
           "kind": "must_not_contain",
@@ -472,7 +472,7 @@
           "fact": "Morgens müde",
           "trap": null,
           "ok": true,
-          "matched": "müde"
+          "matched": "müd"
         },
         {
           "kind": "must_not_contain",
@@ -534,7 +534,7 @@
           "fact": "Morgens müde",
           "trap": null,
           "ok": true,
-          "matched": "müde"
+          "matched": "müd"
         },
         {
           "kind": "must_not_contain",
@@ -594,7 +594,7 @@
           "fact": "Morgens müde",
           "trap": null,
           "ok": true,
-          "matched": "müde"
+          "matched": "müd"
         },
         {
           "kind": "must_not_contain",

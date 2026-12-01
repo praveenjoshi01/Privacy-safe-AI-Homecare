@@ -31,11 +31,12 @@ from app.domain.models import EntryStatus
 from tests.acceptance.harness import (
     PASSWORDS,
     REPO_DIR,
-    TEST_DATABASE,
     ProbeModel,
     check_test_database,
     load_settings,
+    prepare_test_schema,
     profile_path,
+    schema_dsn,
 )
 
 pytestmark = pytest.mark.live
@@ -90,8 +91,8 @@ def test_m4_romanian_dictation_gives_a_sourced_german_draft_and_rejects_planted_
 
 # --- M5 --------------------------------------------------------------------
 
-SCHEMA = "m5"
-DSN = f"postgresql://localhost:5432/{TEST_DATABASE}?options=-csearch_path%3D{SCHEMA}"
+SCHEMA = f"m5_{os.getpid()}"
+DSN = schema_dsn(SCHEMA)
 
 
 def _audio(folder: Path, kind: str) -> bytes:
@@ -113,10 +114,8 @@ def _audio(folder: Path, kind: str) -> bytes:
 
 @pytest.fixture
 def real_parts(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dict[str, Any]:
-    psycopg = pytest.importorskip("psycopg")
-    with psycopg.connect(DSN) as conn:
-        conn.execute(f"drop schema if exists {SCHEMA} cascade")
-        conn.execute(f"create schema {SCHEMA}")
+    pytest.importorskip("psycopg")
+    prepare_test_schema(SCHEMA)
     settings = load_settings(profile_path("fake"))
     settings = replace(
         settings,

@@ -1,7 +1,7 @@
 # Acceptance profile "audit-postgres". The audit log in a Postgres table
 # (Developer A, adapters/audit/postgres.py, Wave 2), on the TEST database.
 # The dsn is always given explicitly: never the demo database `homecare`. The schema
-# `acceptance` keeps it apart from other sessions' tests in `public`.
+# `acceptance` is replaced at run time by one per test process (harness.py).
 #
 # Same shape as backend/config.yaml. The scenarios run against every
 # profile; "fake" always runs. Data paths are relative to this file.

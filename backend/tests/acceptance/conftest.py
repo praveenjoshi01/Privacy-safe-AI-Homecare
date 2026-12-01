@@ -27,11 +27,6 @@ from tests.acceptance.mutations import MUTATIONS
 
 EXPECTED_FAILURES = {
     "bo7_report": "Wave 2 and 3: the model comparison test set, runner and report do not exist yet",
-    "bo5_task_not_dictated": "Wave 3 rule, not merged yet: a task appears in an entry only when dictated",
-    "bo6_disagreement": (
-        "Wave 3 rule, not merged yet: the handover lists a disagreement between "
-        "dictation and finding under watch"
-    ),
     "g10_third_person": (
         "documented limit (docs/CONTRACT.md section 5): only names the record knows "
         "are replaced; a third person named in a dictation reaches the model"

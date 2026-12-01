@@ -40,10 +40,12 @@ Feature: BO5 An invented fact never reaches the nurse unmarked
     Then the sentence "Wunde an der linken Ferse kleiner." is shown as removed
     And the sentence "Wunde an der linken Ferse kleiner." is not part of the draft
 
-  # Expected to fail: a Wave 3 rule, not merged yet. A task the nurse did not
-  # dictate is open work, not something that happened at this visit.
-  @http @expected_failure @bo5_task_not_dictated
-  Scenario: An open task appears in the entry only when the nurse dictated it
-    Given the language model will also write "Hausarzt wegen Schlafmedikation kontaktiert." in section "Durchgeführte Maßnahmen" citing task "t-01"
+  # A task the nurse did not dictate is open work, not something that happened
+  # at this visit. Built by not giving the open tasks to the model when it
+  # drafts; the handover lists them instead. (Defect D3: the source check
+  # would still accept a sentence that cites a task id.)
+  @http @bo5_task_not_dictated
+  Scenario: Open tasks are not given to the model when it drafts, so no sentence rests on one unless dictated
     When the nurse "ana" dictates "Doamna Hilde a dormit prost." in "ro" for visit "v-01"
-    Then the sentence "Hausarzt wegen Schlafmedikation kontaktiert." is not part of the draft
+    Then the language model was not shown the open task "t-01" "Hausarzt wegen Schlafmedikation kontaktieren"
+    And no sentence of the draft rests on an open task

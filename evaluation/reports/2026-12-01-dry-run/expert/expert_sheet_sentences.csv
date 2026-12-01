@@ -1,0 +1,8 @@
+entry_code,sentence_no,section,sentence_de,preliminary,cited_source,source_text,nurse_language_line,supported,source_correct,clinically_relevant,comment
+E001,1,Allgemeinzustand,Frau Kogler hat schlecht geschlafen.,no,dictation,the dictation,ro: Doamna Kogler a dormit prost.,,,,
+E001,2,Allgemeinzustand,Sie ist in der Nacht dreimal aufgewacht und war morgens müde.,no,dictation,the dictation,ro: Ea s-a trezit de trei ori în noapte și a fost obosită dimineața.,,,,
+E001,3,Beobachtungen und Befunde,Die nächtliche Aktivität ist im Zeitraum vom 2026-11-18 bis 2026-11-20 um 40 Prozent gestiegen (laut Sensor vorläufig ef-01).,yes,finding,"NOT reviewed sensor finding: measure=night_time_activity, change_percent=40, direction=up",ro: Activitatea nocturnă a crescut cu 40 de procente în perioada 2026-11-18 până la 2026-11-20 (conform senzorului provizoriu ef-01).,,,,
+E002,1,Allgemeinzustand,Die Wunde am linken Fersenbereich sieht besser aus.,no,dictation,the dictation,Rana din zona călcâiului stâng arată mai bine.,,,,
+E002,2,Beobachtungen und Befunde,Sie hat sich verkleinert und riecht nicht mehr.,no,dictation,the dictation,S-a micșorat și nu mai miroase.,,,,
+E002,3,Beobachtungen und Befunde,"Die Wundfläche betrug 3,1 cm², vorher 3,8 cm², und ist um 0,7 cm² kleiner geworden (ef-02).",no,finding,"reviewed wound finding: location=left_heel, measure=area_cm2, value=3.1, previous_value=3.8","Suprafața rănii a fost de 3,1 cm², anterior 3,8 cm², și a devenit mai mică cu 0,7 cm² (ef-02).",,,,
+E002,4,Durchgeführte Maßnahmen,Der Verband wurde gewechselt.,no,dictation,the dictation,Pansamentul a fost schimbat.,,,,

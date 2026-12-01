@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Any
 
 from app.adapters.common import seed_from_options
@@ -97,6 +98,27 @@ class FakeRecordStore:
         return max(handovers, key=lambda h: h.created_at, default=None)
 
     def save_handover(self, handover: Handover) -> None:
+        for entry_id in handover.entry_ids:
+            entry = self._entries.get(entry_id)
+            if (
+                entry is None
+                or entry.status is not EntryStatus.APPROVED
+                or entry.client_id != handover.client_id
+            ):
+                raise InvalidState(
+                    f"handover {handover.id} may only list approved entries of its client"
+                )
+        existing = self._handovers.get(handover.id)
+        if existing is not None:
+            if existing.acknowledged_by is not None:
+                raise InvalidState(f"handover {handover.id} is acknowledged and frozen")
+            unchanged = replace(
+                handover, acknowledged_by=None, acknowledged_at=None
+            ) == existing
+            if not unchanged or handover.acknowledged_by is None:
+                raise InvalidState(
+                    f"the only change allowed to handover {handover.id} is to acknowledge it"
+                )
         self._handovers[handover.id] = handover
 
 

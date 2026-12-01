@@ -12,12 +12,12 @@ Last updated: 2026-12-01
 | M1 | Skeleton runs | done | [ ] |
 | W1 | Wave 1 contract check | done: contract frozen at version 1 | |
 | M2 | Data in place | done, confirmed independently by the Tester | [ ] |
-| M3 | Models wired | done for local models and speech; Claude waits for the key | [ ] |
+| M3 | Models wired | done: all three models and speech run live | [ ] |
 | M4 | Draft loop works | done on both local models | [ ] |
 | M5 | Review and approval | done; microphone still to be tried by hand | [ ] |
-| M6 | Handover | not started | [ ] |
-| M7 | Model comparison | not started | [ ] |
-| M8 | Demo ready | not started | [ ] |
+| M6 | Handover | done | [ ] |
+| M7 | Model comparison | in progress: test set, runner and scoring built; full run in Wave 4 | [ ] |
+| M8 | Demo ready | in progress: demo script written; final walk-through in Wave 4 | [ ] |
 
 ## M0 Spec agreed
 
@@ -62,12 +62,12 @@ State: the Lead ran the test for this on the merged main line and it passed agai
 - [x] Speech adapter: Whisper large-v3-turbo transcribes a recorded sample (a German test clip, transcribed exactly)
 - [x] Ollama adapter working with `gemma3:27b` (valid structured reply, live)
 - [x] Ollama adapter working with `qwen3.8:27b-mlx` (valid structured reply, live)
-- [ ] Anthropic adapter working with `claude-opus-5-5`: built and tested on saved replies; the live run needs the API key in `.env`
+- [x] Anthropic adapter working with `claude-opus-5-5`: live draft on synthetic data, valid first time, 9 seconds (2026-12-01). The first live call failed; the adapter now uses structured output instead of a forced tool call
 - [x] The app runs with Claude switched off when no key is present
 
 Done when: the same prompt returns a valid structured reply from all three models, switched by config only.
 
-State: met for the two local models, as reported by Developer B from live runs; not yet re-run by the Tester. Open for Claude until the key is there.
+State: met for all three models. The Tester re-ran the draft path live on `gemma3:27b`; the Lead ran `qwen3.8:27b` and Claude live.
 
 ## M4 Draft loop works
 
@@ -97,19 +97,21 @@ State: met for typed dictation and for an uploaded audio file. The Lead did the 
 
 ## M6 Handover
 
-- [ ] Handover built from approved entries only
-- [ ] Shows what changed, what is open, what to watch
-- [ ] Next nurse acknowledges it
+- [x] Handover built from approved entries only
+- [x] Shows what changed, what is open, what to watch
+- [x] Next nurse acknowledges it
 
 Done when: a draft entry that was never approved does not appear in the handover, and an approved one does.
 
+State: met. The Lead ran it on the demo setup: the handover was built from 5 approved entries including the new one, an unapproved draft stayed out, reloading returned the same handover, and a second acknowledgement was refused. The handover also listed a disagreement between the nurse's observation and a wound measurement under "watch". The database refuses a handover that lists an unapproved entry and any change to an acknowledged one. Known weakness: on `gemma3:27b` Developer B saw one invented "disagreement" line that the checks let through.
+
 ## M7 Model comparison
 
-- [ ] Test set: scenarios with transcripts per language, context, and required facts
-- [ ] Runner executes every scenario against all three models
+- [x] Test set: 21 scenarios in 7 languages with context, required and forbidden facts. Reviewed by an AI reviewer session, not by native speakers: 1 dictation must be fixed, 20 minor, and 25 of 120 scoring pattern lists need fixing before the full run
+- [ ] Runner executes every scenario against all three models: built and proven on a 14-draft dry run; the full run of 441 drafts is Wave 4
 - [ ] Automatic scores: invented facts, missing facts, source accuracy, valid output, speed, cost
 - [ ] Sheet for the nursing expert to rate a sample
-- [ ] Speech check: turbo against large-v3 on recorded samples per language
+- [x] Speech check: turbo against large-v3 on synthetic voices in each language. Neither is clearly better; both lose meaning in some Slovak sentences and garble "mg/dl". Real recordings are still needed
 - [ ] Report with one table per measure and a recommendation
 
 Done when: the report exists and names a model, with the human ratings included or clearly marked as pending.

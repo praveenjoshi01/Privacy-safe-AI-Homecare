@@ -2,14 +2,16 @@
 
 Options:
   model        model id, default "claude-opus-5-5"
-  max_tokens   maximum reply tokens, default 2048
-  temperature  optional; left out of the request when not set
-  timeout      seconds for one call, default 120
+  max_tokens   room for thinking plus the reply, default 16000
+  timeout      seconds for one call, default 300
+
+`temperature` and `seed` are accepted for a uniform config but not sent:
+current Claude models reject sampling parameters.
 
 The API key is read from the environment variable ANTHROPIC_API_KEY at
 call time. Without it the model is simply unavailable; the app still
-starts. The schema is enforced by forcing a call of one tool whose input
-schema is the reply schema.
+starts. The schema is enforced with structured output
+(`output_config.format`), verified live on 2026-12-01.
 
 Only synthetic data may be sent here (decision G3), and every prompt has
 had names replaced by placeholders before it gets here (G10).
@@ -17,7 +19,6 @@ had names replaced by placeholders before it gets here (G10).
 
 from __future__ import annotations
 
-import json
 import logging
 import os
 from typing import Any
@@ -29,16 +30,14 @@ log = logging.getLogger("app.adapters.llm.claude")
 
 KEY_VARIABLE = "ANTHROPIC_API_KEY"
 DEFAULT_MODEL = "claude-opus-5-5"
-TOOL_NAME = "reply"
 
 
 class ClaudeLanguageModel:
     def __init__(self, options: dict[str, Any], client: Any = None) -> None:
         self.model = str(options.get("model", DEFAULT_MODEL))
         self.name = self.model
-        self.max_tokens = int(options.get("max_tokens", 2048))
-        self.temperature = options.get("temperature")
-        self.timeout = float(options.get("timeout", 120))
+        self.max_tokens = int(options.get("max_tokens", 16000))
+        self.timeout = float(options.get("timeout", 300))
         self._client = client  # tests pass a stand-in
 
     def available(self) -> bool:
@@ -71,22 +70,17 @@ class ClaudeLanguageModel:
         import anthropic
 
         schema = {k: v for k, v in request.schema.items() if k != "title"}
+        # Structured output: the reply is one text block of JSON that matches
+        # the schema. Current Claude models reject a forced tool call and
+        # sampling parameters such as temperature with a 400, and they always
+        # think before answering, so max_tokens has to leave room for that.
         args: dict[str, Any] = {
             "model": self.model,
             "max_tokens": self.max_tokens,
             "system": request.system,
             "messages": [{"role": "user", "content": request.prompt}],
-            "tools": [
-                {
-                    "name": TOOL_NAME,
-                    "description": f"Return the {request.schema.get('title', 'result')}.",
-                    "input_schema": schema,
-                }
-            ],
-            "tool_choice": {"type": "tool", "name": TOOL_NAME},
+            "output_config": {"format": {"type": "json_schema", "schema": schema}},
         }
-        if self.temperature is not None:
-            args["temperature"] = self.temperature
         try:
             response = self._api().messages.create(**args)
         except (anthropic.AuthenticationError, anthropic.PermissionDeniedError) as exc:
@@ -96,13 +90,19 @@ class ClaudeLanguageModel:
         except anthropic.NotFoundError as exc:
             raise ModelUnavailable(f"the model '{self.model}' was not found") from exc
         except anthropic.APIError as exc:
-            raise ModelError(f"the Anthropic API failed: {type(exc).__name__}") from exc
+            # The API's own message says what was wrong with the request. It
+            # is not model output and carries no dictation text.
+            detail = str(getattr(exc, "message", ""))[:200]
+            raise ModelError(f"the Anthropic API failed: {type(exc).__name__}: {detail}") from exc
 
-        text = ""
-        for block in response.content:
-            if getattr(block, "type", None) == "tool_use":
-                text = json.dumps(block.input, ensure_ascii=False)
-                break
+        # A declined request comes back as a normal reply with this stop reason.
+        # No fallback model is configured on purpose: the comparison must know
+        # which model wrote a draft.
+        if getattr(response, "stop_reason", None) == "refusal":
+            raise ModelError(f"the model '{self.model}' declined the request")
+        text = next(
+            (b.text for b in response.content if getattr(b, "type", None) == "text"), ""
+        )
         usage = getattr(response, "usage", None)
         return Answer(
             text=text,

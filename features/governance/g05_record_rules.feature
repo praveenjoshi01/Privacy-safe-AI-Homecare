@@ -44,13 +44,13 @@ Feature: G5 The record itself enforces the approval rule
       | deleting an entry                            | a delete of an entry                                         | the error code HC002              |
 
   # Expected to fail: Wave 3 store rules (Developer A), not merged yet.
-  @core @expected_failure @g5_handover_approved_only
+  @core @g5_handover_approved_only
   Scenario: A stored handover can reference approved entries only
     Given the nurse "ana" has dictated "Doamna Hilde a dormit prost." in "ro" for visit "v-01"
     When a handover that lists the draft is written straight into the record
     Then the record refuses it
 
-  @core @expected_failure @g5_handover_frozen
+  @core @g5_handover_frozen
   Scenario: An acknowledged handover cannot be changed
     Given the nurse "ana" has an approved entry from the dictation "Doamna Hilde a dormit prost." in "ro" for visit "v-01"
     When the nurse "maria" opens the handover for client "c-01"

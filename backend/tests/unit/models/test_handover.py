@@ -55,8 +55,8 @@ def store() -> FakeRecordStore:
     return store
 
 
-def build(store, model, now=NOW):
-    return build_handover(store, model, Masker([]), "c-01", "h-1", now)
+def build(store, model, now=NOW, handover_id="h-1"):
+    return build_handover(store, model, Masker([]), "c-01", handover_id, now)
 
 
 def test_unapproved_drafts_never_reach_the_model_or_the_handover(store):
@@ -97,10 +97,12 @@ def test_an_invented_number_or_unrelated_item_is_dropped(store):
 def test_the_same_handover_is_returned_until_the_entries_change(store):
     model = ScriptedModel({"changes": [], "open_items": [], "watch_items": []})
     first = build(store, model)
-    store.save_handover(first)
-    assert build(store, model) is not None and len(model.prompts) == 1
+    # Asking again with a new id gives the stored handover back, not a new one.
+    assert build(store, model, handover_id="h-2").id == first.id and len(model.prompts) == 1
     store.save_entry(entry("e-4", 0, sentence("Neuer Eintrag zur Wunde.")))
-    assert build(store, model).id == "h-1" and len(model.prompts) == 2
+    # (Changed by the Lead at the Wave 3 merge: a new handover gets a new id,
+    # as in the product; the store refuses to overwrite an existing one.)
+    assert build(store, model, handover_id="h-2").id == "h-2" and len(model.prompts) == 2
 
 
 def test_runs_on_the_fake_model(store):

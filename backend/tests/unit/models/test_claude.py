@@ -24,8 +24,13 @@ class StubClient:
 
     def create(self, **kwargs):
         self.calls.append(kwargs)
-        block = SimpleNamespace(type="tool_use", input={"a": "x"})
-        return SimpleNamespace(content=[block], usage=SimpleNamespace(input_tokens=9, output_tokens=4))
+        thinking = SimpleNamespace(type="thinking", thinking="")
+        block = SimpleNamespace(type="text", text='{"a": "x"}')
+        return SimpleNamespace(
+            content=[thinking, block],
+            stop_reason="end_turn",
+            usage=SimpleNamespace(input_tokens=9, output_tokens=4),
+        )
 
 
 def test_without_key_the_model_is_unavailable_but_builds(monkeypatch):
@@ -42,12 +47,26 @@ def test_key_makes_it_available(monkeypatch):
     assert build({"model": "other-model"}).available() is True
 
 
-def test_forces_tool_call_with_schema():
+def test_asks_for_structured_output_with_the_schema():
+    # Changed by the Lead at the Wave 3 gate after the first live call: the
+    # current model rejects a forced tool call and sampling parameters.
     client = StubClient()
-    reply = ClaudeLanguageModel({}, client=client).generate(REQUEST)
+    reply = ClaudeLanguageModel({"temperature": 0, "seed": 0}, client=client).generate(REQUEST)
     call = client.calls[0]
     assert reply.data == {"a": "x"}
-    assert call["tool_choice"] == {"type": "tool", "name": "reply"}
-    assert "title" not in call["tools"][0]["input_schema"]
-    assert "temperature" not in call
+    assert call["output_config"]["format"]["type"] == "json_schema"
+    assert "title" not in call["output_config"]["format"]["schema"]
+    assert "tools" not in call and "tool_choice" not in call
+    assert "temperature" not in call and "seed" not in call
     assert (reply.info.input_tokens, reply.info.output_tokens) == (9, 4)
+
+
+def test_a_declined_request_is_a_model_error():
+    from app.ports.language_model import ModelError
+
+    client = StubClient()
+    client.create = lambda **kwargs: SimpleNamespace(
+        content=[], stop_reason="refusal", usage=SimpleNamespace(input_tokens=1, output_tokens=0)
+    )
+    with pytest.raises(ModelError):
+        ClaudeLanguageModel({}, client=client).generate(REQUEST)

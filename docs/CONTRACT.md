@@ -95,6 +95,8 @@ Lookups, entries and handovers; see the file for the full list. Three rules ever
 2. Saving over an entry that is already `approved` or `discarded` raises `InvalidState`.
 3. Saving a non-approved entry that carries an approver raises `InvalidState`.
 4. Saving an entry as `approved` with an approver who is not its author raises `InvalidState`. (Added at the Wave 1 gate.)
+5. Saving a handover that lists anything but approved entries of its own client raises `InvalidState`. (Added at the Wave 3 gate.)
+6. Saving over an existing handover raises `InvalidState`, unless the only change is to acknowledge it, once. (Added at the Wave 3 gate.)
 
 Ordering: visits oldest first; entries newest first, by approval time when approved, otherwise creation time.
 
@@ -185,6 +187,7 @@ Every endpoint except `/health` and `/auth/login` needs the header `Authorizatio
 | `POST /auth/login` | Anyone | `{username, password}` | `{token, user}` |
 | `POST /auth/logout` | Any role | | `{}` |
 | `GET /me` | Any role | | `User` |
+| `GET /users/{id}` | Any role | | `{id, name, role}`, to show a name for an id. (Added in Wave 3.) |
 | `GET /models` | Any role | | `{models: [{name, available}], default}` |
 | `GET /languages` | Any role | | `{languages: [{code, name}]}` |
 | `GET /template` | Any role | | `{sections: [title]}` |

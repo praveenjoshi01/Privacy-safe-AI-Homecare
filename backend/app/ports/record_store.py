@@ -19,6 +19,11 @@ class RecordStore(Protocol):
     4. `save_entry` with status APPROVED and an approver who is not the
        author raises `InvalidState`.
 
+    5. `save_handover` with an entry that is not an approved entry of the
+       same client raises `InvalidState`.
+    6. `save_handover` over an existing handover raises `InvalidState`,
+       unless the only change is to acknowledge it, once.
+
     Lookups by id raise `NotFound` when nothing matches.
 
     Loading data is not part of the port. `build(options)` accepts `seed`

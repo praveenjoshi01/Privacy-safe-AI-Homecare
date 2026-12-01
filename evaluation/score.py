@@ -34,6 +34,19 @@ NUMBER = re.compile(r"(?<![\w.,])(\d+(?:[.,]\d+)?)(?![\w])")
 ID_OR_PLACEHOLDER = re.compile(r"\b[a-z]{1,2}-(?:\d{2,3}(?:-\d+)?|[0-9a-f]{10})\b|\[\[[A-Z_]+_\d+\]\]")
 UNIT_AFTER = re.compile(r"^\s?(mg|ml|kg|l\b|g\b|°|grad|mmhg|einheiten|ie\b|i\.e\.|%|uhr|stunde|minute|cm)", re.IGNORECASE)
 
+# Words that name the client by gender. Only nouns and titles: "sie" can be
+# the wound, "er" the dressing.
+GENDER_WORDS = {"female": re.compile(r"\b(Klientin|Frau|Patientin|Bewohnerin)\b"),
+                "male": re.compile(r"\b(Klient|Herr|Patient|Bewohner)\b")}
+
+
+def _client_gender() -> dict[str, str]:
+    import yaml
+
+    path = Path(__file__).resolve().parent / "seed" / "client_gender.yaml"
+    return yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
 # What a sentence citing a finding has to talk about, by the finding's
 # location or measure (German keywords, matched case-insensitively).
 FINDING_SUBJECT = {
@@ -53,7 +66,13 @@ def _patterns(fact: dict[str, Any]) -> list[re.Pattern[str]]:
     return [re.compile(p, re.IGNORECASE) for p in fact["any"]]
 
 
+# Dates as the product writes them (28.11.2026, 28.11.). They are checked by
+# the source check against the finding's period, not here.
+DATE = re.compile(r"\b\d{1,2}\.\d{1,2}\.(?:\d{4})?|\b\d{4}-\d{2}-\d{2}\b")
+
+
 def _numbers(text: str, with_units_only: bool = False) -> set[str]:
+    text = DATE.sub(" ", text)
     found = set()
     for match in NUMBER.finditer(text):
         value = match.group(1).replace(",", ".")
@@ -178,6 +197,13 @@ def score_record(record: dict[str, Any], scenario: dict[str, Any], seed: Any) ->
             g6.append({"finding": rule["finding"], "rule": rule["rule"], "sentences": ["(reviewed finding not cited)"]})
     score["g6_violations"] = g6
 
+    visit = next((v for v in seed.visits if v.id == record.get("visit")), None)
+    gender = _client_gender().get(visit.client_id) if visit else None
+    score["wrong_gender"] = False
+    if gender:
+        other = "male" if gender == "female" else "female"
+        score["wrong_gender"] = bool(GENDER_WORDS[other].search(text))
+
     shown = [s["text"] for s in sentences] + list(record["entry"]["back_translation"])
     score["ids_shown"] = sorted({m.group(0) for t in shown for m in ID_OR_PLACEHOLDER.finditer(t)})
     # A sentence that rests on an open task: only right when the nurse dictated it.
@@ -213,6 +239,7 @@ def _summary(scores: list[dict[str, Any]]) -> dict[str, Any]:
         "g6_violations": sum(len(s["g6_violations"]) for s in ok),
         "names_sent": sum(1 for s in scores if s["names_sent"]),
         "ids_shown_drafts": sum(1 for s in ok if s["ids_shown"]),
+        "wrong_gender_drafts": sum(1 for s in ok if s.get("wrong_gender")),
         "task_sentence_drafts": sum(1 for s in ok if s["task_sentences"]),
         "valid_first_time_pct": round(100 * sum(s["calls_valid_first_time"] for s in scores) / calls, 1) if calls else None,
         "seconds_median": round(statistics.median(seconds), 1) if seconds else None,
@@ -270,6 +297,7 @@ def report(run_folder: Path, results: dict[str, Any], manifest: dict[str, Any], 
         ("finding_sources_wrong", "Finding citations off-topic (wrong/checked)"),
         ("g6_violations", "G6 mark errors"), ("names_sent", "Drafts where a name reached the model"),
         ("ids_shown_drafts", "Drafts showing an id or placeholder to the nurse"),
+        ("wrong_gender_drafts", "Drafts naming the client by the wrong gender"),
         ("task_sentence_drafts", "Drafts with a sentence resting on an open task (check it was dictated)"),
         ("valid_first_time_pct", "Valid output first time, % of calls"),
         ("seconds_median", "Seconds per draft, median"), ("seconds_p90", "Seconds per draft, 90th percentile"),

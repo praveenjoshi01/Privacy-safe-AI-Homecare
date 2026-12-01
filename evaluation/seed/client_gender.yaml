@@ -1,0 +1,14 @@
+# The gender of each synthetic client, as the dictations use it (er / sie).
+# Not part of the record format (app.domain.seed has no such field), so kept
+# beside it for the scoring: a draft that calls a client by the other gender
+# ("die Klientin" for Herr Pichler) is counted. All clients are invented.
+ec-01: female   # Herta Kogler
+ec-02: male     # Johann Pichler
+ec-03: female   # Theresia Bauer
+ec-04: male     # Karl Wimmer
+ec-05: female   # Rosa Lechner
+ec-06: male     # Josef Reiter
+ec-07: female   # Franziska Moser
+ec-08: male     # Leopold Hofer
+ec-09: female   # Hedwig Fuchs
+ec-10: male     # Walter Brunner

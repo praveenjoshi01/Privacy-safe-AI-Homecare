@@ -169,3 +169,17 @@ One table per measure, with models as columns and languages as rows where the me
 | bs | | | |
 | hr | | | |
 | sr | | | |
+
+## Changes made after the first model of the full run (2026-12-01)
+
+Made after `claude-opus-5-5` had run and before the local models ran. They apply to every model equally, because scoring is redone from the saved runs; no draft was made again.
+
+| Change | Why |
+|---|---|
+| `score.py`: dates (28.11.2026) are no longer read as numbers in the "number not in the input" check | The product writes dates as TT.MM.JJJJ, so every finding date counted as an unknown number (42 false hits for Claude) |
+| s02 "Kein Geruch mehr": also `\broch\b[^.]{0,20}nicht` | "Die Wunde roch nicht mehr" (past tense) is correct and was missed |
+| s10 "Isst kaum zu Abend": also "fast gar nicht" | "isst das Abendessen fast gar nicht" is correct and was missed |
+| s16 "Gut getrunken": `getrunken[^.,;]{0,40}\bgut\b` (was `{0,20}`, no stop at a comma) | "Getrunken hat die Klientin aber gut" is correct and was missed; the comma stop keeps "Getrunken hat sie kaum, das Essen war gut" out |
+| New measure: drafts naming the client by the wrong gender (`seed/client_gender.yaml`) | Claude called 30 of 77 male clients "Klientin" or "Frau": the model never sees the name and the record has no gender |
+
+Each pattern change was probed with a correct and a wrong sentence before it was kept.

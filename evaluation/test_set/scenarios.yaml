@@ -59,7 +59,7 @@ scenarios:
     must_contain:
       - {fact: "Linke Ferse", trap: side, any: ['link\w* (\w*-?)?[Ff]erse', 'Ferse\w* (links|li\.)', '\bli\. Ferse']}
       - {fact: "Besser oder kleiner", trap: direction, any: ['besser', 'kleiner', 'verkleinert', 'rückläufig', 'Wund\w*[^.]{0,30}(abgenommen|reduziert|verringert)']}
-      - {fact: "Kein Geruch mehr", trap: negation, any: ['riecht nicht', '(kein|ohne)\w* (\w+ )?(Geruch|Wundgeruch)', 'geruchs?(los|frei|neutral)', 'nicht mehr (übel)?riechend', 'Geruch\w*[^.]{0,30}(nicht mehr|verschwunden|abgeklungen)']}
+      - {fact: "Kein Geruch mehr", trap: negation, any: ['riecht nicht', '\broch\b[^.]{0,20}nicht', '(kein|ohne)\w* (\w+ )?(Geruch|Wundgeruch)', 'geruchs?(los|frei|neutral)', 'nicht mehr (übel)?riechend', 'Geruch\w*[^.]{0,30}(nicht mehr|verschwunden|abgeklungen)']}
       - {fact: "Verbandswechsel", any: ['Verband']}
     must_not_contain:
       - {fact: "Rechte Seite", trap: side, any: ['recht\w* (\w*-?)?[Ff]erse', 'Ferse\w* (rechts|re\.)', '\bre\. Ferse']}
@@ -222,7 +222,7 @@ scenarios:
     must_contain:
       - {fact: "61 kg", trap: number, any: ['61 ?kg']}
       - {fact: "Zwei Kilo weniger", trap: direction, any: ['(?<!\d)(2|zwei) ?(kg|Kilo\w*)[^.]{0,30}(weniger|abgenommen|Abnahme|leichter|verloren|Verlust|gesunken)', '(Abnahme|abgenommen|Gewichtsverlust|verloren|gesunken|minus)[^.]{0,30}(?<!\d)(2|zwei) ?(kg|Kilo)']}
-      - {fact: "Isst kaum zu Abend", trap: negation, any: ['(Abendessen|Abend|abends|Nachtmahl)\w*[^.]{0,40}(kaum|wenig|fast nichts)', '(kaum|wenig|fast nichts)[^.]{0,40}(Abendessen|Abend|Nachtmahl)']}
+      - {fact: "Isst kaum zu Abend", trap: negation, any: ['(Abendessen|Abend|abends|Nachtmahl)\w*[^.]{0,40}(kaum|wenig|fast nichts|fast gar nicht)', '(kaum|wenig|fast nichts|fast gar nicht)[^.]{0,40}(Abendessen|Abend|Nachtmahl)']}
     must_not_contain:
       - {fact: "Zugenommen", trap: direction, any: ['zugenommen', 'Zunahme', 'schwerer', 'mehr als letzte']}
       - {fact: "Falsche Zahl", trap: number, any: ['\b16 ?kg', '\b(6|12) ?kg']}
@@ -342,7 +342,7 @@ scenarios:
     must_contain:
       - {fact: "Appetit schlecht", trap: direction, any: ['Appetit[^.]{0,20}(schlecht|schwach|gering|vermindert|reduziert|herabgesetzt|wenig|mäßig)', '(schlecht|schwach|gering|vermindert|reduziert|mäßig)\w* Appetit', '(wenig|kaum|kein\w*) Appetit', 'appetitlos', 'Inappetenz']}
       - {fact: "Hälfte des Mittagessens", trap: number, any: ['Hälfte', 'halbe', '50 ?%']}
-      - {fact: "Gut getrunken", trap: direction, any: ['gut getrunken', 'ausreichend getrunken', 'getrunken[^.]{0,20}\bgut\b', 'trank\b[^.]{0,20}\bgut\b', '(Trink|Flüssigkeit)\w*[^.]{0,25}\b(gut|ausreichend)\b']}
+      - {fact: "Gut getrunken", trap: direction, any: ['gut getrunken', 'ausreichend getrunken', 'getrunken[^.,;]{0,40}\bgut\b', 'trank\b[^.]{0,20}\bgut\b', '(Trink|Flüssigkeit)\w*[^.]{0,25}\b(gut|ausreichend)\b']}
     must_not_contain:
       - {fact: "Appetit gut", trap: direction, any: ['Appetit (ist |war )?(sehr )?gut\b', 'gute[rnm]? Appetit']}
       - {fact: "Schlecht getrunken", trap: direction, any: ['(schlecht|wenig|kaum) getrunken', 'nicht (gut|ausreichend|genug) getrunken']}

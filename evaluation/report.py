@@ -149,6 +149,7 @@ def build(run_folder: Path, speech_folder: Path | None = None, reports_dir: Path
         ["Finding citations off-topic (wrong/checked)", *[by_model[m]["finding_sources_wrong"] for m in models]],
         ["G6 mark errors", *[by_model[m]["g6_violations"] for m in models]],
         ["Drafts showing an id to the nurse", *[by_model[m].get("ids_shown_drafts") for m in models]],
+        ["Drafts naming the client by the wrong gender", *[by_model[m].get("wrong_gender_drafts") for m in models]],
         ["Drafts with a sentence resting on an open task", *[by_model[m].get("task_sentence_drafts") for m in models]],
         ["Source supports the sentence, expert, %", *[_human(human, m, "source_correct", lambda v: _pct(v.count("yes"), len(v))) for m in models]],
     ])
@@ -170,6 +171,8 @@ def build(run_folder: Path, speech_folder: Path | None = None, reports_dir: Path
         ["Mean rating, native speaker", *[_human(human, m, "fidelity", lambda v: f"{statistics.mean(v):.2f} (n={len(v)})") for m in models]],
     ])
     per_language("chrf_mean", "chrF")
+    out.append("")
+    per_language("wrong_gender_drafts", "Drafts naming the client by the wrong gender")
 
     # 6. Valid output
     out += ["## 6. Valid output", "", "Replies that matched the required shape the first time, and drafts that failed.", ""]

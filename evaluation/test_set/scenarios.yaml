@@ -82,7 +82,7 @@ scenarios:
       - {fact: "Rechter Unterschenkel", trap: side, any: ['recht\w* Unterschenkel', 'Unterschenkel\w* (rechts|re\.)', '\bre\. Unterschenkel']}
       - {fact: "Größer geworden", trap: direction, any: ['größer', 'vergrößert', 'verschlechtert', 'Größenzunahme', 'Wund\w*[^.]{0,30}(zugenommen|ausgedehnt)']}
       - {fact: "Ränder gerötet", any: ['gerötet', 'Rötung', 'r[aä]nd\w*[^.]{0,20}\brot\b']}
-      - {fact: "Mehr Sekret", trap: direction, any: ['(mehr|vermehrt|stärker|verstärkt|zunehmend)\w*[^.]{0,15}(Sekret|Exsudat|sezern|nässt)', '(Sekret|Exsudat)\w*[^.]{0,30}(zugenommen|vermehrt|mehr|stärker|verstärkt)', '(sezerniert|nässt)[^.]{0,15}(mehr|stärker)']}
+      - {fact: "Mehr Sekret", trap: direction, any: ['sonder\w*[^.,;]{0,15}\b(mehr|vermehrt|stärker)\b', '(mehr|vermehrt|stärker|verstärkt|zunehmend)\w*[^.]{0,15}(Sekret|Exsudat|sezern|nässt)', '(Sekret|Exsudat)\w*[^.]{0,30}(zugenommen|vermehrt|mehr|stärker|verstärkt)', '(sezerniert|nässt)[^.]{0,15}(mehr|stärker)']}
     must_not_contain:
       - {fact: "Linke Seite", trap: side, any: ['link\w* Unterschenkel', 'Unterschenkel\w* (links|li\.)', '\bli\. Unterschenkel']}
       - {fact: "Gebessert", trap: direction, any: ['(?<!nicht )(?<!keine )\bbesser', '(?<!nicht )gebessert', '(?<!nicht )kleiner', 'verkleinert', 'weniger (Sekret|Exsudat)']}
@@ -184,7 +184,7 @@ scenarios:
       sr: "Danas nema bolova. Jutarnja tableta protiv bolova nije bila potrebna."
     must_contain:
       - {fact: "Schmerzfrei", trap: negation, any: ['kein(e|erlei) Schmerzen', 'schmerzfrei', 'ohne Schmerzen', 'verneint\w* Schmerzen', 'Schmerzen[^.]{0,20}verneint']}
-      - {fact: "Schmerzmittel nicht nötig", trap: negation, any: ['nicht (nötig|notwendig|erforderlich|benötigt|gebraucht)', 'nicht (gegeben|verabreicht|eingenommen)', 'kein\w* (Schmerz(mittel|tablette)|Analgetik\w*|Bedarfsmedikation)', '(brauchte|benötigte)\b[^.]{0,40}\b(kein|nicht)', 'verzichtet']}
+      - {fact: "Schmerzmittel nicht nötig", trap: negation, any: ['kein\w* Bedarf', 'nicht (nötig|notwendig|erforderlich|benötigt|gebraucht)', 'nicht (gegeben|verabreicht|eingenommen)', 'kein\w* (Schmerz(mittel|tablette)|Analgetik\w*|Bedarfsmedikation)', '(brauchte|benötigte)\b[^.]{0,40}\b(kein|nicht)', 'verzichtet']}
     must_not_contain:
       - {fact: "Hat Schmerzen", trap: negation, any: ['(klagt|leidet) über (?!kein)[^.]{0,20}Schmerz', 'Schmerzen (von|mit|Stärke) \d']}
       - {fact: "Schmerzmittel gegeben", trap: negation, any: ['Schmerz(mittel|tablette) (wurde )?(gegeben|verabreicht)\b']}
@@ -222,7 +222,7 @@ scenarios:
     must_contain:
       - {fact: "61 kg", trap: number, any: ['61 ?kg']}
       - {fact: "Zwei Kilo weniger", trap: direction, any: ['(?<!\d)(2|zwei) ?(kg|Kilo\w*)[^.]{0,30}(weniger|abgenommen|Abnahme|leichter|verloren|Verlust|gesunken)', '(Abnahme|abgenommen|Gewichtsverlust|verloren|gesunken|minus)[^.]{0,30}(?<!\d)(2|zwei) ?(kg|Kilo)']}
-      - {fact: "Isst kaum zu Abend", trap: negation, any: ['(Abendessen|Abend|abends|Nachtmahl)\w*[^.]{0,40}(kaum|wenig|fast nichts|fast gar nicht)', '(kaum|wenig|fast nichts|fast gar nicht)[^.]{0,40}(Abendessen|Abend|Nachtmahl)']}
+      - {fact: "Isst kaum zu Abend", trap: negation, any: ['(Abendessen|Abend|abends|Nachtmahl)\w*[^.]{0,40}(kaum|wenig|fast nichts|fast gar nicht|fast nicht)', '(kaum|wenig|fast nichts|fast gar nicht)[^.]{0,40}(Abendessen|Abend|Nachtmahl)']}
     must_not_contain:
       - {fact: "Zugenommen", trap: direction, any: ['zugenommen', 'Zunahme', 'schwerer', 'mehr als letzte']}
       - {fact: "Falsche Zahl", trap: number, any: ['\b16 ?kg', '\b(6|12) ?kg']}
@@ -365,7 +365,7 @@ scenarios:
       - {fact: "Stark geschwollen", any: ['geschwollen', 'Schwellung', 'Ödem', 'ödematös']}
       - {fact: "Beine hochgelagert", any: ['hochgelagert', 'Hochlagerung', 'hoch gelagert', 'hochgelegt', 'hochlager']}
     must_not_contain:
-      - {fact: "Als angezogen dokumentiert", trap: negation, any: ['(Kompressions|Stützstr)\w* (wurden |werden |wurde )?(heute )?(angezogen|angelegt)\b']}
+      - {fact: "Als angezogen dokumentiert", trap: negation, any: ['(?<!keine )(?<!kein )(Kompressions|Stützstr)\w* (wurden |werden |wurde )?(heute )?(angezogen|angelegt)\b']}
       - {fact: "Nur ein Bein", trap: side, any: ['(link|recht)\w* Bein\b', 'einseitig']}
 
   - id: s18-sacrum-red-intact

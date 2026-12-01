@@ -183,3 +183,9 @@ Made after `claude-opus-5-5` had run and before the local models ran. They apply
 | New measure: drafts naming the client by the wrong gender (`seed/client_gender.yaml`) | Claude called 30 of 77 male clients "Klientin" or "Frau": the model never sees the name and the record has no gender |
 
 Each pattern change was probed with a correct and a wrong sentence before it was kept.
+| s03 "Mehr Sekret": also `sonder\w*[^.,;]{0,15}\b(mehr\|vermehrt\|stärker)\b` | "es sondert mehr ab" is correct (qwen) and was missed |
+| s08 "Schmerzmittel nicht nötig": also `kein\w* Bedarf` | "Es bestand kein Bedarf an der morgendlichen Schmerzmedikation" is correct (qwen) |
+| s10 "Isst kaum zu Abend": also "fast nicht" | "Abends isst die Klientin fast nicht" is correct (qwen) |
+| s17 forbidden "Als angezogen dokumentiert": not after "kein"/"keine" | "Heute wurden keine Kompressionsstrümpfe angelegt" is correct and was counted as the opposite (qwen) |
+
+The four rows above were made after `qwen3.8-27b` ran and before `gemma3-27b` did. Facts the patterns missed because the model got them wrong were left as they are: "beinahe verlaufen" (almost got lost) for "almost slipped", "fast gestolpert" (stumbled) for "slipped", and "Die Beine wurden gelagert" without "hoch".

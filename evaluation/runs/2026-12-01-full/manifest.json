@@ -12,6 +12,16 @@
         "temperature": 0
       },
       "finished": "2026-12-01T23:19:27.003913+00:00"
+    },
+    "qwen3.8-27b": {
+      "adapter": "ollama",
+      "options": {
+        "model": "qwen3.8:27b-mlx",
+        "temperature": 0,
+        "seed": 0,
+        "think": false
+      },
+      "finished": "2026-12-01T23:38:49.806634+00:00"
     }
   }
 }

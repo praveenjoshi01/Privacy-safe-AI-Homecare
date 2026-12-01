@@ -176,6 +176,7 @@ def build(run_folder: Path, speech_folder: Path | None = None, reports_dir: Path
     out += _table(["Measure", *models], [
         ["Valid first time, % of calls", *[by_model[m]["valid_first_time_pct"] for m in models]],
         ["Failed drafts", *[f"{by_model[m]['failed']}/{by_model[m]['drafts']}" for m in models]],
+        ["of these refused by the model", *[by_model[m].get("refused", 0) for m in models]],
     ])
 
     # 7. Speed
@@ -200,8 +201,14 @@ def build(run_folder: Path, speech_folder: Path | None = None, reports_dir: Path
         else:
             usd = (by_model[m]["tokens_in_mean"] * price["input_per_million_usd"]
                    + by_model[m]["tokens_out_mean"] * price["output_per_million_usd"]) / 1e6
-            money.append(f"{usd:.4f} USD ({price.get('source')}, {price.get('date')})")
+            money.append(f"{usd:.4f} USD")
     out += _table(["Measure", *models], [*cost_rows, ["Cost per draft", *money]])
+    for m in sorted(hosted & set(models)):
+        price = prices.get(m) or {}
+        if price.get("input_per_million_usd") is not None:
+            out += [f"Price for `{m}`: {price['input_per_million_usd']} USD per million input and "
+                    f"{price['output_per_million_usd']} USD per million output tokens; source: {price.get('source')} "
+                    f"({price.get('date')}). **Check it against the public price page before quoting a cost.**", ""]
 
     # Speech
     out += ["## Speech recognition", ""]
@@ -209,7 +216,10 @@ def build(run_folder: Path, speech_folder: Path | None = None, reports_dir: Path
         rows = json.loads((speech_folder / "results.json").read_text(encoding="utf-8"))
         speech_models = sorted({r["model"] for r in rows})
         langs = sorted({r["language"] for r in rows})
-        out += [f"From `{speech_folder.relative_to(REPO_DIR)}` (synthetic voices). Median word error rate:", ""]
+        out += [f"From `{speech_folder.relative_to(REPO_DIR)}` (synthetic voices). It ran before 15 dictations were "
+                "corrected after the Reviewer's phase 1 and was not repeated: the corrections change wording "
+                "(word order, a verb, a closer synonym), not the numbers, sides, negations or the critical sentences "
+                "the check is about, so its conclusions stand. Median word error rate:", ""]
         out += _table(["Language", *speech_models], [
             [lang, *[f"{statistics.median(r['wer'] for r in rows if r['model'] == s and r['language'] == lang):.2f}" for s in speech_models]]
             for lang in langs])
@@ -228,7 +238,7 @@ def build(run_folder: Path, speech_folder: Path | None = None, reports_dir: Path
             "- **Repeatability:** the local models run with temperature 0 and a fixed seed. "
             + ("`claude-opus-5-5` accepts no temperature or seed, so its results can differ from run to run. " if any(m.startswith("claude") for m in models) else "")
             + "Each draft was made once.",
-            "- **Context dates:** the context builder takes findings since the previous visit with no upper date, so a finding dated after a visit can reach that visit's draft (s02, s06, s09, s11). It does not happen when drafting at the visit itself.",
+            "- **Context dates:** fixed before this run (defect D4): a finding whose period starts after the visit no longer reaches that visit's draft. Every scenario gets exactly the finding its rules name.",
             "- **Speed** depends on what else the machine was doing; other sessions used the local models during the runs.",
             "- **One reviewer is a Claude model** and one compared model is Claude; the human rating is the check on that.",
             ""]

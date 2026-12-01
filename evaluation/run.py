@@ -56,6 +56,31 @@ def _done(path: Path) -> set[tuple[str, str]]:
     return done
 
 
+# Errors worth waiting out: rate limits, overload, a server that is briefly away.
+TRANSIENT = ("RateLimitError", "OverloadedError", "InternalServerError", "APIConnectionError",
+             "APITimeoutError", "cannot be reached", "not reachable", "did not answer", "status 5")
+BACKOFF_SECONDS = (30, 60, 120, 240, 480)
+
+
+def _outcome(exc: Exception) -> str:
+    if "declined the request" in str(exc):
+        return "refusal"
+    return "error"
+
+
+def _draft_with_backoff(workflow: Any, nurse: Any, scenario: dict[str, Any], lang: str, name: str,
+                        log: Any, sleep: Any = time.sleep) -> Any:
+    for attempt, wait in enumerate((*BACKOFF_SECONDS, None), start=1):
+        try:
+            return workflow.preview_draft(nurse, scenario["visit"], scenario["dictation"][lang], lang, name)
+        except ModelError as exc:
+            if wait is None or not any(t in str(exc) for t in TRANSIENT):
+                raise
+            log(f"{name}: {scenario['id']} {lang}: {str(exc)[:80]}; waiting {wait} s (try {attempt})")
+            sleep(wait)
+    raise AssertionError("unreachable")
+
+
 def _view_record(view: Any) -> dict[str, Any]:
     entry = view.entry
     return {
@@ -155,10 +180,12 @@ def run(
                     "at": datetime.now(UTC).isoformat(),
                 }
                 try:
-                    view = workflow.preview_draft(nurse, scenario["visit"], scenario["dictation"][lang], lang, name)
+                    view = _draft_with_backoff(workflow, nurse, scenario, lang, name, log)
                 except (ModelError, DomainError, SpeechError) as exc:
+                    record["outcome"] = _outcome(exc)
                     record["error"] = {"type": type(exc).__name__, "message": str(exc)}
                 else:
+                    record["outcome"] = "ok"
                     record.update(_view_record(view))
                 record["wall_seconds"] = round(time.perf_counter() - started, 3)
                 record["prompts"] = [
@@ -167,7 +194,7 @@ def run(
                 ]
                 handle.write(json.dumps(record, ensure_ascii=False) + "\n")
                 handle.flush()
-                status = record.get("error", {}).get("type", "ok")
+                status = record["outcome"] if record["outcome"] != "error" else record["error"]["type"]
                 log(f"{name}: {i}/{len(todo)} {scenario['id']} {lang} {status} {record['wall_seconds']:.1f}s")
         entry["finished"] = datetime.now(UTC).isoformat()
         _save(manifest_path, manifest)

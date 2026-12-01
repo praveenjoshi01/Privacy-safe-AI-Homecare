@@ -102,6 +102,7 @@ def score_record(record: dict[str, Any], scenario: dict[str, Any], seed: Any) ->
     score: dict[str, Any] = {
         "scenario": record["scenario"], "language": record["language"], "model": record["model"],
         "error": record.get("error", {}).get("type"),
+        "refused": record.get("outcome") == "refusal",
     }
     calls = record.get("calls", [])
     score["calls"] = len(calls)
@@ -202,6 +203,7 @@ def _summary(scores: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "drafts": len(scores),
         "failed": len(scores) - len(ok),
+        "refused": sum(1 for s in scores if s.get("refused")),
         "required_found_pct": round(100 * sum(f["ok"] for f in required) / len(required), 1) if required else None,
         "required_missed": sum(not f["ok"] for f in required),
         "forbidden_hits": sum(not f["ok"] for f in forbidden),

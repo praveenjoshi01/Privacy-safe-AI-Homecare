@@ -46,7 +46,8 @@ Options: `--seed data/scenario` for the small test set, `--dsn-env TEST_DATABASE
 | `task` | `Task`, one per care task | `patient_id`, `status` |
 | `entry` | `Composition` of type `nursing-entry` | `patient_id`, `encounter_id`, `author_id`, `status`, `created_at`, `approved_by`, `approved_at` |
 | `entry_provenance` | `Provenance` of an entry: the source of each sentence and the model | `entry_id` |
-| `handover` | `Composition` of type `handover` | `patient_id`, `created_at` |
+| `handover` | `Composition` of type `handover` | `patient_id`, `created_at`, `acknowledged_by`, `acknowledged_at` |
+| `handover_entry` | Which entries a handover is built from, in order | `handover_id`, `position`, `entry_id` |
 
 Every table has the whole resource in a `resource jsonb` column. Findings are not stored; they stay in the partner files (`docs/finding-format.md`). Audit records arrive in Wave 2.
 
@@ -80,6 +81,24 @@ Postgres evaluates check constraints in name order, and a `BEFORE` trigger runs 
 
 Other raw-SQL facts a tester can rely on: `update entry set status = 'final' where id = ...` on a draft with no approver fails with `entry_approval_complete`; any `update` or `delete` of a `final` or `entered-in-error` entry fails with SQLSTATE `HC001` (`HC002` for delete); `truncate` is the one way to remove entries, and `reset` is the only code that does it.
 
+## The handover rules in the database (Wave 3)
+
+A handover is written once, together with the entries it is built from. Afterwards the only change the database accepts is its acknowledgement, and only once. The store passes everything to the database and turns its refusals into `InvalidState`.
+
+| Name | Kind | Refuses |
+|---|---|---|
+| `handover_entry_approved` | trigger on `handover_entry`, SQLSTATE `HC005` | linking an entry that is not `final` (a draft, a discarded one, or one that does not exist), or one of another client |
+| `handover_entries_match_resource` | constraint trigger on `handover`, checked at commit, `HC006` | a handover whose FHIR JSON lists other entries than the ones linked in `handover_entry`. This closes the way around the first rule: an unapproved entry named only in the JSON |
+| `handover_entry_immutable` | trigger on `handover_entry`, `HC004` | changing or deleting a link |
+| `handover_frozen` | trigger on `handover`, `HC004` | deleting a handover; any update of an acknowledged handover; any update that is not the acknowledgement (new text, other entries, other time, or no acknowledgement at all) |
+| `handover_acknowledgement_complete` | check on `handover` | `acknowledged_by` without `acknowledged_at`, or the reverse |
+| `handover_resource_matches_columns` | check on `handover` | a row whose JSON disagrees with its columns |
+| foreign keys | `handover.patient_id`, `acknowledged_by`, `handover_entry.entry_id` | unknown client, nurse or entry |
+
+Since an approved entry is itself frozen (`entry_frozen`), a handover can never come to list an entry that later stops being approved.
+
+In raw SQL a handover is inserted in this order, in one transaction: the `handover` row, then its `handover_entry` rows. Acknowledging is `update handover set acknowledged_by = ..., acknowledged_at = ..., resource = <the same JSON with an attester added> where id = ...`.
+
 ## The audit table (decision G8)
 
 | Name | Kind | Refuses |
@@ -103,10 +122,40 @@ A Postgres audit record: `who` is a user id, `action` one of `read`, `create`, `
 | `CareTask` | `Task` | open is `requested`, done is `completed` |
 | `AuditRecord` | `AuditEvent` | action in `subtype` (`AuditEvent.action` only has create/read/update/delete/execute) |
 | `Entry` | `Composition` | `status` as above; the nurse who approved is `attester` (mode `legal`) with the time; **one `section` per sentence**, in order, so sections need not be contiguous |
-| sentence sources, model | `Provenance` | one `entity` (role `source`) per cited source with the sentence index in an extension; the model is an `agent` |
+| sentence sources, model | `Provenance` | one `entity` (role `source`) per cited source with the sentence index in an extension; the nurse is an `agent` of type `author` and the model one of type `assembler`, both from the HL7 `provenance-participant-type` code system |
 | `Handover` | `Composition` | one `section` per item; the nurse who acknowledged is `attester` (mode `professional`) |
 
-Things FHIR has no field for go into extensions under `https://homecare-mvp.example/fhir/StructureDefinition/` (a placeholder base address): the exact sentence text, the `preliminary` flag, the transcript and its language, the dictation id, the back-translation lines and their language, the model name. The extension holds the exact value; the readable `text.div` of a section is for people and is never read back. A dictation has no FHIR resource of its own, so a source of kind `dictation` is a reference by `identifier`. Two encodings worth knowing: an empty text is left out (FHIR forbids an empty string) and reads back as empty; an empty back-translation line is the code `empty`.
+Things FHIR has no field for go into extensions under `https://homecare-mvp.example/fhir/StructureDefinition/` (a placeholder base address): the exact sentence text, the `preliminary` flag, the transcript and its language, the dictation id, the back-translation lines and their language, the model name. The extension holds the exact value; the readable `text.div` of a section is for people and is never read back. A dictation and a finding have no resource on this server (findings stay in the partner files), so a source of kind `dictation` or `finding` is a reference by `identifier`, with the systems `.../dictation` and `.../finding`; an entry, task or nurse is a reference to a resource we store. Two encodings worth knowing: an empty text is left out (FHIR forbids an empty string) and reads back as empty; an empty back-translation line is the code `empty`.
+
+## Migrating rows stored before Wave 3
+
+Wave 3 changed how a `Provenance` is written (findings by identifier, a standard code system for the agent type) and added the handover columns and links.
+
+- **Schema:** nothing to do. The schema file adds the new handover columns, links and constraints to an existing database when the store starts, and fills the new columns and links of existing handovers from their JSON. This backfill was written but not exercised on rows: the demo database had no handovers when it was upgraded.
+- **Existing entries:** an approved entry is frozen, so its old `Provenance` cannot be rewritten. The old form is still **read** correctly (`Observation/<id>` is understood as a finding), so nothing breaks. To get the new form, load the data again: `make seed` for the demo database, and a test database is emptied by `reset: true` anyway. Re-seeding is the migration for the demo; data entered in the demo is lost, which is acceptable for synthetic data.
+
+## Moving to FHIR R5 or to Austrian profiles
+
+The design keeps FHIR in one module so that this is a bounded job.
+
+| Part | Changes? |
+|---|---|
+| `fhir_r4.py` | Stays as it is for R4. For R5 a second module `fhir_r5.py` with the same function names (`client_to_fhir`, `entry_from_fhir`, ...). The differences that matter to us are few: for example `Encounter.class` becomes a list and `Encounter.period` moves into `actualPeriod`, `Task.intent` and `Composition.status` keep their meaning, and `Provenance` and `AuditEvent` change shape somewhat (the R5 `AuditEvent` has a different `agent` and `entity` structure). Check each against the R5 specification when it is done |
+| `postgres_fhir_r4.py` | Needs a second, thin store module (or a parameter naming the mapper) that calls the R5 mapper. The SQL does not change, except that the checks that read the JSON (`entry_resource_matches_columns`, `handover_resource_matches_columns`, `audit_event_resource_matches_columns`, `handover_entries_match_resource`) read paths such as `attester` and `section`, which are the same in R5 for `Composition`; the `AuditEvent` check would change with its shape |
+| `schema_r4.sql`, audit `schema.sql` | Reused. The rules are about status, approver and links, not about the FHIR version |
+| `core/`, `domain/`, `ports/`, the API, the fake adapters, the finding fixtures | **Do not change.** They never see FHIR |
+| Tests | The round-trip tests are parametrised by mapper; the same test file runs against `fhir_r5`. `validate()` needs the R5 models, which `fhir.resources` 8 ships |
+| Austrian profiles (for example from the Austrian ELGA implementation guides, or `ehealth.gv.at`) | Not a new store. A profile adds constraints and identifiers to the same resources: a new mapper module (or a profile layer over `fhir_r4.py`) that sets the profile URL in `meta.profile`, uses the profile's identifier systems and code systems instead of our placeholder `homecare-mvp.example` ones, and replaces our extensions where the profile has a field for the same thing. Validation against the profile needs the official validator (Java), which we do not use now |
+
+In short: a new mapper module and, for the version change, a one-line choice of mapper in the store. Nothing outside `adapters/records/` and `adapters/audit/` is touched.
+
+## The demo story in the data
+
+`data/synthetic` is built (by `generate.py`, deterministic) to give a demonstration a clear story:
+
+- **c-01 Gertrude Hofer** has findings dated 2026-12-01, the day before her open visit: one reviewed (a wound) and one unreviewed (a sensor). A draft for that visit can cite one plainly and mark the other preliminary. An earlier entry already carries a preliminary sentence.
+- **c-01, c-05 Margarete Pichler and c-09 Rosa Egger** each have an unreviewed finding cited in one of their latest entries, and open tasks. After one new entry, their handover has something under "changes" (the new entry), "open items" (the open tasks) and "watch" (the preliminary sentence). A test (`test_two_clients_give_a_handover_something_to_say_under_every_heading`) keeps this true.
+- Every client has a fresh finding for the open visit, and a history of four to six approved entries.
 
 ## What "valid FHIR R4" means here
 

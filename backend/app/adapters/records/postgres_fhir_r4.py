@@ -46,7 +46,7 @@ log = logging.getLogger("app.adapters.records")
 
 SCHEMA = Path(__file__).with_name("schema_r4.sql")
 TABLES = (
-    "handover, entry_provenance, entry, task, encounter, practitioner_role, practitioner, patient"
+    "handover_entry, handover, entry_provenance, entry, task, encounter, practitioner_role, practitioner, patient"
 )
 
 
@@ -292,15 +292,38 @@ class PostgresFhirR4Store:
         return fhir.handover_from_fhir(row[0]) if row else None
 
     def save_handover(self, handover: Handover) -> None:
+        # A handover is written once, with the entries it is built from; after
+        # that the only change the database accepts is its acknowledgement.
         resource = fhir.handover_to_fhir(handover)
         with self._tx() as conn:
-            conn.execute(
-                "insert into handover (id, patient_id, created_at, resource)"
-                " values (%s, %s, %s, %s)"
-                " on conflict (id) do update set patient_id = excluded.patient_id,"
-                " created_at = excluded.created_at, resource = excluded.resource",
-                (handover.id, handover.client_id, handover.created_at, _json(resource)),
+            exists = conn.execute(
+                "select 1 from handover where id = %s for update", (handover.id,)
+            ).fetchone()
+            columns = (
+                handover.client_id,
+                handover.created_at,
+                handover.acknowledged_by,
+                handover.acknowledged_at,
+                _json(resource),
             )
+            if exists:
+                conn.execute(
+                    "update handover set patient_id = %s, created_at = %s, acknowledged_by = %s,"
+                    " acknowledged_at = %s, resource = %s where id = %s",
+                    (*columns, handover.id),
+                )
+                return
+            conn.execute(
+                "insert into handover (patient_id, created_at, acknowledged_by, acknowledged_at,"
+                " resource, id) values (%s, %s, %s, %s, %s, %s)",
+                (*columns, handover.id),
+            )
+            for position, entry_id in enumerate(handover.entry_ids):
+                conn.execute(
+                    "insert into handover_entry (handover_id, position, entry_id)"
+                    " values (%s, %s, %s)",
+                    (handover.id, position, entry_id),
+                )
 
     # --- helpers -----------------------------------------------------------
 
@@ -335,7 +358,7 @@ def _domain_error(exc: Exception) -> Exception:
             return InvalidState("an entry is approved by its author, nobody else")
     if isinstance(exc, psycopg.errors.ForeignKeyViolation):
         return NotFound("the entry refers to a client, visit or nurse that does not exist")
-    if getattr(exc, "sqlstate", None) in ("HC001", "HC002"):
+    if getattr(exc, "sqlstate", None) in ("HC001", "HC002", "HC004", "HC005", "HC006"):
         return InvalidState(exc.diag.message_primary or "the entry can no longer be changed")
     return exc
 

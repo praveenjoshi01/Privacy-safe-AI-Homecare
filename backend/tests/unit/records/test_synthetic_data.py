@@ -89,3 +89,40 @@ def test_the_fixture_source_serves_the_data_set():
     late = source.findings_for("c-01", since=date(2026, 11, 28))
     assert all(f.period.end >= date(2026, 11, 28) for f in late)
     assert source.findings_for("c-nobody") == []
+
+
+# --- the demo story --------------------------------------------------------------
+
+
+def _since_previous_visit(seed, client_id):
+    """The open visit of a client and the findings a draft for it would see."""
+    visits = sorted((v for v in seed.visits if v.client_id == client_id), key=lambda v: v.started_at)
+    *earlier, open_visit = visits
+    since = earlier[-1].started_at.date()
+    return [f for f in seed.findings if f.client_id == client_id and f.period.end >= since]
+
+
+def test_one_client_has_a_reviewed_and_an_unreviewed_finding_since_the_previous_visit(seed):
+    mixed = [
+        c.id
+        for c in seed.clients
+        if {f.reviewed for f in _since_previous_visit(seed, c.id)} == {True, False}
+    ]
+    assert "c-01" in mixed
+
+
+def test_two_clients_give_a_handover_something_to_say_under_every_heading(seed):
+    """After one new entry the handover has changes (the new entry), open items (open
+    tasks) and something to watch (a recent sentence resting on an unreviewed finding)."""
+    ready = []
+    for client in seed.clients:
+        recent = sorted(
+            (e for e in seed.entries if e.client_id == client.id),
+            key=lambda e: e.approved_at,
+            reverse=True,
+        )[:4]  # four, because the new entry takes the fifth place
+        watch = any(s.preliminary for e in recent for s in e.sentences)
+        has_open = any(t.client_id == client.id and t.status.value == "open" for t in seed.tasks)
+        if recent and watch and has_open:
+            ready.append(client.id)
+    assert len(ready) >= 2, ready

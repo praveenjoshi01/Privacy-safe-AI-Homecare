@@ -97,29 +97,29 @@
       "id": "v-01-01",
       "client_id": "c-01",
       "nurse_id": "n-01",
-      "started_at": "2026-11-17T08:30:00+01:00",
-      "ended_at": "2026-11-17T09:15:00+01:00"
+      "started_at": "2026-11-19T09:15:00+01:00",
+      "ended_at": "2026-11-19T10:00:00+01:00"
     },
     {
       "id": "v-01-02",
       "client_id": "c-01",
       "nurse_id": "n-01",
-      "started_at": "2026-11-20T09:15:00+01:00",
-      "ended_at": "2026-11-20T10:00:00+01:00"
+      "started_at": "2026-11-21T10:15:00+01:00",
+      "ended_at": "2026-11-21T10:50:00+01:00"
     },
     {
       "id": "v-01-03",
       "client_id": "c-01",
       "nurse_id": "n-01",
-      "started_at": "2026-11-23T08:30:00+01:00",
-      "ended_at": "2026-11-23T09:30:00+01:00"
+      "started_at": "2026-11-28T10:30:00+01:00",
+      "ended_at": "2026-11-28T11:30:00+01:00"
     },
     {
       "id": "v-01-04",
       "client_id": "c-01",
       "nurse_id": "n-01",
-      "started_at": "2026-11-29T10:30:00+01:00",
-      "ended_at": "2026-11-29T11:30:00+01:00"
+      "started_at": "2026-11-30T09:00:00+01:00",
+      "ended_at": "2026-11-30T09:45:00+01:00"
     },
     {
       "id": "v-01-99",
@@ -131,32 +131,25 @@
       "id": "v-02-01",
       "client_id": "c-02",
       "nurse_id": "n-02",
-      "started_at": "2026-11-16T10:00:00+01:00",
-      "ended_at": "2026-11-16T10:35:00+01:00"
+      "started_at": "2026-11-16T10:30:00+01:00",
+      "ended_at": "2026-11-16T11:05:00+01:00"
     },
     {
       "id": "v-02-02",
       "client_id": "c-02",
       "nurse_id": "n-02",
-      "started_at": "2026-11-23T10:30:00+01:00",
-      "ended_at": "2026-11-23T11:15:00+01:00"
+      "started_at": "2026-11-18T08:15:00+01:00",
+      "ended_at": "2026-11-18T08:50:00+01:00"
     },
     {
       "id": "v-02-03",
       "client_id": "c-02",
       "nurse_id": "n-02",
-      "started_at": "2026-11-24T08:30:00+01:00",
-      "ended_at": "2026-11-24T09:30:00+01:00"
+      "started_at": "2026-11-27T10:15:00+01:00",
+      "ended_at": "2026-11-27T11:15:00+01:00"
     },
     {
       "id": "v-02-04",
-      "client_id": "c-02",
-      "nurse_id": "n-02",
-      "started_at": "2026-11-25T10:15:00+01:00",
-      "ended_at": "2026-11-25T11:15:00+01:00"
-    },
-    {
-      "id": "v-02-05",
       "client_id": "c-02",
       "nurse_id": "n-02",
       "started_at": "2026-11-28T09:15:00+01:00",
@@ -172,36 +165,43 @@
       "id": "v-03-01",
       "client_id": "c-03",
       "nurse_id": "n-01",
-      "started_at": "2026-11-16T09:15:00+01:00",
-      "ended_at": "2026-11-16T10:00:00+01:00"
+      "started_at": "2026-11-22T10:00:00+01:00",
+      "ended_at": "2026-11-22T10:45:00+01:00"
     },
     {
       "id": "v-03-02",
       "client_id": "c-03",
       "nurse_id": "n-01",
-      "started_at": "2026-11-22T09:00:00+01:00",
-      "ended_at": "2026-11-22T09:45:00+01:00"
+      "started_at": "2026-11-23T10:30:00+01:00",
+      "ended_at": "2026-11-23T11:30:00+01:00"
     },
     {
       "id": "v-03-03",
       "client_id": "c-03",
       "nurse_id": "n-01",
       "started_at": "2026-11-24T09:00:00+01:00",
-      "ended_at": "2026-11-24T09:35:00+01:00"
+      "ended_at": "2026-11-24T10:00:00+01:00"
     },
     {
       "id": "v-03-04",
       "client_id": "c-03",
       "nurse_id": "n-01",
-      "started_at": "2026-11-26T08:00:00+01:00",
-      "ended_at": "2026-11-26T08:45:00+01:00"
+      "started_at": "2026-11-28T09:00:00+01:00",
+      "ended_at": "2026-11-28T09:45:00+01:00"
     },
     {
       "id": "v-03-05",
       "client_id": "c-03",
       "nurse_id": "n-01",
-      "started_at": "2026-11-28T10:00:00+01:00",
-      "ended_at": "2026-11-28T11:00:00+01:00"
+      "started_at": "2026-11-29T08:30:00+01:00",
+      "ended_at": "2026-11-29T09:05:00+01:00"
+    },
+    {
+      "id": "v-03-06",
+      "client_id": "c-03",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-30T09:30:00+01:00",
+      "ended_at": "2026-11-30T10:30:00+01:00"
     },
     {
       "id": "v-03-99",
@@ -213,29 +213,36 @@
       "id": "v-04-01",
       "client_id": "c-04",
       "nurse_id": "n-02",
-      "started_at": "2026-11-20T10:15:00+01:00",
-      "ended_at": "2026-11-20T11:00:00+01:00"
+      "started_at": "2026-11-17T10:15:00+01:00",
+      "ended_at": "2026-11-17T11:15:00+01:00"
     },
     {
       "id": "v-04-02",
       "client_id": "c-04",
       "nurse_id": "n-02",
-      "started_at": "2026-11-25T08:00:00+01:00",
-      "ended_at": "2026-11-25T08:45:00+01:00"
+      "started_at": "2026-11-18T09:00:00+01:00",
+      "ended_at": "2026-11-18T09:35:00+01:00"
     },
     {
       "id": "v-04-03",
       "client_id": "c-04",
       "nurse_id": "n-02",
-      "started_at": "2026-11-28T08:00:00+01:00",
-      "ended_at": "2026-11-28T09:00:00+01:00"
+      "started_at": "2026-11-22T08:00:00+01:00",
+      "ended_at": "2026-11-22T09:00:00+01:00"
     },
     {
       "id": "v-04-04",
       "client_id": "c-04",
       "nurse_id": "n-02",
-      "started_at": "2026-11-30T08:15:00+01:00",
-      "ended_at": "2026-11-30T09:00:00+01:00"
+      "started_at": "2026-11-26T08:15:00+01:00",
+      "ended_at": "2026-11-26T09:00:00+01:00"
+    },
+    {
+      "id": "v-04-05",
+      "client_id": "c-04",
+      "nurse_id": "n-02",
+      "started_at": "2026-11-27T08:15:00+01:00",
+      "ended_at": "2026-11-27T09:15:00+01:00"
     },
     {
       "id": "v-04-99",
@@ -247,43 +254,29 @@
       "id": "v-05-01",
       "client_id": "c-05",
       "nurse_id": "n-01",
-      "started_at": "2026-11-16T09:30:00+01:00",
-      "ended_at": "2026-11-16T10:05:00+01:00"
+      "started_at": "2026-11-24T08:30:00+01:00",
+      "ended_at": "2026-11-24T09:05:00+01:00"
     },
     {
       "id": "v-05-02",
       "client_id": "c-05",
       "nurse_id": "n-01",
-      "started_at": "2026-11-18T10:30:00+01:00",
-      "ended_at": "2026-11-18T11:05:00+01:00"
+      "started_at": "2026-11-26T09:15:00+01:00",
+      "ended_at": "2026-11-26T10:15:00+01:00"
     },
     {
       "id": "v-05-03",
       "client_id": "c-05",
       "nurse_id": "n-01",
-      "started_at": "2026-11-24T09:30:00+01:00",
-      "ended_at": "2026-11-24T10:15:00+01:00"
+      "started_at": "2026-11-28T08:15:00+01:00",
+      "ended_at": "2026-11-28T09:00:00+01:00"
     },
     {
       "id": "v-05-04",
       "client_id": "c-05",
       "nurse_id": "n-01",
-      "started_at": "2026-11-26T09:15:00+01:00",
-      "ended_at": "2026-11-26T10:00:00+01:00"
-    },
-    {
-      "id": "v-05-05",
-      "client_id": "c-05",
-      "nurse_id": "n-01",
-      "started_at": "2026-11-28T09:15:00+01:00",
-      "ended_at": "2026-11-28T09:50:00+01:00"
-    },
-    {
-      "id": "v-05-06",
-      "client_id": "c-05",
-      "nurse_id": "n-01",
-      "started_at": "2026-11-30T08:00:00+01:00",
-      "ended_at": "2026-11-30T08:35:00+01:00"
+      "started_at": "2026-11-30T10:15:00+01:00",
+      "ended_at": "2026-11-30T11:00:00+01:00"
     },
     {
       "id": "v-05-99",
@@ -295,43 +288,36 @@
       "id": "v-06-01",
       "client_id": "c-06",
       "nurse_id": "n-02",
-      "started_at": "2026-11-19T10:15:00+01:00",
-      "ended_at": "2026-11-19T11:15:00+01:00"
+      "started_at": "2026-11-19T08:30:00+01:00",
+      "ended_at": "2026-11-19T09:30:00+01:00"
     },
     {
       "id": "v-06-02",
       "client_id": "c-06",
       "nurse_id": "n-02",
-      "started_at": "2026-11-20T08:15:00+01:00",
-      "ended_at": "2026-11-20T08:50:00+01:00"
+      "started_at": "2026-11-24T10:15:00+01:00",
+      "ended_at": "2026-11-24T11:15:00+01:00"
     },
     {
       "id": "v-06-03",
       "client_id": "c-06",
       "nurse_id": "n-02",
-      "started_at": "2026-11-25T08:30:00+01:00",
-      "ended_at": "2026-11-25T09:30:00+01:00"
+      "started_at": "2026-11-25T09:00:00+01:00",
+      "ended_at": "2026-11-25T09:45:00+01:00"
     },
     {
       "id": "v-06-04",
       "client_id": "c-06",
       "nurse_id": "n-02",
-      "started_at": "2026-11-27T08:15:00+01:00",
-      "ended_at": "2026-11-27T09:00:00+01:00"
+      "started_at": "2026-11-26T08:30:00+01:00",
+      "ended_at": "2026-11-26T09:30:00+01:00"
     },
     {
       "id": "v-06-05",
       "client_id": "c-06",
       "nurse_id": "n-02",
-      "started_at": "2026-11-28T09:15:00+01:00",
-      "ended_at": "2026-11-28T09:50:00+01:00"
-    },
-    {
-      "id": "v-06-06",
-      "client_id": "c-06",
-      "nurse_id": "n-02",
-      "started_at": "2026-11-29T08:30:00+01:00",
-      "ended_at": "2026-11-29T09:30:00+01:00"
+      "started_at": "2026-11-30T08:15:00+01:00",
+      "ended_at": "2026-11-30T09:00:00+01:00"
     },
     {
       "id": "v-06-99",
@@ -343,43 +329,43 @@
       "id": "v-07-01",
       "client_id": "c-07",
       "nurse_id": "n-01",
-      "started_at": "2026-11-16T10:30:00+01:00",
-      "ended_at": "2026-11-16T11:15:00+01:00"
+      "started_at": "2026-11-21T10:30:00+01:00",
+      "ended_at": "2026-11-21T11:30:00+01:00"
     },
     {
       "id": "v-07-02",
       "client_id": "c-07",
       "nurse_id": "n-01",
-      "started_at": "2026-11-20T10:00:00+01:00",
-      "ended_at": "2026-11-20T10:45:00+01:00"
+      "started_at": "2026-11-23T10:00:00+01:00",
+      "ended_at": "2026-11-23T11:00:00+01:00"
     },
     {
       "id": "v-07-03",
       "client_id": "c-07",
       "nurse_id": "n-01",
-      "started_at": "2026-11-21T09:00:00+01:00",
-      "ended_at": "2026-11-21T10:00:00+01:00"
+      "started_at": "2026-11-24T10:15:00+01:00",
+      "ended_at": "2026-11-24T11:00:00+01:00"
     },
     {
       "id": "v-07-04",
       "client_id": "c-07",
       "nurse_id": "n-01",
-      "started_at": "2026-11-22T08:00:00+01:00",
-      "ended_at": "2026-11-22T08:35:00+01:00"
+      "started_at": "2026-11-25T09:30:00+01:00",
+      "ended_at": "2026-11-25T10:15:00+01:00"
     },
     {
       "id": "v-07-05",
       "client_id": "c-07",
       "nurse_id": "n-01",
-      "started_at": "2026-11-26T10:00:00+01:00",
-      "ended_at": "2026-11-26T10:45:00+01:00"
+      "started_at": "2026-11-28T09:30:00+01:00",
+      "ended_at": "2026-11-28T10:05:00+01:00"
     },
     {
       "id": "v-07-06",
       "client_id": "c-07",
       "nurse_id": "n-01",
-      "started_at": "2026-11-29T10:00:00+01:00",
-      "ended_at": "2026-11-29T10:35:00+01:00"
+      "started_at": "2026-11-29T08:00:00+01:00",
+      "ended_at": "2026-11-29T09:00:00+01:00"
     },
     {
       "id": "v-07-99",
@@ -391,36 +377,36 @@
       "id": "v-08-01",
       "client_id": "c-08",
       "nurse_id": "n-02",
-      "started_at": "2026-11-17T10:00:00+01:00",
-      "ended_at": "2026-11-17T11:00:00+01:00"
+      "started_at": "2026-11-19T10:00:00+01:00",
+      "ended_at": "2026-11-19T10:35:00+01:00"
     },
     {
       "id": "v-08-02",
       "client_id": "c-08",
       "nurse_id": "n-02",
-      "started_at": "2026-11-18T08:30:00+01:00",
-      "ended_at": "2026-11-18T09:05:00+01:00"
+      "started_at": "2026-11-22T09:00:00+01:00",
+      "ended_at": "2026-11-22T09:35:00+01:00"
     },
     {
       "id": "v-08-03",
       "client_id": "c-08",
       "nurse_id": "n-02",
-      "started_at": "2026-11-25T10:30:00+01:00",
-      "ended_at": "2026-11-25T11:05:00+01:00"
+      "started_at": "2026-11-28T09:00:00+01:00",
+      "ended_at": "2026-11-28T10:00:00+01:00"
     },
     {
       "id": "v-08-04",
       "client_id": "c-08",
       "nurse_id": "n-02",
-      "started_at": "2026-11-26T09:15:00+01:00",
-      "ended_at": "2026-11-26T09:50:00+01:00"
+      "started_at": "2026-11-29T10:15:00+01:00",
+      "ended_at": "2026-11-29T11:00:00+01:00"
     },
     {
       "id": "v-08-05",
       "client_id": "c-08",
       "nurse_id": "n-02",
-      "started_at": "2026-11-30T09:30:00+01:00",
-      "ended_at": "2026-11-30T10:30:00+01:00"
+      "started_at": "2026-11-30T08:30:00+01:00",
+      "ended_at": "2026-11-30T09:05:00+01:00"
     },
     {
       "id": "v-08-99",
@@ -432,43 +418,29 @@
       "id": "v-09-01",
       "client_id": "c-09",
       "nurse_id": "n-01",
-      "started_at": "2026-11-16T10:00:00+01:00",
-      "ended_at": "2026-11-16T11:00:00+01:00"
+      "started_at": "2026-11-20T08:00:00+01:00",
+      "ended_at": "2026-11-20T09:00:00+01:00"
     },
     {
       "id": "v-09-02",
       "client_id": "c-09",
       "nurse_id": "n-01",
-      "started_at": "2026-11-17T09:15:00+01:00",
-      "ended_at": "2026-11-17T10:15:00+01:00"
+      "started_at": "2026-11-25T09:30:00+01:00",
+      "ended_at": "2026-11-25T10:30:00+01:00"
     },
     {
       "id": "v-09-03",
       "client_id": "c-09",
       "nurse_id": "n-01",
-      "started_at": "2026-11-18T10:15:00+01:00",
-      "ended_at": "2026-11-18T11:00:00+01:00"
+      "started_at": "2026-11-28T10:30:00+01:00",
+      "ended_at": "2026-11-28T11:15:00+01:00"
     },
     {
       "id": "v-09-04",
       "client_id": "c-09",
       "nurse_id": "n-01",
-      "started_at": "2026-11-20T10:00:00+01:00",
-      "ended_at": "2026-11-20T10:35:00+01:00"
-    },
-    {
-      "id": "v-09-05",
-      "client_id": "c-09",
-      "nurse_id": "n-01",
-      "started_at": "2026-11-27T09:00:00+01:00",
-      "ended_at": "2026-11-27T10:00:00+01:00"
-    },
-    {
-      "id": "v-09-06",
-      "client_id": "c-09",
-      "nurse_id": "n-01",
-      "started_at": "2026-11-28T09:30:00+01:00",
-      "ended_at": "2026-11-28T10:05:00+01:00"
+      "started_at": "2026-11-30T10:30:00+01:00",
+      "ended_at": "2026-11-30T11:15:00+01:00"
     },
     {
       "id": "v-09-99",
@@ -480,29 +452,43 @@
       "id": "v-10-01",
       "client_id": "c-10",
       "nurse_id": "n-02",
-      "started_at": "2026-11-17T08:15:00+01:00",
-      "ended_at": "2026-11-17T09:00:00+01:00"
+      "started_at": "2026-11-16T10:30:00+01:00",
+      "ended_at": "2026-11-16T11:15:00+01:00"
     },
     {
       "id": "v-10-02",
+      "client_id": "c-10",
+      "nurse_id": "n-02",
+      "started_at": "2026-11-18T10:30:00+01:00",
+      "ended_at": "2026-11-18T11:05:00+01:00"
+    },
+    {
+      "id": "v-10-03",
+      "client_id": "c-10",
+      "nurse_id": "n-02",
+      "started_at": "2026-11-19T08:30:00+01:00",
+      "ended_at": "2026-11-19T09:30:00+01:00"
+    },
+    {
+      "id": "v-10-04",
+      "client_id": "c-10",
+      "nurse_id": "n-02",
+      "started_at": "2026-11-20T09:00:00+01:00",
+      "ended_at": "2026-11-20T10:00:00+01:00"
+    },
+    {
+      "id": "v-10-05",
       "client_id": "c-10",
       "nurse_id": "n-02",
       "started_at": "2026-11-21T09:15:00+01:00",
       "ended_at": "2026-11-21T09:50:00+01:00"
     },
     {
-      "id": "v-10-03",
+      "id": "v-10-06",
       "client_id": "c-10",
       "nurse_id": "n-02",
-      "started_at": "2026-11-23T09:30:00+01:00",
-      "ended_at": "2026-11-23T10:15:00+01:00"
-    },
-    {
-      "id": "v-10-04",
-      "client_id": "c-10",
-      "nurse_id": "n-02",
-      "started_at": "2026-11-27T09:30:00+01:00",
-      "ended_at": "2026-11-27T10:05:00+01:00"
+      "started_at": "2026-11-22T10:00:00+01:00",
+      "ended_at": "2026-11-22T10:45:00+01:00"
     },
     {
       "id": "v-10-99",
@@ -515,37 +501,37 @@
     {
       "id": "t-01-1",
       "client_id": "c-01",
-      "description": "Blutzuckerprotokoll beim nächsten Besuch ansehen",
+      "description": "Hausarzt wegen der Schlafmedikation kontaktieren",
       "status": "open"
     },
     {
       "id": "t-01-2",
       "client_id": "c-01",
-      "description": "Hausarzt wegen der Schlafmedikation kontaktieren",
+      "description": "Angehörige über den Hilfsmittelbedarf informieren",
       "status": "open"
     },
     {
       "id": "t-02-1",
       "client_id": "c-02",
-      "description": "Blutzuckerprotokoll beim nächsten Besuch ansehen",
+      "description": "Hausarzt wegen der Schlafmedikation kontaktieren",
       "status": "open"
     },
     {
       "id": "t-02-2",
       "client_id": "c-02",
-      "description": "Physiotherapie-Termin vereinbaren",
+      "description": "Blutzuckerprotokoll beim nächsten Besuch ansehen",
       "status": "done"
     },
     {
       "id": "t-03-1",
       "client_id": "c-03",
-      "description": "Angehörige über den Hilfsmittelbedarf informieren",
+      "description": "Rezept für Verbandsmaterial abholen",
       "status": "open"
     },
     {
       "id": "t-03-2",
       "client_id": "c-03",
-      "description": "Blutzuckerprotokoll beim nächsten Besuch ansehen",
+      "description": "Physiotherapie-Termin vereinbaren",
       "status": "open"
     },
     {
@@ -557,7 +543,7 @@
     {
       "id": "t-04-2",
       "client_id": "c-04",
-      "description": "Rezept für Verbandsmaterial abholen",
+      "description": "Blutzuckerprotokoll beim nächsten Besuch ansehen",
       "status": "done"
     },
     {
@@ -569,19 +555,19 @@
     {
       "id": "t-05-2",
       "client_id": "c-05",
-      "description": "Rezept für Verbandsmaterial abholen",
+      "description": "Angehörige über den Hilfsmittelbedarf informieren",
       "status": "open"
     },
     {
       "id": "t-06-1",
       "client_id": "c-06",
-      "description": "Fußpflege anfragen",
+      "description": "Physiotherapie-Termin vereinbaren",
       "status": "open"
     },
     {
       "id": "t-06-2",
       "client_id": "c-06",
-      "description": "Physiotherapie-Termin vereinbaren",
+      "description": "Rezept für Verbandsmaterial abholen",
       "status": "done"
     },
     {
@@ -593,19 +579,19 @@
     {
       "id": "t-07-2",
       "client_id": "c-07",
-      "description": "Physiotherapie-Termin vereinbaren",
+      "description": "Fußpflege anfragen",
       "status": "open"
     },
     {
       "id": "t-08-1",
       "client_id": "c-08",
-      "description": "Angehörige über den Hilfsmittelbedarf informieren",
+      "description": "Blutzuckerprotokoll beim nächsten Besuch ansehen",
       "status": "open"
     },
     {
       "id": "t-08-2",
       "client_id": "c-08",
-      "description": "Physiotherapie-Termin vereinbaren",
+      "description": "Rezept für Verbandsmaterial abholen",
       "status": "done"
     },
     {
@@ -617,13 +603,13 @@
     {
       "id": "t-09-2",
       "client_id": "c-09",
-      "description": "Blutzuckerprotokoll beim nächsten Besuch ansehen",
+      "description": "Fußpflege anfragen",
       "status": "open"
     },
     {
       "id": "t-10-1",
       "client_id": "c-10",
-      "description": "Rezept für Verbandsmaterial abholen",
+      "description": "Physiotherapie-Termin vereinbaren",
       "status": "open"
     },
     {
@@ -642,17 +628,6 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-01-01"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Allgemeinzustand",
           "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
           "sources": [
             {
@@ -663,71 +638,12 @@
           "preliminary": false
         },
         {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-01-01"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Kompressionsstrümpfe angezogen.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-01-01"
-            }
-          ],
-          "preliminary": false
-        }
-      ],
-      "created_at": "2026-11-17T09:25:00+01:00",
-      "dictation_id": "d-01-01",
-      "transcript": "Se plânge de dureri de spate, intensitate 4 din 10. Apetit bun, micul dejun a fost mâncat complet. Igiena corporală efectuată la chiuvetă, cu sprijin. Ciorapii de compresie au fost puși.",
-      "transcript_language": "ro",
-      "model": "gemma3:27b",
-      "approved_by": "n-01",
-      "approved_at": "2026-11-17T09:31:00+01:00"
-    },
-    {
-      "id": "e-01-02",
-      "visit_id": "v-01-02",
-      "client_id": "c-01",
-      "author_id": "n-01",
-      "sentences": [
-        {
           "section": "Allgemeinzustand",
           "text": "Trinkmenge heute gering, zum Trinken motiviert.",
           "sources": [
             {
               "kind": "dictation",
-              "id": "d-01-02"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Allgemeinzustand",
-          "text": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-01-02"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Beobachtungen und Befunde",
-          "text": "Wunde am rechten Schienbein: Fläche 6.4 cm², zuvor 7.4 cm², kleiner geworden.",
-          "sources": [
-            {
-              "kind": "finding",
-              "id": "f-01-3"
+              "id": "d-01-01"
             }
           ],
           "preliminary": false
@@ -738,7 +654,7 @@
           "sources": [
             {
               "kind": "dictation",
-              "id": "d-01-02"
+              "id": "d-01-01"
             }
           ],
           "preliminary": false
@@ -746,6 +662,76 @@
         {
           "section": "Durchgeführte Maßnahmen",
           "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-01-01"
+            }
+          ],
+          "preliminary": false
+        }
+      ],
+      "created_at": "2026-11-19T10:10:00+01:00",
+      "dictation_id": "d-01-01",
+      "transcript": "Apetit bun, micul dejun a fost mâncat complet. Cantitate mică de lichide astăzi, încurajat(ă) să bea. Mobilizat(ă) prin locuință, s-a discutat prevenirea căderilor. Medicamentele au fost pregătite și administrarea verificată.",
+      "transcript_language": "ro",
+      "model": "gemma3:27b",
+      "approved_by": "n-01",
+      "approved_at": "2026-11-19T10:16:00+01:00"
+    },
+    {
+      "id": "e-01-02",
+      "visit_id": "v-01-02",
+      "client_id": "c-01",
+      "author_id": "n-01",
+      "sentences": [
+        {
+          "section": "Allgemeinzustand",
+          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-01-02"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Allgemeinzustand",
+          "text": "Verlauf gegenüber dem letzten Besuch ohne Auffälligkeit.",
+          "sources": [
+            {
+              "kind": "entry",
+              "id": "e-01-01"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Beobachtungen und Befunde",
+          "text": "Wunde am rechten Schienbein: Fläche 4.8 cm², zuvor 5.8 cm², kleiner geworden.",
+          "sources": [
+            {
+              "kind": "finding",
+              "id": "f-01-3"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Blutdruck gemessen: 135 zu 80.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-01-02"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
           "sources": [
             {
               "kind": "dictation",
@@ -766,13 +752,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-20T10:10:00+01:00",
+      "created_at": "2026-11-21T11:00:00+01:00",
       "dictation_id": "d-01-02",
-      "transcript": "Cantitate mică de lichide astăzi, încurajat(ă) să bea. Se plânge de dureri de spate, intensitate 4 din 10. Mobilizat(ă) prin locuință, s-a discutat prevenirea căderilor. Medicamentele au fost pregătite și administrarea verificată. Pansament schimbat, marginea rănii fără iritații.",
+      "transcript": "Mobilitate neschimbată, merge sigur cu rolatorul. Tensiune măsurată: 135 la 80. Mobilizat(ă) prin locuință, s-a discutat prevenirea căderilor. Pansament schimbat, marginea rănii fără iritații.",
       "transcript_language": "ro",
       "model": "gemma3:27b",
       "approved_by": "n-01",
-      "approved_at": "2026-11-20T10:16:00+01:00"
+      "approved_at": "2026-11-21T11:06:00+01:00"
     },
     {
       "id": "e-01-03",
@@ -782,11 +768,33 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
+          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-01-03"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Allgemeinzustand",
           "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
           "sources": [
             {
               "kind": "dictation",
               "id": "d-01-03"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Allgemeinzustand",
+          "text": "Verlauf gegenüber dem letzten Besuch ohne Auffälligkeit.",
+          "sources": [
+            {
+              "kind": "entry",
+              "id": "e-01-02"
             }
           ],
           "preliminary": false
@@ -800,11 +808,11 @@
               "id": "f-01-1"
             }
           ],
-          "preliminary": false
+          "preliminary": true
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Kompressionsstrümpfe angezogen.",
+          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
           "sources": [
             {
               "kind": "dictation",
@@ -815,7 +823,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
+          "text": "Blutdruck gemessen: 135 zu 80.",
           "sources": [
             {
               "kind": "dictation",
@@ -825,13 +833,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-23T09:40:00+01:00",
+      "created_at": "2026-11-28T11:40:00+01:00",
       "dictation_id": "d-01-03",
-      "transcript": "Apetit bun, micul dejun a fost mâncat complet. Ciorapii de compresie au fost puși. Igiena corporală efectuată la chiuvetă, cu sprijin.",
+      "transcript": "Mobilitate neschimbată, merge sigur cu rolatorul. Apetit bun, micul dejun a fost mâncat complet. Medicamentele au fost pregătite și administrarea verificată. Tensiune măsurată: 135 la 80.",
       "transcript_language": "ro",
       "model": "gemma3:27b",
       "approved_by": "n-01",
-      "approved_at": "2026-11-23T09:46:00+01:00"
+      "approved_at": "2026-11-28T11:46:00+01:00"
     },
     {
       "id": "e-01-04",
@@ -841,18 +849,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-01-04"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Allgemeinzustand",
-          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
+          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
           "sources": [
             {
               "kind": "dictation",
@@ -874,7 +871,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Blutdruck gemessen: 135 zu 80.",
+          "text": "Kompressionsstrümpfe angezogen.",
           "sources": [
             {
               "kind": "dictation",
@@ -885,7 +882,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
+          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
           "sources": [
             {
               "kind": "dictation",
@@ -896,7 +893,7 @@
         },
         {
           "section": "Offene Punkte",
-          "text": "Blutzuckerprotokoll beim nächsten Besuch ansehen (weiterhin offen).",
+          "text": "Hausarzt wegen der Schlafmedikation kontaktieren (weiterhin offen).",
           "sources": [
             {
               "kind": "task",
@@ -906,13 +903,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-29T11:40:00+01:00",
+      "created_at": "2026-11-30T09:55:00+01:00",
       "dictation_id": "d-01-04",
-      "transcript": "Apetit bun, micul dejun a fost mâncat complet. Starea generală stabilă, dispoziție echilibrată. Tensiune măsurată: 135 la 80. Mobilizat(ă) prin locuință, s-a discutat prevenirea căderilor.",
+      "transcript": "Mobilitate neschimbată, merge sigur cu rolatorul. Ciorapii de compresie au fost puși. Medicamentele au fost pregătite și administrarea verificată.",
       "transcript_language": "ro",
       "model": "gemma3:27b",
       "approved_by": "n-01",
-      "approved_at": "2026-11-29T11:46:00+01:00"
+      "approved_at": "2026-11-30T10:01:00+01:00"
     },
     {
       "id": "e-02-01",
@@ -920,17 +917,6 @@
       "client_id": "c-02",
       "author_id": "n-02",
       "sentences": [
-        {
-          "section": "Allgemeinzustand",
-          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-02-01"
-            }
-          ],
-          "preliminary": false
-        },
         {
           "section": "Allgemeinzustand",
           "text": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10.",
@@ -943,6 +929,28 @@
           "preliminary": false
         },
         {
+          "section": "Allgemeinzustand",
+          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-02-01"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Kompressionsstrümpfe angezogen.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-02-01"
+            }
+          ],
+          "preliminary": false
+        },
+        {
           "section": "Durchgeführte Maßnahmen",
           "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
           "sources": [
@@ -952,26 +960,15 @@
             }
           ],
           "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-02-01"
-            }
-          ],
-          "preliminary": false
         }
       ],
-      "created_at": "2026-11-16T10:45:00+01:00",
+      "created_at": "2026-11-16T11:15:00+01:00",
       "dictation_id": "d-02-01",
-      "transcript": "Allgemeinzustand stabil, Stimmung ausgeglichen. Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen. Medikamente gerichtet und die Einnahme kontrolliert.",
+      "transcript": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10. Mobilität unverändert, geht mit dem Rollator sicher. Kompressionsstrümpfe angezogen. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
       "transcript_language": "de",
       "model": "gemma3:27b",
       "approved_by": "n-02",
-      "approved_at": "2026-11-16T10:51:00+01:00"
+      "approved_at": "2026-11-16T11:21:00+01:00"
     },
     {
       "id": "e-02-02",
@@ -981,7 +978,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Trinkmenge heute gering, zum Trinken motiviert.",
+          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
           "sources": [
             {
               "kind": "dictation",
@@ -992,7 +989,7 @@
         },
         {
           "section": "Allgemeinzustand",
-          "text": "Hat nachts schlecht geschlafen und wirkt müde.",
+          "text": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10.",
           "sources": [
             {
               "kind": "dictation",
@@ -1000,17 +997,6 @@
             }
           ],
           "preliminary": false
-        },
-        {
-          "section": "Beobachtungen und Befunde",
-          "text": "Sensor: nächtliche Aktivität um 20 Prozent erhöht.",
-          "sources": [
-            {
-              "kind": "finding",
-              "id": "f-02-1"
-            }
-          ],
-          "preliminary": true
         },
         {
           "section": "Durchgeführte Maßnahmen",
@@ -1025,7 +1011,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
+          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
           "sources": [
             {
               "kind": "dictation",
@@ -1035,13 +1021,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-23T11:25:00+01:00",
+      "created_at": "2026-11-18T09:00:00+01:00",
       "dictation_id": "d-02-02",
-      "transcript": "Trinkmenge heute gering, zum Trinken motiviert. Hat nachts schlecht geschlafen und wirkt müde. Kompressionsstrümpfe angezogen. Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
+      "transcript": "Allgemeinzustand stabil, Stimmung ausgeglichen. Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10. Kompressionsstrümpfe angezogen. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
       "transcript_language": "de",
       "model": "gemma3:27b",
       "approved_by": "n-02",
-      "approved_at": "2026-11-23T11:31:00+01:00"
+      "approved_at": "2026-11-18T09:06:00+01:00"
     },
     {
       "id": "e-02-03",
@@ -1072,12 +1058,23 @@
           "preliminary": false
         },
         {
-          "section": "Allgemeinzustand",
-          "text": "Verlauf gegenüber dem letzten Besuch ohne Auffälligkeit.",
+          "section": "Beobachtungen und Befunde",
+          "text": "Sensor: nächtliche Aktivität um 55 Prozent erhöht.",
           "sources": [
             {
-              "kind": "entry",
-              "id": "e-02-02"
+              "kind": "finding",
+              "id": "f-02-1"
+            }
+          ],
+          "preliminary": true
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Blutdruck gemessen: 135 zu 80.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-02-03"
             }
           ],
           "preliminary": false
@@ -1092,26 +1089,15 @@
             }
           ],
           "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Blutdruck gemessen: 135 zu 80.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-02-03"
-            }
-          ],
-          "preliminary": false
         }
       ],
-      "created_at": "2026-11-24T09:40:00+01:00",
+      "created_at": "2026-11-27T11:25:00+01:00",
       "dictation_id": "d-02-03",
-      "transcript": "Trinkmenge heute gering, zum Trinken motiviert. Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10. Kompressionsstrümpfe angezogen. Blutdruck gemessen: 135 zu 80.",
+      "transcript": "Trinkmenge heute gering, zum Trinken motiviert. Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10. Blutdruck gemessen: 135 zu 80. Kompressionsstrümpfe angezogen.",
       "transcript_language": "de",
       "model": "gemma3:27b",
       "approved_by": "n-02",
-      "approved_at": "2026-11-24T09:46:00+01:00"
+      "approved_at": "2026-11-27T11:31:00+01:00"
     },
     {
       "id": "e-02-04",
@@ -1121,18 +1107,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-02-04"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Allgemeinzustand",
-          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
+          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
           "sources": [
             {
               "kind": "dictation",
@@ -1154,7 +1129,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Kompressionsstrümpfe angezogen.",
+          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
           "sources": [
             {
               "kind": "dictation",
@@ -1170,72 +1145,13 @@
             {
               "kind": "dictation",
               "id": "d-02-04"
-            }
-          ],
-          "preliminary": false
-        }
-      ],
-      "created_at": "2026-11-25T11:25:00+01:00",
-      "dictation_id": "d-02-04",
-      "transcript": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10. Mobilität unverändert, geht mit dem Rollator sicher. Kompressionsstrümpfe angezogen. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
-      "transcript_language": "de",
-      "model": "gemma3:27b",
-      "approved_by": "n-02",
-      "approved_at": "2026-11-25T11:31:00+01:00"
-    },
-    {
-      "id": "e-02-05",
-      "visit_id": "v-02-05",
-      "client_id": "c-02",
-      "author_id": "n-02",
-      "sentences": [
-        {
-          "section": "Allgemeinzustand",
-          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-02-05"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Allgemeinzustand",
-          "text": "Hat nachts schlecht geschlafen und wirkt müde.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-02-05"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-02-05"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Kompressionsstrümpfe angezogen.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-02-05"
             }
           ],
           "preliminary": false
         },
         {
           "section": "Offene Punkte",
-          "text": "Blutzuckerprotokoll beim nächsten Besuch ansehen (weiterhin offen).",
+          "text": "Hausarzt wegen der Schlafmedikation kontaktieren (weiterhin offen).",
           "sources": [
             {
               "kind": "task",
@@ -1246,8 +1162,8 @@
         }
       ],
       "created_at": "2026-11-28T10:00:00+01:00",
-      "dictation_id": "d-02-05",
-      "transcript": "Allgemeinzustand stabil, Stimmung ausgeglichen. Hat nachts schlecht geschlafen und wirkt müde. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen. Kompressionsstrümpfe angezogen.",
+      "dictation_id": "d-02-04",
+      "transcript": "Appetit gut, das Frühstück wurde vollständig gegessen. Medikamente gerichtet und die Einnahme kontrolliert. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
       "transcript_language": "de",
       "model": "gemma3:27b",
       "approved_by": "n-02",
@@ -1261,7 +1177,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
+          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
           "sources": [
             {
               "kind": "dictation",
@@ -1277,72 +1193,13 @@
             {
               "kind": "dictation",
               "id": "d-03-01"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-03-01"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Blutdruck gemessen: 135 zu 80.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-03-01"
-            }
-          ],
-          "preliminary": false
-        }
-      ],
-      "created_at": "2026-11-16T10:10:00+01:00",
-      "dictation_id": "d-03-01",
-      "transcript": "Starea generală stabilă, dispoziție echilibrată. Cantitate mică de lichide astăzi, încurajat(ă) să bea. Mobilizat(ă) prin locuință, s-a discutat prevenirea căderilor. Tensiune măsurată: 135 la 80.",
-      "transcript_language": "ro",
-      "model": "gemma3:27b",
-      "approved_by": "n-01",
-      "approved_at": "2026-11-16T10:16:00+01:00"
-    },
-    {
-      "id": "e-03-02",
-      "visit_id": "v-03-02",
-      "client_id": "c-03",
-      "author_id": "n-01",
-      "sentences": [
-        {
-          "section": "Allgemeinzustand",
-          "text": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-03-02"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Allgemeinzustand",
-          "text": "Trinkmenge heute gering, zum Trinken motiviert.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-03-02"
             }
           ],
           "preliminary": false
         },
         {
           "section": "Beobachtungen und Befunde",
-          "text": "Wunde am Kreuzbein: Fläche 4.4 cm², zuvor 5.4 cm², kleiner geworden.",
+          "text": "Wunde am rechten Schienbein: Fläche 6.8 cm², zuvor 7.8 cm², kleiner geworden.",
           "sources": [
             {
               "kind": "finding",
@@ -1357,18 +1214,18 @@
           "sources": [
             {
               "kind": "dictation",
-              "id": "d-03-02"
+              "id": "d-03-01"
             }
           ],
           "preliminary": false
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Blutdruck gemessen: 135 zu 80.",
+          "text": "Kompressionsstrümpfe angezogen.",
           "sources": [
             {
               "kind": "dictation",
-              "id": "d-03-02"
+              "id": "d-03-01"
             }
           ],
           "preliminary": false
@@ -1379,19 +1236,78 @@
           "sources": [
             {
               "kind": "dictation",
+              "id": "d-03-01"
+            }
+          ],
+          "preliminary": false
+        }
+      ],
+      "created_at": "2026-11-22T10:55:00+01:00",
+      "dictation_id": "d-03-01",
+      "transcript": "Apetit bun, micul dejun a fost mâncat complet. Cantitate mică de lichide astăzi, încurajat(ă) să bea. Medicamentele au fost pregătite și administrarea verificată. Ciorapii de compresie au fost puși. Pansament schimbat, marginea rănii fără iritații.",
+      "transcript_language": "ro",
+      "model": "gemma3:27b",
+      "approved_by": "n-01",
+      "approved_at": "2026-11-22T11:01:00+01:00"
+    },
+    {
+      "id": "e-03-02",
+      "visit_id": "v-03-02",
+      "client_id": "c-03",
+      "author_id": "n-01",
+      "sentences": [
+        {
+          "section": "Allgemeinzustand",
+          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-03-02"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Allgemeinzustand",
+          "text": "Trinkmenge heute gering, zum Trinken motiviert.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-03-02"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-03-02"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Kompressionsstrümpfe angezogen.",
+          "sources": [
+            {
+              "kind": "dictation",
               "id": "d-03-02"
             }
           ],
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-22T09:55:00+01:00",
+      "created_at": "2026-11-23T11:40:00+01:00",
       "dictation_id": "d-03-02",
-      "transcript": "Se plânge de dureri de spate, intensitate 4 din 10. Cantitate mică de lichide astăzi, încurajat(ă) să bea. Medicamentele au fost pregătite și administrarea verificată. Tensiune măsurată: 135 la 80. Pansament schimbat, marginea rănii fără iritații.",
+      "transcript": "Apetit bun, micul dejun a fost mâncat complet. Cantitate mică de lichide astăzi, încurajat(ă) să bea. Igiena corporală efectuată la chiuvetă, cu sprijin. Ciorapii de compresie au fost puși.",
       "transcript_language": "ro",
       "model": "gemma3:27b",
       "approved_by": "n-01",
-      "approved_at": "2026-11-22T10:01:00+01:00"
+      "approved_at": "2026-11-23T11:46:00+01:00"
     },
     {
       "id": "e-03-03",
@@ -1401,7 +1317,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10.",
+          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
           "sources": [
             {
               "kind": "dictation",
@@ -1422,8 +1338,19 @@
           "preliminary": false
         },
         {
+          "section": "Allgemeinzustand",
+          "text": "Verlauf gegenüber dem letzten Besuch ohne Auffälligkeit.",
+          "sources": [
+            {
+              "kind": "entry",
+              "id": "e-03-02"
+            }
+          ],
+          "preliminary": false
+        },
+        {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
+          "text": "Blutdruck gemessen: 135 zu 80.",
           "sources": [
             {
               "kind": "dictation",
@@ -1434,7 +1361,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Kompressionsstrümpfe angezogen.",
+          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
           "sources": [
             {
               "kind": "dictation",
@@ -1444,13 +1371,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-24T09:45:00+01:00",
+      "created_at": "2026-11-24T10:10:00+01:00",
       "dictation_id": "d-03-03",
-      "transcript": "Se plânge de dureri de spate, intensitate 4 din 10. Cantitate mică de lichide astăzi, încurajat(ă) să bea. Igiena corporală efectuată la chiuvetă, cu sprijin. Ciorapii de compresie au fost puși.",
+      "transcript": "Apetit bun, micul dejun a fost mâncat complet. Cantitate mică de lichide astăzi, încurajat(ă) să bea. Tensiune măsurată: 135 la 80. Medicamentele au fost pregătite și administrarea verificată.",
       "transcript_language": "ro",
       "model": "gemma3:27b",
       "approved_by": "n-01",
-      "approved_at": "2026-11-24T09:51:00+01:00"
+      "approved_at": "2026-11-24T10:16:00+01:00"
     },
     {
       "id": "e-03-04",
@@ -1460,7 +1387,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
+          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
           "sources": [
             {
               "kind": "dictation",
@@ -1493,7 +1420,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
+          "text": "Kompressionsstrümpfe angezogen.",
           "sources": [
             {
               "kind": "dictation",
@@ -1503,13 +1430,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-26T08:55:00+01:00",
+      "created_at": "2026-11-28T09:55:00+01:00",
       "dictation_id": "d-03-04",
-      "transcript": "Mobilitate neschimbată, merge sigur cu rolatorul. Medicamentele au fost pregătite și administrarea verificată. Igiena corporală efectuată la chiuvetă, cu sprijin.",
+      "transcript": "Starea generală stabilă, dispoziție echilibrată. Medicamentele au fost pregătite și administrarea verificată. Ciorapii de compresie au fost puși.",
       "transcript_language": "ro",
       "model": "gemma3:27b",
       "approved_by": "n-01",
-      "approved_at": "2026-11-26T09:01:00+01:00"
+      "approved_at": "2026-11-28T10:01:00+01:00"
     },
     {
       "id": "e-03-05",
@@ -1519,33 +1446,92 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
+          "text": "Hat nachts schlecht geschlafen und wirkt müde.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-03-05"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Allgemeinzustand",
+          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-03-05"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-03-05"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-03-05"
+            }
+          ],
+          "preliminary": false
+        }
+      ],
+      "created_at": "2026-11-29T09:15:00+01:00",
+      "dictation_id": "d-03-05",
+      "transcript": "A dormit prost noaptea și pare obosit(ă). Starea generală stabilă, dispoziție echilibrată. Mobilizat(ă) prin locuință, s-a discutat prevenirea căderilor. Medicamentele au fost pregătite și administrarea verificată.",
+      "transcript_language": "ro",
+      "model": "gemma3:27b",
+      "approved_by": "n-01",
+      "approved_at": "2026-11-29T09:21:00+01:00"
+    },
+    {
+      "id": "e-03-06",
+      "visit_id": "v-03-06",
+      "client_id": "c-03",
+      "author_id": "n-01",
+      "sentences": [
+        {
+          "section": "Allgemeinzustand",
           "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
           "sources": [
             {
               "kind": "dictation",
-              "id": "d-03-05"
+              "id": "d-03-06"
             }
           ],
           "preliminary": false
         },
         {
           "section": "Allgemeinzustand",
-          "text": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10.",
+          "text": "Hat nachts schlecht geschlafen und wirkt müde.",
           "sources": [
             {
               "kind": "dictation",
-              "id": "d-03-05"
+              "id": "d-03-06"
             }
           ],
           "preliminary": false
         },
         {
-          "section": "Allgemeinzustand",
-          "text": "Verlauf gegenüber dem letzten Besuch ohne Auffälligkeit.",
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
           "sources": [
             {
-              "kind": "entry",
-              "id": "e-03-04"
+              "kind": "dictation",
+              "id": "d-03-06"
             }
           ],
           "preliminary": false
@@ -1556,25 +1542,14 @@
           "sources": [
             {
               "kind": "dictation",
-              "id": "d-03-05"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-03-05"
+              "id": "d-03-06"
             }
           ],
           "preliminary": false
         },
         {
           "section": "Offene Punkte",
-          "text": "Angehörige über den Hilfsmittelbedarf informieren (weiterhin offen).",
+          "text": "Rezept für Verbandsmaterial abholen (weiterhin offen).",
           "sources": [
             {
               "kind": "task",
@@ -1584,13 +1559,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-28T11:10:00+01:00",
-      "dictation_id": "d-03-05",
-      "transcript": "Apetit bun, micul dejun a fost mâncat complet. Se plânge de dureri de spate, intensitate 4 din 10. Tensiune măsurată: 135 la 80. Igiena corporală efectuată la chiuvetă, cu sprijin.",
+      "created_at": "2026-11-30T10:40:00+01:00",
+      "dictation_id": "d-03-06",
+      "transcript": "Apetit bun, micul dejun a fost mâncat complet. A dormit prost noaptea și pare obosit(ă). Medicamentele au fost pregătite și administrarea verificată. Tensiune măsurată: 135 la 80.",
       "transcript_language": "ro",
       "model": "gemma3:27b",
       "approved_by": "n-01",
-      "approved_at": "2026-11-28T11:16:00+01:00"
+      "approved_at": "2026-11-30T10:46:00+01:00"
     },
     {
       "id": "e-04-01",
@@ -1600,18 +1575,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Hat nachts schlecht geschlafen und wirkt müde.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-04-01"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Allgemeinzustand",
-          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
+          "text": "Trinkmenge heute gering, zum Trinken motiviert.",
           "sources": [
             {
               "kind": "dictation",
@@ -1633,7 +1597,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Kompressionsstrümpfe angezogen.",
+          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
           "sources": [
             {
               "kind": "dictation",
@@ -1643,13 +1607,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-20T11:10:00+01:00",
+      "created_at": "2026-11-17T11:25:00+01:00",
       "dictation_id": "d-04-01",
-      "transcript": "Hat nachts schlecht geschlafen und wirkt müde. Mobilität unverändert, geht mit dem Rollator sicher. Körperpflege am Waschbecken mit Unterstützung durchgeführt. Kompressionsstrümpfe angezogen.",
+      "transcript": "Trinkmenge heute gering, zum Trinken motiviert. Körperpflege am Waschbecken mit Unterstützung durchgeführt. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
       "transcript_language": "de",
       "model": "gemma3:27b",
       "approved_by": "n-02",
-      "approved_at": "2026-11-20T11:16:00+01:00"
+      "approved_at": "2026-11-17T11:31:00+01:00"
     },
     {
       "id": "e-04-02",
@@ -1657,6 +1621,17 @@
       "client_id": "c-04",
       "author_id": "n-02",
       "sentences": [
+        {
+          "section": "Allgemeinzustand",
+          "text": "Trinkmenge heute gering, zum Trinken motiviert.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-04-02"
+            }
+          ],
+          "preliminary": false
+        },
         {
           "section": "Allgemeinzustand",
           "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
@@ -1669,12 +1644,12 @@
           "preliminary": false
         },
         {
-          "section": "Beobachtungen und Befunde",
-          "text": "Sensor: nächtliche Aktivität um 55 Prozent erhöht.",
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
           "sources": [
             {
-              "kind": "finding",
-              "id": "f-04-1"
+              "kind": "dictation",
+              "id": "d-04-02"
             }
           ],
           "preliminary": false
@@ -1689,26 +1664,15 @@
             }
           ],
           "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-04-02"
-            }
-          ],
-          "preliminary": false
         }
       ],
-      "created_at": "2026-11-25T08:55:00+01:00",
+      "created_at": "2026-11-18T09:45:00+01:00",
       "dictation_id": "d-04-02",
-      "transcript": "Allgemeinzustand stabil, Stimmung ausgeglichen. Blutdruck gemessen: 135 zu 80. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
+      "transcript": "Trinkmenge heute gering, zum Trinken motiviert. Allgemeinzustand stabil, Stimmung ausgeglichen. Medikamente gerichtet und die Einnahme kontrolliert. Blutdruck gemessen: 135 zu 80.",
       "transcript_language": "de",
       "model": "gemma3:27b",
       "approved_by": "n-02",
-      "approved_at": "2026-11-25T09:01:00+01:00"
+      "approved_at": "2026-11-18T09:51:00+01:00"
     },
     {
       "id": "e-04-03",
@@ -1750,6 +1714,17 @@
           "preliminary": false
         },
         {
+          "section": "Beobachtungen und Befunde",
+          "text": "Sensor: nächtliche Aktivität um 55 Prozent erhöht.",
+          "sources": [
+            {
+              "kind": "finding",
+              "id": "f-04-1"
+            }
+          ],
+          "preliminary": false
+        },
+        {
           "section": "Durchgeführte Maßnahmen",
           "text": "Blutdruck gemessen: 135 zu 80.",
           "sources": [
@@ -1772,13 +1747,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-28T09:10:00+01:00",
+      "created_at": "2026-11-22T09:10:00+01:00",
       "dictation_id": "d-04-03",
       "transcript": "Trinkmenge heute gering, zum Trinken motiviert. Appetit gut, das Frühstück wurde vollständig gegessen. Blutdruck gemessen: 135 zu 80. Kompressionsstrümpfe angezogen.",
       "transcript_language": "de",
       "model": "gemma3:27b",
       "approved_by": "n-02",
-      "approved_at": "2026-11-28T09:16:00+01:00"
+      "approved_at": "2026-11-22T09:16:00+01:00"
     },
     {
       "id": "e-04-04",
@@ -1829,6 +1804,65 @@
             }
           ],
           "preliminary": false
+        }
+      ],
+      "created_at": "2026-11-26T09:10:00+01:00",
+      "dictation_id": "d-04-04",
+      "transcript": "Mobilität unverändert, geht mit dem Rollator sicher. Körperpflege am Waschbecken mit Unterstützung durchgeführt. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
+      "transcript_language": "de",
+      "model": "gemma3:27b",
+      "approved_by": "n-02",
+      "approved_at": "2026-11-26T09:16:00+01:00"
+    },
+    {
+      "id": "e-04-05",
+      "visit_id": "v-04-05",
+      "client_id": "c-04",
+      "author_id": "n-02",
+      "sentences": [
+        {
+          "section": "Allgemeinzustand",
+          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-04-05"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Allgemeinzustand",
+          "text": "Trinkmenge heute gering, zum Trinken motiviert.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-04-05"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-04-05"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-04-05"
+            }
+          ],
+          "preliminary": false
         },
         {
           "section": "Offene Punkte",
@@ -1842,13 +1876,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-30T09:10:00+01:00",
-      "dictation_id": "d-04-04",
-      "transcript": "Mobilität unverändert, geht mit dem Rollator sicher. Körperpflege am Waschbecken mit Unterstützung durchgeführt. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
+      "created_at": "2026-11-27T09:25:00+01:00",
+      "dictation_id": "d-04-05",
+      "transcript": "Appetit gut, das Frühstück wurde vollständig gegessen. Trinkmenge heute gering, zum Trinken motiviert. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen. Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
       "transcript_language": "de",
       "model": "gemma3:27b",
       "approved_by": "n-02",
-      "approved_at": "2026-11-30T09:16:00+01:00"
+      "approved_at": "2026-11-27T09:31:00+01:00"
     },
     {
       "id": "e-05-01",
@@ -1858,7 +1892,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Trinkmenge heute gering, zum Trinken motiviert.",
+          "text": "Hat nachts schlecht geschlafen und wirkt müde.",
           "sources": [
             {
               "kind": "dictation",
@@ -1880,7 +1914,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
+          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
           "sources": [
             {
               "kind": "dictation",
@@ -1891,7 +1925,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
+          "text": "Kompressionsstrümpfe angezogen.",
           "sources": [
             {
               "kind": "dictation",
@@ -1901,13 +1935,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-16T10:15:00+01:00",
+      "created_at": "2026-11-24T09:15:00+01:00",
       "dictation_id": "d-05-01",
-      "transcript": "Cantitate mică de lichide astăzi, încurajat(ă) să bea. Se plânge de dureri de spate, intensitate 4 din 10. Medicamentele au fost pregătite și administrarea verificată. Igiena corporală efectuată la chiuvetă, cu sprijin.",
+      "transcript": "A dormit prost noaptea și pare obosit(ă). Se plânge de dureri de spate, intensitate 4 din 10. Igiena corporală efectuată la chiuvetă, cu sprijin. Ciorapii de compresie au fost puși.",
       "transcript_language": "ro",
       "model": "gemma3:27b",
       "approved_by": "n-01",
-      "approved_at": "2026-11-16T10:21:00+01:00"
+      "approved_at": "2026-11-24T09:21:00+01:00"
     },
     {
       "id": "e-05-02",
@@ -1917,7 +1951,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
+          "text": "Trinkmenge heute gering, zum Trinken motiviert.",
           "sources": [
             {
               "kind": "dictation",
@@ -1928,7 +1962,7 @@
         },
         {
           "section": "Allgemeinzustand",
-          "text": "Hat nachts schlecht geschlafen und wirkt müde.",
+          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
           "sources": [
             {
               "kind": "dictation",
@@ -1950,7 +1984,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
+          "text": "Kompressionsstrümpfe angezogen.",
           "sources": [
             {
               "kind": "dictation",
@@ -1961,7 +1995,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
+          "text": "Blutdruck gemessen: 135 zu 80.",
           "sources": [
             {
               "kind": "dictation",
@@ -1971,13 +2005,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-18T11:15:00+01:00",
+      "created_at": "2026-11-26T10:25:00+01:00",
       "dictation_id": "d-05-02",
-      "transcript": "Mobilitate neschimbată, merge sigur cu rolatorul. A dormit prost noaptea și pare obosit(ă). Igiena corporală efectuată la chiuvetă, cu sprijin. Mobilizat(ă) prin locuință, s-a discutat prevenirea căderilor.",
+      "transcript": "Cantitate mică de lichide astăzi, încurajat(ă) să bea. Starea generală stabilă, dispoziție echilibrată. Ciorapii de compresie au fost puși. Tensiune măsurată: 135 la 80.",
       "transcript_language": "ro",
       "model": "gemma3:27b",
       "approved_by": "n-01",
-      "approved_at": "2026-11-18T11:21:00+01:00"
+      "approved_at": "2026-11-26T10:31:00+01:00"
     },
     {
       "id": "e-05-03",
@@ -1985,17 +2019,6 @@
       "client_id": "c-05",
       "author_id": "n-01",
       "sentences": [
-        {
-          "section": "Allgemeinzustand",
-          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-05-03"
-            }
-          ],
-          "preliminary": false
-        },
         {
           "section": "Allgemeinzustand",
           "text": "Trinkmenge heute gering, zum Trinken motiviert.",
@@ -2020,7 +2043,7 @@
         },
         {
           "section": "Beobachtungen und Befunde",
-          "text": "Sensor: nächtliche Aktivität um 35 Prozent erhöht.",
+          "text": "Sensor: nächtliche Aktivität um 55 Prozent erhöht.",
           "sources": [
             {
               "kind": "finding",
@@ -2042,7 +2065,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
+          "text": "Kompressionsstrümpfe angezogen.",
           "sources": [
             {
               "kind": "dictation",
@@ -2052,60 +2075,49 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-24T10:25:00+01:00",
+      "created_at": "2026-11-28T09:10:00+01:00",
       "dictation_id": "d-05-03",
-      "transcript": "Starea generală stabilă, dispoziție echilibrată. Cantitate mică de lichide astăzi, încurajat(ă) să bea. Tensiune măsurată: 135 la 80. Igiena corporală efectuată la chiuvetă, cu sprijin.",
+      "transcript": "Cantitate mică de lichide astăzi, încurajat(ă) să bea. Tensiune măsurată: 135 la 80. Ciorapii de compresie au fost puși.",
       "transcript_language": "ro",
       "model": "gemma3:27b",
       "approved_by": "n-01",
-      "approved_at": "2026-11-24T10:31:00+01:00"
+      "approved_at": "2026-11-28T09:16:00+01:00"
     },
     {
-      "id": "e-05-04",
-      "visit_id": "v-05-04",
-      "client_id": "c-05",
-      "author_id": "n-01",
+      "id": "e-06-01",
+      "visit_id": "v-06-01",
+      "client_id": "c-06",
+      "author_id": "n-02",
       "sentences": [
-        {
-          "section": "Allgemeinzustand",
-          "text": "Trinkmenge heute gering, zum Trinken motiviert.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-05-04"
-            }
-          ],
-          "preliminary": false
-        },
         {
           "section": "Allgemeinzustand",
           "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
           "sources": [
             {
               "kind": "dictation",
-              "id": "d-05-04"
+              "id": "d-06-01"
             }
           ],
           "preliminary": false
         },
         {
           "section": "Allgemeinzustand",
-          "text": "Verlauf gegenüber dem letzten Besuch ohne Auffälligkeit.",
+          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
           "sources": [
             {
-              "kind": "entry",
-              "id": "e-05-03"
+              "kind": "dictation",
+              "id": "d-06-01"
             }
           ],
           "preliminary": false
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Kompressionsstrümpfe angezogen.",
+          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
           "sources": [
             {
               "kind": "dictation",
-              "id": "d-05-04"
+              "id": "d-06-01"
             }
           ],
           "preliminary": false
@@ -2116,126 +2128,19 @@
           "sources": [
             {
               "kind": "dictation",
-              "id": "d-05-04"
-            }
-          ],
-          "preliminary": false
-        }
-      ],
-      "created_at": "2026-11-26T10:10:00+01:00",
-      "dictation_id": "d-05-04",
-      "transcript": "Cantitate mică de lichide astăzi, încurajat(ă) să bea. Apetit bun, micul dejun a fost mâncat complet. Ciorapii de compresie au fost puși. Igiena corporală efectuată la chiuvetă, cu sprijin.",
-      "transcript_language": "ro",
-      "model": "gemma3:27b",
-      "approved_by": "n-01",
-      "approved_at": "2026-11-26T10:16:00+01:00"
-    },
-    {
-      "id": "e-05-05",
-      "visit_id": "v-05-05",
-      "client_id": "c-05",
-      "author_id": "n-01",
-      "sentences": [
-        {
-          "section": "Allgemeinzustand",
-          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-05-05"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Blutdruck gemessen: 135 zu 80.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-05-05"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-05-05"
-            }
-          ],
-          "preliminary": false
-        }
-      ],
-      "created_at": "2026-11-28T10:00:00+01:00",
-      "dictation_id": "d-05-05",
-      "transcript": "Mobilitate neschimbată, merge sigur cu rolatorul. Tensiune măsurată: 135 la 80. Medicamentele au fost pregătite și administrarea verificată.",
-      "transcript_language": "ro",
-      "model": "gemma3:27b",
-      "approved_by": "n-01",
-      "approved_at": "2026-11-28T10:06:00+01:00"
-    },
-    {
-      "id": "e-06-01",
-      "visit_id": "v-06-01",
-      "client_id": "c-06",
-      "author_id": "n-02",
-      "sentences": [
-        {
-          "section": "Allgemeinzustand",
-          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-06-01"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Allgemeinzustand",
-          "text": "Hat nachts schlecht geschlafen und wirkt müde.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-06-01"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-06-01"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Blutdruck gemessen: 135 zu 80.",
-          "sources": [
-            {
-              "kind": "dictation",
               "id": "d-06-01"
             }
           ],
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-19T11:25:00+01:00",
+      "created_at": "2026-11-19T09:40:00+01:00",
       "dictation_id": "d-06-01",
-      "transcript": "Mobilität unverändert, geht mit dem Rollator sicher. Hat nachts schlecht geschlafen und wirkt müde. Medikamente gerichtet und die Einnahme kontrolliert. Blutdruck gemessen: 135 zu 80.",
+      "transcript": "Appetit gut, das Frühstück wurde vollständig gegessen. Mobilität unverändert, geht mit dem Rollator sicher. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen. Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
       "transcript_language": "de",
       "model": "gemma3:27b",
       "approved_by": "n-02",
-      "approved_at": "2026-11-19T11:31:00+01:00"
+      "approved_at": "2026-11-19T09:46:00+01:00"
     },
     {
       "id": "e-06-02",
@@ -2245,7 +2150,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
+          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
           "sources": [
             {
               "kind": "dictation",
@@ -2266,8 +2171,30 @@
           "preliminary": false
         },
         {
+          "section": "Allgemeinzustand",
+          "text": "Verlauf gegenüber dem letzten Besuch ohne Auffälligkeit.",
+          "sources": [
+            {
+              "kind": "entry",
+              "id": "e-06-01"
+            }
+          ],
+          "preliminary": false
+        },
+        {
           "section": "Beobachtungen und Befunde",
-          "text": "Wunde am rechten Schienbein: Fläche 5.3 cm², zuvor 6.3 cm², kleiner geworden.",
+          "text": "Sensor: nächtliche Aktivität um 40 Prozent erhöht.",
+          "sources": [
+            {
+              "kind": "finding",
+              "id": "f-06-1"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Beobachtungen und Befunde",
+          "text": "Wunde am rechten Schienbein: Fläche 4.3 cm², zuvor 5.3 cm², kleiner geworden.",
           "sources": [
             {
               "kind": "finding",
@@ -2278,7 +2205,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
+          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
           "sources": [
             {
               "kind": "dictation",
@@ -2289,7 +2216,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Blutdruck gemessen: 135 zu 80.",
+          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
           "sources": [
             {
               "kind": "dictation",
@@ -2310,13 +2237,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-20T09:00:00+01:00",
+      "created_at": "2026-11-24T11:25:00+01:00",
       "dictation_id": "d-06-02",
-      "transcript": "Allgemeinzustand stabil, Stimmung ausgeglichen. Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10. Medikamente gerichtet und die Einnahme kontrolliert. Blutdruck gemessen: 135 zu 80. Verbandwechsel durchgeführt, Wundrand reizlos.",
+      "transcript": "Appetit gut, das Frühstück wurde vollständig gegessen. Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen. Körperpflege am Waschbecken mit Unterstützung durchgeführt. Verbandwechsel durchgeführt, Wundrand reizlos.",
       "transcript_language": "de",
       "model": "gemma3:27b",
       "approved_by": "n-02",
-      "approved_at": "2026-11-20T09:06:00+01:00"
+      "approved_at": "2026-11-24T11:31:00+01:00"
     },
     {
       "id": "e-06-03",
@@ -2324,6 +2251,17 @@
       "client_id": "c-06",
       "author_id": "n-02",
       "sentences": [
+        {
+          "section": "Allgemeinzustand",
+          "text": "Hat nachts schlecht geschlafen und wirkt müde.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-06-03"
+            }
+          ],
+          "preliminary": false
+        },
         {
           "section": "Allgemeinzustand",
           "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
@@ -2336,34 +2274,12 @@
           "preliminary": false
         },
         {
-          "section": "Allgemeinzustand",
-          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
           "sources": [
             {
               "kind": "dictation",
               "id": "d-06-03"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Allgemeinzustand",
-          "text": "Verlauf gegenüber dem letzten Besuch ohne Auffälligkeit.",
-          "sources": [
-            {
-              "kind": "entry",
-              "id": "e-06-02"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Beobachtungen und Befunde",
-          "text": "Sensor: nächtliche Aktivität um 55 Prozent erhöht.",
-          "sources": [
-            {
-              "kind": "finding",
-              "id": "f-06-1"
             }
           ],
           "preliminary": false
@@ -2378,26 +2294,15 @@
             }
           ],
           "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-06-03"
-            }
-          ],
-          "preliminary": false
         }
       ],
-      "created_at": "2026-11-25T09:40:00+01:00",
+      "created_at": "2026-11-25T09:55:00+01:00",
       "dictation_id": "d-06-03",
-      "transcript": "Allgemeinzustand stabil, Stimmung ausgeglichen. Mobilität unverändert, geht mit dem Rollator sicher. Blutdruck gemessen: 135 zu 80. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
+      "transcript": "Hat nachts schlecht geschlafen und wirkt müde. Allgemeinzustand stabil, Stimmung ausgeglichen. Medikamente gerichtet und die Einnahme kontrolliert. Blutdruck gemessen: 135 zu 80.",
       "transcript_language": "de",
       "model": "gemma3:27b",
       "approved_by": "n-02",
-      "approved_at": "2026-11-25T09:46:00+01:00"
+      "approved_at": "2026-11-25T10:01:00+01:00"
     },
     {
       "id": "e-06-04",
@@ -2407,7 +2312,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Hat nachts schlecht geschlafen und wirkt müde.",
+          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
           "sources": [
             {
               "kind": "dictation",
@@ -2418,7 +2323,7 @@
         },
         {
           "section": "Allgemeinzustand",
-          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
+          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
           "sources": [
             {
               "kind": "dictation",
@@ -2451,7 +2356,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
+          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
           "sources": [
             {
               "kind": "dictation",
@@ -2461,13 +2366,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-27T09:10:00+01:00",
+      "created_at": "2026-11-26T09:40:00+01:00",
       "dictation_id": "d-06-04",
-      "transcript": "Hat nachts schlecht geschlafen und wirkt müde. Appetit gut, das Frühstück wurde vollständig gegessen. Blutdruck gemessen: 135 zu 80. Medikamente gerichtet und die Einnahme kontrolliert.",
+      "transcript": "Allgemeinzustand stabil, Stimmung ausgeglichen. Mobilität unverändert, geht mit dem Rollator sicher. Blutdruck gemessen: 135 zu 80. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
       "transcript_language": "de",
       "model": "gemma3:27b",
       "approved_by": "n-02",
-      "approved_at": "2026-11-27T09:16:00+01:00"
+      "approved_at": "2026-11-26T09:46:00+01:00"
     },
     {
       "id": "e-06-05",
@@ -2477,7 +2382,18 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
+          "text": "Hat nachts schlecht geschlafen und wirkt müde.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-06-05"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Allgemeinzustand",
+          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
           "sources": [
             {
               "kind": "dictation",
@@ -2499,7 +2415,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
+          "text": "Blutdruck gemessen: 135 zu 80.",
           "sources": [
             {
               "kind": "dictation",
@@ -2518,69 +2434,10 @@
             }
           ],
           "preliminary": false
-        }
-      ],
-      "created_at": "2026-11-28T10:00:00+01:00",
-      "dictation_id": "d-06-05",
-      "transcript": "Allgemeinzustand stabil, Stimmung ausgeglichen. Körperpflege am Waschbecken mit Unterstützung durchgeführt. Medikamente gerichtet und die Einnahme kontrolliert.",
-      "transcript_language": "de",
-      "model": "gemma3:27b",
-      "approved_by": "n-02",
-      "approved_at": "2026-11-28T10:06:00+01:00"
-    },
-    {
-      "id": "e-06-06",
-      "visit_id": "v-06-06",
-      "client_id": "c-06",
-      "author_id": "n-02",
-      "sentences": [
-        {
-          "section": "Allgemeinzustand",
-          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-06-06"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Allgemeinzustand",
-          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-06-06"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Blutdruck gemessen: 135 zu 80.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-06-06"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Kompressionsstrümpfe angezogen.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-06-06"
-            }
-          ],
-          "preliminary": false
         },
         {
           "section": "Offene Punkte",
-          "text": "Fußpflege anfragen (weiterhin offen).",
+          "text": "Physiotherapie-Termin vereinbaren (weiterhin offen).",
           "sources": [
             {
               "kind": "task",
@@ -2590,13 +2447,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-29T09:40:00+01:00",
-      "dictation_id": "d-06-06",
-      "transcript": "Mobilität unverändert, geht mit dem Rollator sicher. Appetit gut, das Frühstück wurde vollständig gegessen. Blutdruck gemessen: 135 zu 80. Kompressionsstrümpfe angezogen.",
+      "created_at": "2026-11-30T09:10:00+01:00",
+      "dictation_id": "d-06-05",
+      "transcript": "Hat nachts schlecht geschlafen und wirkt müde. Appetit gut, das Frühstück wurde vollständig gegessen. Blutdruck gemessen: 135 zu 80. Medikamente gerichtet und die Einnahme kontrolliert.",
       "transcript_language": "de",
       "model": "gemma3:27b",
       "approved_by": "n-02",
-      "approved_at": "2026-11-29T09:46:00+01:00"
+      "approved_at": "2026-11-30T09:16:00+01:00"
     },
     {
       "id": "e-07-01",
@@ -2604,6 +2461,17 @@
       "client_id": "c-07",
       "author_id": "n-01",
       "sentences": [
+        {
+          "section": "Allgemeinzustand",
+          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-07-01"
+            }
+          ],
+          "preliminary": false
+        },
         {
           "section": "Allgemeinzustand",
           "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
@@ -2616,8 +2484,8 @@
           "preliminary": false
         },
         {
-          "section": "Allgemeinzustand",
-          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Kompressionsstrümpfe angezogen.",
           "sources": [
             {
               "kind": "dictation",
@@ -2636,26 +2504,15 @@
             }
           ],
           "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-07-01"
-            }
-          ],
-          "preliminary": false
         }
       ],
-      "created_at": "2026-11-16T11:25:00+01:00",
+      "created_at": "2026-11-21T11:40:00+01:00",
       "dictation_id": "d-07-01",
-      "transcript": "Starea generală stabilă, dispoziție echilibrată. Apetit bun, micul dejun a fost mâncat complet. Tensiune măsurată: 135 la 80. Mobilizat(ă) prin locuință, s-a discutat prevenirea căderilor.",
+      "transcript": "Mobilitate neschimbată, merge sigur cu rolatorul. Starea generală stabilă, dispoziție echilibrată. Ciorapii de compresie au fost puși. Tensiune măsurată: 135 la 80.",
       "transcript_language": "ro",
       "model": "gemma3:27b",
       "approved_by": "n-01",
-      "approved_at": "2026-11-16T11:31:00+01:00"
+      "approved_at": "2026-11-21T11:46:00+01:00"
     },
     {
       "id": "e-07-02",
@@ -2675,37 +2532,15 @@
           "preliminary": false
         },
         {
-          "section": "Allgemeinzustand",
-          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
+          "section": "Beobachtungen und Befunde",
+          "text": "Sensor: nächtliche Aktivität um 40 Prozent erhöht.",
           "sources": [
             {
-              "kind": "dictation",
-              "id": "d-07-02"
+              "kind": "finding",
+              "id": "f-07-1"
             }
           ],
-          "preliminary": false
-        },
-        {
-          "section": "Allgemeinzustand",
-          "text": "Verlauf gegenüber dem letzten Besuch ohne Auffälligkeit.",
-          "sources": [
-            {
-              "kind": "entry",
-              "id": "e-07-01"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-07-02"
-            }
-          ],
-          "preliminary": false
+          "preliminary": true
         },
         {
           "section": "Durchgeführte Maßnahmen",
@@ -2717,15 +2552,26 @@
             }
           ],
           "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Blutdruck gemessen: 135 zu 80.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-07-02"
+            }
+          ],
+          "preliminary": false
         }
       ],
-      "created_at": "2026-11-20T10:55:00+01:00",
+      "created_at": "2026-11-23T11:10:00+01:00",
       "dictation_id": "d-07-02",
-      "transcript": "Cantitate mică de lichide astăzi, încurajat(ă) să bea. Apetit bun, micul dejun a fost mâncat complet. Mobilizat(ă) prin locuință, s-a discutat prevenirea căderilor. Medicamentele au fost pregătite și administrarea verificată.",
+      "transcript": "Cantitate mică de lichide astăzi, încurajat(ă) să bea. Medicamentele au fost pregătite și administrarea verificată. Tensiune măsurată: 135 la 80.",
       "transcript_language": "ro",
       "model": "gemma3:27b",
       "approved_by": "n-01",
-      "approved_at": "2026-11-20T11:01:00+01:00"
+      "approved_at": "2026-11-23T11:16:00+01:00"
     },
     {
       "id": "e-07-03",
@@ -2735,11 +2581,59 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
+          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
           "sources": [
             {
               "kind": "dictation",
               "id": "d-07-03"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-07-03"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Kompressionsstrümpfe angezogen.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-07-03"
+            }
+          ],
+          "preliminary": false
+        }
+      ],
+      "created_at": "2026-11-24T11:10:00+01:00",
+      "dictation_id": "d-07-03",
+      "transcript": "Apetit bun, micul dejun a fost mâncat complet. Medicamentele au fost pregătite și administrarea verificată. Ciorapii de compresie au fost puși.",
+      "transcript_language": "ro",
+      "model": "gemma3:27b",
+      "approved_by": "n-01",
+      "approved_at": "2026-11-24T11:16:00+01:00"
+    },
+    {
+      "id": "e-07-04",
+      "visit_id": "v-07-04",
+      "client_id": "c-07",
+      "author_id": "n-01",
+      "sentences": [
+        {
+          "section": "Allgemeinzustand",
+          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-07-04"
             }
           ],
           "preliminary": false
@@ -2750,7 +2644,7 @@
           "sources": [
             {
               "kind": "dictation",
-              "id": "d-07-03"
+              "id": "d-07-04"
             }
           ],
           "preliminary": false
@@ -2758,87 +2652,6 @@
         {
           "section": "Durchgeführte Maßnahmen",
           "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-07-03"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-07-03"
-            }
-          ],
-          "preliminary": false
-        }
-      ],
-      "created_at": "2026-11-21T10:10:00+01:00",
-      "dictation_id": "d-07-03",
-      "transcript": "Starea generală stabilă, dispoziție echilibrată. Se plânge de dureri de spate, intensitate 4 din 10. Medicamentele au fost pregătite și administrarea verificată. Igiena corporală efectuată la chiuvetă, cu sprijin.",
-      "transcript_language": "ro",
-      "model": "gemma3:27b",
-      "approved_by": "n-01",
-      "approved_at": "2026-11-21T10:16:00+01:00"
-    },
-    {
-      "id": "e-07-04",
-      "visit_id": "v-07-04",
-      "client_id": "c-07",
-      "author_id": "n-01",
-      "sentences": [
-        {
-          "section": "Allgemeinzustand",
-          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-07-04"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Allgemeinzustand",
-          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-07-04"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Allgemeinzustand",
-          "text": "Verlauf gegenüber dem letzten Besuch ohne Auffälligkeit.",
-          "sources": [
-            {
-              "kind": "entry",
-              "id": "e-07-03"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Beobachtungen und Befunde",
-          "text": "Sensor: nächtliche Aktivität um 20 Prozent erhöht.",
-          "sources": [
-            {
-              "kind": "finding",
-              "id": "f-07-1"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
           "sources": [
             {
               "kind": "dictation",
@@ -2859,13 +2672,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-22T08:45:00+01:00",
+      "created_at": "2026-11-25T10:25:00+01:00",
       "dictation_id": "d-07-04",
-      "transcript": "Mobilitate neschimbată, merge sigur cu rolatorul. Apetit bun, micul dejun a fost mâncat complet. Mobilizat(ă) prin locuință, s-a discutat prevenirea căderilor. Tensiune măsurată: 135 la 80.",
+      "transcript": "Apetit bun, micul dejun a fost mâncat complet. Se plânge de dureri de spate, intensitate 4 din 10. Medicamentele au fost pregătite și administrarea verificată. Tensiune măsurată: 135 la 80.",
       "transcript_language": "ro",
       "model": "gemma3:27b",
       "approved_by": "n-01",
-      "approved_at": "2026-11-22T08:51:00+01:00"
+      "approved_at": "2026-11-25T10:31:00+01:00"
     },
     {
       "id": "e-07-05",
@@ -2875,7 +2688,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Trinkmenge heute gering, zum Trinken motiviert.",
+          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
           "sources": [
             {
               "kind": "dictation",
@@ -2885,8 +2698,8 @@
           "preliminary": false
         },
         {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Kompressionsstrümpfe angezogen.",
+          "section": "Allgemeinzustand",
+          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
           "sources": [
             {
               "kind": "dictation",
@@ -2905,15 +2718,26 @@
             }
           ],
           "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-07-05"
+            }
+          ],
+          "preliminary": false
         }
       ],
-      "created_at": "2026-11-26T10:55:00+01:00",
+      "created_at": "2026-11-28T10:15:00+01:00",
       "dictation_id": "d-07-05",
-      "transcript": "Cantitate mică de lichide astăzi, încurajat(ă) să bea. Ciorapii de compresie au fost puși. Igiena corporală efectuată la chiuvetă, cu sprijin.",
+      "transcript": "Mobilitate neschimbată, merge sigur cu rolatorul. Apetit bun, micul dejun a fost mâncat complet. Igiena corporală efectuată la chiuvetă, cu sprijin. Medicamentele au fost pregătite și administrarea verificată.",
       "transcript_language": "ro",
       "model": "gemma3:27b",
       "approved_by": "n-01",
-      "approved_at": "2026-11-26T11:01:00+01:00"
+      "approved_at": "2026-11-28T10:21:00+01:00"
     },
     {
       "id": "e-07-06",
@@ -2923,7 +2747,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Hat nachts schlecht geschlafen und wirkt müde.",
+          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
           "sources": [
             {
               "kind": "dictation",
@@ -2934,11 +2758,11 @@
         },
         {
           "section": "Allgemeinzustand",
-          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
+          "text": "Verlauf gegenüber dem letzten Besuch ohne Auffälligkeit.",
           "sources": [
             {
-              "kind": "dictation",
-              "id": "d-07-06"
+              "kind": "entry",
+              "id": "e-07-05"
             }
           ],
           "preliminary": false
@@ -2956,7 +2780,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Kompressionsstrümpfe angezogen.",
+          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
           "sources": [
             {
               "kind": "dictation",
@@ -2977,13 +2801,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-29T10:45:00+01:00",
+      "created_at": "2026-11-29T09:10:00+01:00",
       "dictation_id": "d-07-06",
-      "transcript": "A dormit prost noaptea și pare obosit(ă). Mobilitate neschimbată, merge sigur cu rolatorul. Medicamentele au fost pregătite și administrarea verificată. Ciorapii de compresie au fost puși.",
+      "transcript": "Starea generală stabilă, dispoziție echilibrată. Medicamentele au fost pregătite și administrarea verificată. Igiena corporală efectuată la chiuvetă, cu sprijin.",
       "transcript_language": "ro",
       "model": "gemma3:27b",
       "approved_by": "n-01",
-      "approved_at": "2026-11-29T10:51:00+01:00"
+      "approved_at": "2026-11-29T09:16:00+01:00"
     },
     {
       "id": "e-08-01",
@@ -2991,6 +2815,17 @@
       "client_id": "c-08",
       "author_id": "n-02",
       "sentences": [
+        {
+          "section": "Allgemeinzustand",
+          "text": "Hat nachts schlecht geschlafen und wirkt müde.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-08-01"
+            }
+          ],
+          "preliminary": false
+        },
         {
           "section": "Allgemeinzustand",
           "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
@@ -3003,71 +2838,12 @@
           "preliminary": false
         },
         {
-          "section": "Allgemeinzustand",
-          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-08-01"
-            }
-          ],
-          "preliminary": false
-        },
-        {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Blutdruck gemessen: 135 zu 80.",
+          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
           "sources": [
             {
               "kind": "dictation",
               "id": "d-08-01"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-08-01"
-            }
-          ],
-          "preliminary": false
-        }
-      ],
-      "created_at": "2026-11-17T11:10:00+01:00",
-      "dictation_id": "d-08-01",
-      "transcript": "Mobilität unverändert, geht mit dem Rollator sicher. Appetit gut, das Frühstück wurde vollständig gegessen. Blutdruck gemessen: 135 zu 80. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
-      "transcript_language": "de",
-      "model": "gemma3:27b",
-      "approved_by": "n-02",
-      "approved_at": "2026-11-17T11:16:00+01:00"
-    },
-    {
-      "id": "e-08-02",
-      "visit_id": "v-08-02",
-      "client_id": "c-08",
-      "author_id": "n-02",
-      "sentences": [
-        {
-          "section": "Allgemeinzustand",
-          "text": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-08-02"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Allgemeinzustand",
-          "text": "Hat nachts schlecht geschlafen und wirkt müde.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-08-02"
             }
           ],
           "preliminary": false
@@ -3078,55 +2854,33 @@
           "sources": [
             {
               "kind": "dictation",
-              "id": "d-08-02"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-08-02"
+              "id": "d-08-01"
             }
           ],
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-18T09:15:00+01:00",
-      "dictation_id": "d-08-02",
-      "transcript": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10. Hat nachts schlecht geschlafen und wirkt müde. Kompressionsstrümpfe angezogen. Medikamente gerichtet und die Einnahme kontrolliert.",
+      "created_at": "2026-11-19T10:45:00+01:00",
+      "dictation_id": "d-08-01",
+      "transcript": "Hat nachts schlecht geschlafen und wirkt müde. Mobilität unverändert, geht mit dem Rollator sicher. Medikamente gerichtet und die Einnahme kontrolliert. Kompressionsstrümpfe angezogen.",
       "transcript_language": "de",
       "model": "gemma3:27b",
       "approved_by": "n-02",
-      "approved_at": "2026-11-18T09:21:00+01:00"
+      "approved_at": "2026-11-19T10:51:00+01:00"
     },
     {
-      "id": "e-08-03",
-      "visit_id": "v-08-03",
+      "id": "e-08-02",
+      "visit_id": "v-08-02",
       "client_id": "c-08",
       "author_id": "n-02",
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10.",
+          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
           "sources": [
             {
               "kind": "dictation",
-              "id": "d-08-03"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Allgemeinzustand",
-          "text": "Trinkmenge heute gering, zum Trinken motiviert.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-08-03"
+              "id": "d-08-02"
             }
           ],
           "preliminary": false
@@ -3137,14 +2891,14 @@
           "sources": [
             {
               "kind": "entry",
-              "id": "e-08-02"
+              "id": "e-08-01"
             }
           ],
           "preliminary": false
         },
         {
           "section": "Beobachtungen und Befunde",
-          "text": "Wunde an der linken Ferse: Fläche 3.9 cm², zuvor 4.9 cm², kleiner geworden.",
+          "text": "Wunde am rechten Schienbein: Fläche 5.6 cm², zuvor 6.6 cm², kleiner geworden.",
           "sources": [
             {
               "kind": "finding",
@@ -3159,18 +2913,18 @@
           "sources": [
             {
               "kind": "dictation",
-              "id": "d-08-03"
+              "id": "d-08-02"
             }
           ],
           "preliminary": false
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
+          "text": "Kompressionsstrümpfe angezogen.",
           "sources": [
             {
               "kind": "dictation",
-              "id": "d-08-03"
+              "id": "d-08-02"
             }
           ],
           "preliminary": false
@@ -3181,19 +2935,78 @@
           "sources": [
             {
               "kind": "dictation",
+              "id": "d-08-02"
+            }
+          ],
+          "preliminary": false
+        }
+      ],
+      "created_at": "2026-11-22T09:45:00+01:00",
+      "dictation_id": "d-08-02",
+      "transcript": "Allgemeinzustand stabil, Stimmung ausgeglichen. Blutdruck gemessen: 135 zu 80. Kompressionsstrümpfe angezogen. Verbandwechsel durchgeführt, Wundrand reizlos.",
+      "transcript_language": "de",
+      "model": "gemma3:27b",
+      "approved_by": "n-02",
+      "approved_at": "2026-11-22T09:51:00+01:00"
+    },
+    {
+      "id": "e-08-03",
+      "visit_id": "v-08-03",
+      "client_id": "c-08",
+      "author_id": "n-02",
+      "sentences": [
+        {
+          "section": "Allgemeinzustand",
+          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-08-03"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Allgemeinzustand",
+          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-08-03"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-08-03"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
+          "sources": [
+            {
+              "kind": "dictation",
               "id": "d-08-03"
             }
           ],
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-25T11:15:00+01:00",
+      "created_at": "2026-11-28T10:10:00+01:00",
       "dictation_id": "d-08-03",
-      "transcript": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10. Trinkmenge heute gering, zum Trinken motiviert. Blutdruck gemessen: 135 zu 80. Körperpflege am Waschbecken mit Unterstützung durchgeführt. Verbandwechsel durchgeführt, Wundrand reizlos.",
+      "transcript": "Mobilität unverändert, geht mit dem Rollator sicher. Allgemeinzustand stabil, Stimmung ausgeglichen. Körperpflege am Waschbecken mit Unterstützung durchgeführt. Medikamente gerichtet und die Einnahme kontrolliert.",
       "transcript_language": "de",
       "model": "gemma3:27b",
       "approved_by": "n-02",
-      "approved_at": "2026-11-25T11:21:00+01:00"
+      "approved_at": "2026-11-28T10:16:00+01:00"
     },
     {
       "id": "e-08-04",
@@ -3203,7 +3016,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
+          "text": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10.",
           "sources": [
             {
               "kind": "dictation",
@@ -3214,18 +3027,7 @@
         },
         {
           "section": "Allgemeinzustand",
-          "text": "Verlauf gegenüber dem letzten Besuch ohne Auffälligkeit.",
-          "sources": [
-            {
-              "kind": "entry",
-              "id": "e-08-03"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Kompressionsstrümpfe angezogen.",
+          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
           "sources": [
             {
               "kind": "dictation",
@@ -3236,7 +3038,18 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
+          "text": "Blutdruck gemessen: 135 zu 80.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-08-04"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
           "sources": [
             {
               "kind": "dictation",
@@ -3246,13 +3059,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-26T10:00:00+01:00",
+      "created_at": "2026-11-29T11:10:00+01:00",
       "dictation_id": "d-08-04",
-      "transcript": "Appetit gut, das Frühstück wurde vollständig gegessen. Kompressionsstrümpfe angezogen. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
+      "transcript": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10. Mobilität unverändert, geht mit dem Rollator sicher. Blutdruck gemessen: 135 zu 80. Medikamente gerichtet und die Einnahme kontrolliert.",
       "transcript_language": "de",
       "model": "gemma3:27b",
       "approved_by": "n-02",
-      "approved_at": "2026-11-26T10:06:00+01:00"
+      "approved_at": "2026-11-29T11:16:00+01:00"
     },
     {
       "id": "e-08-05",
@@ -3262,7 +3075,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
+          "text": "Trinkmenge heute gering, zum Trinken motiviert.",
           "sources": [
             {
               "kind": "dictation",
@@ -3273,22 +3086,11 @@
         },
         {
           "section": "Allgemeinzustand",
-          "text": "Hat nachts schlecht geschlafen und wirkt müde.",
+          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
           "sources": [
             {
               "kind": "dictation",
               "id": "d-08-05"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Allgemeinzustand",
-          "text": "Verlauf gegenüber dem letzten Besuch ohne Auffälligkeit.",
-          "sources": [
-            {
-              "kind": "entry",
-              "id": "e-08-04"
             }
           ],
           "preliminary": false
@@ -3306,7 +3108,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Kompressionsstrümpfe angezogen.",
+          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
           "sources": [
             {
               "kind": "dictation",
@@ -3317,7 +3119,7 @@
         },
         {
           "section": "Offene Punkte",
-          "text": "Angehörige über den Hilfsmittelbedarf informieren (weiterhin offen).",
+          "text": "Blutzuckerprotokoll beim nächsten Besuch ansehen (weiterhin offen).",
           "sources": [
             {
               "kind": "task",
@@ -3327,13 +3129,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-30T10:40:00+01:00",
+      "created_at": "2026-11-30T09:15:00+01:00",
       "dictation_id": "d-08-05",
-      "transcript": "Appetit gut, das Frühstück wurde vollständig gegessen. Hat nachts schlecht geschlafen und wirkt müde. Körperpflege am Waschbecken mit Unterstützung durchgeführt. Kompressionsstrümpfe angezogen.",
+      "transcript": "Trinkmenge heute gering, zum Trinken motiviert. Allgemeinzustand stabil, Stimmung ausgeglichen. Körperpflege am Waschbecken mit Unterstützung durchgeführt. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
       "transcript_language": "de",
       "model": "gemma3:27b",
       "approved_by": "n-02",
-      "approved_at": "2026-11-30T10:46:00+01:00"
+      "approved_at": "2026-11-30T09:21:00+01:00"
     },
     {
       "id": "e-09-01",
@@ -3343,7 +3145,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
+          "text": "Trinkmenge heute gering, zum Trinken motiviert.",
           "sources": [
             {
               "kind": "dictation",
@@ -3354,7 +3156,7 @@
         },
         {
           "section": "Allgemeinzustand",
-          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
+          "text": "Hat nachts schlecht geschlafen und wirkt müde.",
           "sources": [
             {
               "kind": "dictation",
@@ -3365,7 +3167,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
+          "text": "Kompressionsstrümpfe angezogen.",
           "sources": [
             {
               "kind": "dictation",
@@ -3386,13 +3188,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-16T11:10:00+01:00",
+      "created_at": "2026-11-20T09:10:00+01:00",
       "dictation_id": "d-09-01",
-      "transcript": "Mobilitate neschimbată, merge sigur cu rolatorul. Apetit bun, micul dejun a fost mâncat complet. Mobilizat(ă) prin locuință, s-a discutat prevenirea căderilor. Medicamentele au fost pregătite și administrarea verificată.",
+      "transcript": "Cantitate mică de lichide astăzi, încurajat(ă) să bea. A dormit prost noaptea și pare obosit(ă). Ciorapii de compresie au fost puși. Medicamentele au fost pregătite și administrarea verificată.",
       "transcript_language": "ro",
       "model": "gemma3:27b",
       "approved_by": "n-01",
-      "approved_at": "2026-11-16T11:16:00+01:00"
+      "approved_at": "2026-11-20T09:16:00+01:00"
     },
     {
       "id": "e-09-02",
@@ -3402,7 +3204,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
+          "text": "Trinkmenge heute gering, zum Trinken motiviert.",
           "sources": [
             {
               "kind": "dictation",
@@ -3413,7 +3215,7 @@
         },
         {
           "section": "Allgemeinzustand",
-          "text": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10.",
+          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
           "sources": [
             {
               "kind": "dictation",
@@ -3456,13 +3258,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-17T10:25:00+01:00",
+      "created_at": "2026-11-25T10:40:00+01:00",
       "dictation_id": "d-09-02",
-      "transcript": "Mobilitate neschimbată, merge sigur cu rolatorul. Se plânge de dureri de spate, intensitate 4 din 10. Igiena corporală efectuată la chiuvetă, cu sprijin. Medicamentele au fost pregătite și administrarea verificată.",
+      "transcript": "Cantitate mică de lichide astăzi, încurajat(ă) să bea. Starea generală stabilă, dispoziție echilibrată. Igiena corporală efectuată la chiuvetă, cu sprijin. Medicamentele au fost pregătite și administrarea verificată.",
       "transcript_language": "ro",
       "model": "gemma3:27b",
       "approved_by": "n-01",
-      "approved_at": "2026-11-17T10:31:00+01:00"
+      "approved_at": "2026-11-25T10:46:00+01:00"
     },
     {
       "id": "e-09-03",
@@ -3472,7 +3274,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
+          "text": "Hat nachts schlecht geschlafen und wirkt müde.",
           "sources": [
             {
               "kind": "dictation",
@@ -3483,7 +3285,7 @@
         },
         {
           "section": "Allgemeinzustand",
-          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
+          "text": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10.",
           "sources": [
             {
               "kind": "dictation",
@@ -3493,15 +3295,26 @@
           "preliminary": false
         },
         {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Blutdruck gemessen: 135 zu 80.",
+          "section": "Allgemeinzustand",
+          "text": "Verlauf gegenüber dem letzten Besuch ohne Auffälligkeit.",
           "sources": [
             {
-              "kind": "dictation",
-              "id": "d-09-03"
+              "kind": "entry",
+              "id": "e-09-02"
             }
           ],
           "preliminary": false
+        },
+        {
+          "section": "Beobachtungen und Befunde",
+          "text": "Sensor: nächtliche Aktivität um 55 Prozent erhöht.",
+          "sources": [
+            {
+              "kind": "finding",
+              "id": "f-09-1"
+            }
+          ],
+          "preliminary": true
         },
         {
           "section": "Durchgeführte Maßnahmen",
@@ -3513,15 +3326,26 @@
             }
           ],
           "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-09-03"
+            }
+          ],
+          "preliminary": false
         }
       ],
-      "created_at": "2026-11-18T11:10:00+01:00",
+      "created_at": "2026-11-28T11:25:00+01:00",
       "dictation_id": "d-09-03",
-      "transcript": "Mobilitate neschimbată, merge sigur cu rolatorul. Apetit bun, micul dejun a fost mâncat complet. Tensiune măsurată: 135 la 80. Medicamentele au fost pregătite și administrarea verificată.",
+      "transcript": "A dormit prost noaptea și pare obosit(ă). Se plânge de dureri de spate, intensitate 4 din 10. Medicamentele au fost pregătite și administrarea verificată. Mobilizat(ă) prin locuință, s-a discutat prevenirea căderilor.",
       "transcript_language": "ro",
       "model": "gemma3:27b",
       "approved_by": "n-01",
-      "approved_at": "2026-11-18T11:16:00+01:00"
+      "approved_at": "2026-11-28T11:31:00+01:00"
     },
     {
       "id": "e-09-04",
@@ -3531,7 +3355,18 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
+          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-09-04"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Allgemeinzustand",
+          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
           "sources": [
             {
               "kind": "dictation",
@@ -3553,162 +3388,22 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-09-04"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Blutdruck gemessen: 135 zu 80.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-09-04"
-            }
-          ],
-          "preliminary": false
-        }
-      ],
-      "created_at": "2026-11-20T10:45:00+01:00",
-      "dictation_id": "d-09-04",
-      "transcript": "Apetit bun, micul dejun a fost mâncat complet. Mobilizat(ă) prin locuință, s-a discutat prevenirea căderilor. Tensiune măsurată: 135 la 80.",
-      "transcript_language": "ro",
-      "model": "gemma3:27b",
-      "approved_by": "n-01",
-      "approved_at": "2026-11-20T10:51:00+01:00"
-    },
-    {
-      "id": "e-09-05",
-      "visit_id": "v-09-05",
-      "client_id": "c-09",
-      "author_id": "n-01",
-      "sentences": [
-        {
-          "section": "Allgemeinzustand",
-          "text": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-09-05"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Allgemeinzustand",
-          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-09-05"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Beobachtungen und Befunde",
-          "text": "Sensor: nächtliche Aktivität um 20 Prozent erhöht.",
-          "sources": [
-            {
-              "kind": "finding",
-              "id": "f-09-1"
-            }
-          ],
-          "preliminary": true
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-09-05"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
           "text": "Kompressionsstrümpfe angezogen.",
           "sources": [
             {
               "kind": "dictation",
-              "id": "d-09-05"
-            }
-          ],
-          "preliminary": false
-        }
-      ],
-      "created_at": "2026-11-27T10:10:00+01:00",
-      "dictation_id": "d-09-05",
-      "transcript": "Se plânge de dureri de spate, intensitate 4 din 10. Starea generală stabilă, dispoziție echilibrată. Mobilizat(ă) prin locuință, s-a discutat prevenirea căderilor. Ciorapii de compresie au fost puși.",
-      "transcript_language": "ro",
-      "model": "gemma3:27b",
-      "approved_by": "n-01",
-      "approved_at": "2026-11-27T10:16:00+01:00"
-    },
-    {
-      "id": "e-09-06",
-      "visit_id": "v-09-06",
-      "client_id": "c-09",
-      "author_id": "n-01",
-      "sentences": [
-        {
-          "section": "Allgemeinzustand",
-          "text": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-09-06"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Allgemeinzustand",
-          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-09-06"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Allgemeinzustand",
-          "text": "Verlauf gegenüber dem letzten Besuch ohne Auffälligkeit.",
-          "sources": [
-            {
-              "kind": "entry",
-              "id": "e-09-05"
+              "id": "d-09-04"
             }
           ],
           "preliminary": false
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
+          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
           "sources": [
             {
               "kind": "dictation",
-              "id": "d-09-06"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-09-06"
+              "id": "d-09-04"
             }
           ],
           "preliminary": false
@@ -3725,13 +3420,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-28T10:15:00+01:00",
-      "dictation_id": "d-09-06",
-      "transcript": "Se plânge de dureri de spate, intensitate 4 din 10. Mobilitate neschimbată, merge sigur cu rolatorul. Medicamentele au fost pregătite și administrarea verificată. Igiena corporală efectuată la chiuvetă, cu sprijin.",
+      "created_at": "2026-11-30T11:25:00+01:00",
+      "dictation_id": "d-09-04",
+      "transcript": "Mobilitate neschimbată, merge sigur cu rolatorul. Starea generală stabilă, dispoziție echilibrată. Ciorapii de compresie au fost puși. Mobilizat(ă) prin locuință, s-a discutat prevenirea căderilor.",
       "transcript_language": "ro",
       "model": "gemma3:27b",
       "approved_by": "n-01",
-      "approved_at": "2026-11-28T10:21:00+01:00"
+      "approved_at": "2026-11-30T11:31:00+01:00"
     },
     {
       "id": "e-10-01",
@@ -3741,7 +3436,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
+          "text": "Trinkmenge heute gering, zum Trinken motiviert.",
           "sources": [
             {
               "kind": "dictation",
@@ -3763,7 +3458,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Medikamente gerichtet und die Einnahme kontrolliert.",
+          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
           "sources": [
             {
               "kind": "dictation",
@@ -3774,7 +3469,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Blutdruck gemessen: 135 zu 80.",
+          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
           "sources": [
             {
               "kind": "dictation",
@@ -3784,13 +3479,13 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-17T09:10:00+01:00",
+      "created_at": "2026-11-16T11:25:00+01:00",
       "dictation_id": "d-10-01",
-      "transcript": "Mobilität unverändert, geht mit dem Rollator sicher. Appetit gut, das Frühstück wurde vollständig gegessen. Medikamente gerichtet und die Einnahme kontrolliert. Blutdruck gemessen: 135 zu 80.",
+      "transcript": "Trinkmenge heute gering, zum Trinken motiviert. Appetit gut, das Frühstück wurde vollständig gegessen. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen. Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
       "transcript_language": "de",
       "model": "gemma3:27b",
       "approved_by": "n-02",
-      "approved_at": "2026-11-17T09:16:00+01:00"
+      "approved_at": "2026-11-16T11:31:00+01:00"
     },
     {
       "id": "e-10-02",
@@ -3800,7 +3495,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
+          "text": "Hat nachts schlecht geschlafen und wirkt müde.",
           "sources": [
             {
               "kind": "dictation",
@@ -3810,12 +3505,34 @@
           "preliminary": false
         },
         {
-          "section": "Beobachtungen und Befunde",
-          "text": "Wunde an der linken Ferse: Fläche 4.5 cm², zuvor 5.5 cm², kleiner geworden.",
+          "section": "Allgemeinzustand",
+          "text": "Appetit gut, das Frühstück wurde vollständig gegessen.",
           "sources": [
             {
-              "kind": "finding",
-              "id": "f-10-3"
+              "kind": "dictation",
+              "id": "d-10-02"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Allgemeinzustand",
+          "text": "Verlauf gegenüber dem letzten Besuch ohne Auffälligkeit.",
+          "sources": [
+            {
+              "kind": "entry",
+              "id": "e-10-01"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-10-02"
             }
           ],
           "preliminary": false
@@ -3830,37 +3547,15 @@
             }
           ],
           "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Blutdruck gemessen: 135 zu 80.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-10-02"
-            }
-          ],
-          "preliminary": false
-        },
-        {
-          "section": "Durchgeführte Maßnahmen",
-          "text": "Verbandwechsel durchgeführt, Wundrand reizlos.",
-          "sources": [
-            {
-              "kind": "dictation",
-              "id": "d-10-02"
-            }
-          ],
-          "preliminary": false
         }
       ],
-      "created_at": "2026-11-21T10:00:00+01:00",
+      "created_at": "2026-11-18T11:15:00+01:00",
       "dictation_id": "d-10-02",
-      "transcript": "Mobilität unverändert, geht mit dem Rollator sicher. Körperpflege am Waschbecken mit Unterstützung durchgeführt. Blutdruck gemessen: 135 zu 80. Verbandwechsel durchgeführt, Wundrand reizlos.",
+      "transcript": "Hat nachts schlecht geschlafen und wirkt müde. Appetit gut, das Frühstück wurde vollständig gegessen. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen. Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
       "transcript_language": "de",
       "model": "gemma3:27b",
       "approved_by": "n-02",
-      "approved_at": "2026-11-21T10:06:00+01:00"
+      "approved_at": "2026-11-18T11:21:00+01:00"
     },
     {
       "id": "e-10-03",
@@ -3870,7 +3565,7 @@
       "sentences": [
         {
           "section": "Allgemeinzustand",
-          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
+          "text": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10.",
           "sources": [
             {
               "kind": "dictation",
@@ -3880,12 +3575,12 @@
           "preliminary": false
         },
         {
-          "section": "Beobachtungen und Befunde",
-          "text": "Sensor: nächtliche Aktivität um 35 Prozent erhöht.",
+          "section": "Allgemeinzustand",
+          "text": "Verlauf gegenüber dem letzten Besuch ohne Auffälligkeit.",
           "sources": [
             {
-              "kind": "finding",
-              "id": "f-10-1"
+              "kind": "entry",
+              "id": "e-10-02"
             }
           ],
           "preliminary": false
@@ -3903,7 +3598,7 @@
         },
         {
           "section": "Durchgeführte Maßnahmen",
-          "text": "Kompressionsstrümpfe angezogen.",
+          "text": "Blutdruck gemessen: 135 zu 80.",
           "sources": [
             {
               "kind": "dictation",
@@ -3913,13 +3608,164 @@
           "preliminary": false
         }
       ],
-      "created_at": "2026-11-23T10:25:00+01:00",
+      "created_at": "2026-11-19T09:40:00+01:00",
       "dictation_id": "d-10-03",
-      "transcript": "Allgemeinzustand stabil, Stimmung ausgeglichen. Medikamente gerichtet und die Einnahme kontrolliert. Kompressionsstrümpfe angezogen.",
+      "transcript": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10. Medikamente gerichtet und die Einnahme kontrolliert. Blutdruck gemessen: 135 zu 80.",
       "transcript_language": "de",
       "model": "gemma3:27b",
       "approved_by": "n-02",
-      "approved_at": "2026-11-23T10:31:00+01:00"
+      "approved_at": "2026-11-19T09:46:00+01:00"
+    },
+    {
+      "id": "e-10-04",
+      "visit_id": "v-10-04",
+      "client_id": "c-10",
+      "author_id": "n-02",
+      "sentences": [
+        {
+          "section": "Allgemeinzustand",
+          "text": "Hat nachts schlecht geschlafen und wirkt müde.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-10-04"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Allgemeinzustand",
+          "text": "Mobilität unverändert, geht mit dem Rollator sicher.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-10-04"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Allgemeinzustand",
+          "text": "Verlauf gegenüber dem letzten Besuch ohne Auffälligkeit.",
+          "sources": [
+            {
+              "kind": "entry",
+              "id": "e-10-03"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Beobachtungen und Befunde",
+          "text": "Wunde am Kreuzbein: Fläche 4.2 cm², zuvor 5.2 cm², kleiner geworden.",
+          "sources": [
+            {
+              "kind": "finding",
+              "id": "f-10-3"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-10-04"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Körperpflege am Waschbecken mit Unterstützung durchgeführt.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-10-04"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Verbandwechsel durchgeführt, Wundrand reizlos.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-10-04"
+            }
+          ],
+          "preliminary": false
+        }
+      ],
+      "created_at": "2026-11-20T10:10:00+01:00",
+      "dictation_id": "d-10-04",
+      "transcript": "Hat nachts schlecht geschlafen und wirkt müde. Mobilität unverändert, geht mit dem Rollator sicher. Durch die Wohnung mobilisiert, Sturzprophylaxe besprochen. Körperpflege am Waschbecken mit Unterstützung durchgeführt. Verbandwechsel durchgeführt, Wundrand reizlos.",
+      "transcript_language": "de",
+      "model": "gemma3:27b",
+      "approved_by": "n-02",
+      "approved_at": "2026-11-20T10:16:00+01:00"
+    },
+    {
+      "id": "e-10-05",
+      "visit_id": "v-10-05",
+      "client_id": "c-10",
+      "author_id": "n-02",
+      "sentences": [
+        {
+          "section": "Allgemeinzustand",
+          "text": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-10-05"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Allgemeinzustand",
+          "text": "Allgemeinzustand stabil, Stimmung ausgeglichen.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-10-05"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Kompressionsstrümpfe angezogen.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-10-05"
+            }
+          ],
+          "preliminary": false
+        },
+        {
+          "section": "Durchgeführte Maßnahmen",
+          "text": "Blutdruck gemessen: 135 zu 80.",
+          "sources": [
+            {
+              "kind": "dictation",
+              "id": "d-10-05"
+            }
+          ],
+          "preliminary": false
+        }
+      ],
+      "created_at": "2026-11-21T10:00:00+01:00",
+      "dictation_id": "d-10-05",
+      "transcript": "Klagt über Schmerzen im Rücken, Schmerzstärke 4 von 10. Allgemeinzustand stabil, Stimmung ausgeglichen. Kompressionsstrümpfe angezogen. Blutdruck gemessen: 135 zu 80.",
+      "transcript_language": "de",
+      "model": "gemma3:27b",
+      "approved_by": "n-02",
+      "approved_at": "2026-11-21T10:06:00+01:00"
     }
   ]
 }

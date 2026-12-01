@@ -1,0 +1,34 @@
+# Acceptance profile "audit-postgres". The audit log in a Postgres table (Developer A, adapters/audit/postgres.py),
+# on the test database. Assumed adapter name and options; confirm with Developer A.
+#
+# Same shape as backend/config.yaml. The scenarios run against every
+# profile; "fake" always runs. Data paths are relative to this file.
+# Records and findings adapters load the fixed scenario set (data/scenario)
+# so that every profile starts from the same data.
+
+adapters:
+  speech:
+    adapter: fake
+    options: {}
+
+  language_models:
+    - name: fake
+      adapter: fake
+      options: {}
+  default_language_model: fake
+
+  records:
+    adapter: fake
+    options: {seed: data/scenario}
+
+  findings:
+    adapter: fake
+    options: {seed: data/scenario}
+
+  audit:
+    adapter: postgres
+    options: {reset: true, database: homecare_test}
+
+data:
+  languages: ../../../../data/languages.yaml
+  entry_template: ../../../../data/templates/entry_template.de.yaml

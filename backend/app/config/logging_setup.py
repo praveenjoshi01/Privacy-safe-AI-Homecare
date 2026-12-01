@@ -22,7 +22,10 @@ def configure_logging() -> None:
     if _done:
         return
     _done = True
-    level = os.environ.get("APP_LOG_LEVEL", "INFO").upper()
-    logging.getLogger("app").setLevel(level)
+    # Our own level is left alone unless asked for, so that a test can catch
+    # text logged at any level.
+    level = os.environ.get("APP_LOG_LEVEL")
+    if level:
+        logging.getLogger("app").setLevel(level.upper())
     for name in QUIET:
         logging.getLogger(name).setLevel(logging.WARNING)

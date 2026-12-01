@@ -25,7 +25,9 @@ records:
 
 The connection string is `DATABASE_URL` (see `.env.example`); without it, the local database `homecare`. Options for both Postgres adapters: `dsn` (a connection string), `dsn_env` (name of the variable that holds it), `database` (another database on the same server, e.g. `homecare_test`). The seed is loaded only when the store is empty, or always when `reset: true`.
 
-**`reset: true` only works on a database whose name contains `test`**; on any other it raises an error. Only `make seed` (the command below) empties the demo database, because it says so explicitly. The unit tests of this lane use their own database `homecare_test_records` (`RECORDS_TEST_DATABASE_URL`), so they never collide with the Tester's runs on `homecare_test`.
+**`reset: true` only works on a database whose name contains `test`**; on any other it raises an error. Only `make seed` (the command below) empties the demo database, because it says so explicitly. **What `reset` does:** it drops the store's own tables (with everything that depends on them) and creates them again from `schema_r4.sql`, so it works whatever version of the tables is there. It does not use `truncate`, which fails when an older or newer schema has a table pointing at ours. The audit adapter's `reset` does the same for `audit_event`. Only tables with our names are dropped. A table of someone else's that points at ours would lose that reference through the `cascade`, so keep the test database for the tests.
+
+**Tests have their own schema.** The unit tests of this lane run in the schema `records_unit` of the test database `homecare_test` (set through `search_path` in the connection string; see `backend/tests/unit/records/pg_support.py`), as the Tester's suite does in `acceptance`. The schema is dropped and created once per run, so two sessions can run `make test` at the same time. `RECORDS_TEST_DATABASE_URL` can name another database; the schema stays.
 
 Load the demo data, emptying the store first:
 
@@ -49,7 +51,7 @@ Options: `--seed data/scenario` for the small test set, `--dsn-env TEST_DATABASE
 | `handover` | `Composition` of type `handover` | `patient_id`, `created_at`, `acknowledged_by`, `acknowledged_at` |
 | `handover_entry` | Which entries a handover is built from, in order | `handover_id`, `position`, `entry_id` |
 
-Every table has the whole resource in a `resource jsonb` column. Findings are not stored; they stay in the partner files (`docs/finding-format.md`). Audit records arrive in Wave 2.
+Every table has the whole resource in a `resource jsonb` column. Findings are not stored; they stay in the partner files (`docs/finding-format.md`). Audit records are in their own table (below).
 
 ## The approval rule in the database (decision G5)
 
@@ -67,7 +69,7 @@ All of it is in `entry` and its triggers. The store checks nothing in Python bef
 | `entry_provenance_frozen` | trigger on `entry_provenance`, `HC001` | changing the sources of a `final` or `entered-in-error` entry | `InvalidState` |
 | foreign keys | on `entry` | an unknown client, visit or author | `NotFound` |
 
-Statuses: draft is `preliminary`, approved is `final`, discarded is `entered-in-error`. Nothing but `TRUNCATE` (used only by `reset`) removes an entry.
+Statuses: draft is `preliminary`, approved is `final`, discarded is `entered-in-error`. Nothing but dropping the table (done only by `reset`, test databases only) removes an entry.
 
 A tester can check it with SQL in `homecare_test`, for example:
 
@@ -79,9 +81,11 @@ values ('x-1', 'c-01', 'v-01', 'n-01', 'final', now(), '{}');
 
 Postgres evaluates check constraints in name order, and a `BEFORE` trigger runs before any check. So a row that breaks several rules reports the first by name: `entry_approval_complete`, then `entry_approver_is_author`, then `entry_approver_only_when_final`, then `entry_resource_matches_columns`, then `entry_status_known`. A hand-written row must also keep `resource` consistent with the columns (status, approver, time), or `entry_resource_matches_columns` fires. The tests in `backend/tests/unit/records/test_postgres_store.py` write raw SQL like this.
 
-Other raw-SQL facts a tester can rely on: `update entry set status = 'final' where id = ...` on a draft with no approver fails with `entry_approval_complete`; any `update` or `delete` of a `final` or `entered-in-error` entry fails with SQLSTATE `HC001` (`HC002` for delete); `truncate` is the one way to remove entries, and `reset` is the only code that does it.
+Other raw-SQL facts a tester can rely on: `update entry set status = 'final' where id = ...` on a draft with no approver fails with `entry_approval_complete`; any `update` or `delete` of a `final` or `entered-in-error` entry fails with SQLSTATE `HC001` (`HC002` for delete); dropping the table is the one way to remove entries, and `reset` is the only code that does it.
 
 ## The handover rules in the database (Wave 3)
+
+These are rules 5 and 6 of the `RecordStore` port (`docs/CONTRACT.md` section 3); the fake store enforces the same two, so both stores agree. Rules 1 to 4 are the approval rule above.
 
 A handover is written once, together with the entries it is built from. Afterwards the only change the database accepts is its acknowledgement, and only once. The store passes everything to the database and turns its refusals into `InvalidState`.
 
@@ -108,7 +112,7 @@ In raw SQL a handover is inserted in this order, in one transaction: the `handov
 | `audit_event_no_truncate` | trigger, SQLSTATE `HC003` | `TRUNCATE` |
 | `audit_event_resource_matches_columns` | check | a row whose JSON disagrees with `who`, `action`, `what` or `recorded` |
 
-The log is read in order of `seq`, which is the order of writing. The adapter's `reset: true` (test databases only) switches off `audit_event_no_truncate` for the one statement that empties the log and switches it on again; nothing else bypasses the triggers.
+The log is read in order of `seq`, which is the order of writing. The adapter's `reset: true` (test databases only) drops the table and creates it again from `schema.sql`; nothing else bypasses the triggers.
 
 A Postgres audit record: `who` is a user id, `action` one of `read`, `create`, `update`, `approve`, `discard`, `acknowledge`, `what` as in `docs/CONTRACT.md` section 7. In the `AuditEvent` the action is the code in `subtype`, the actor is `agent[0].who`, the target is `entity[0].what.identifier.value`, the time is `recorded`.
 
@@ -155,6 +159,7 @@ In short: a new mapper module and, for the version change, a one-line choice of 
 
 - **c-01 Gertrude Hofer** has findings dated 2026-12-01, the day before her open visit: one reviewed (a wound) and one unreviewed (a sensor). A draft for that visit can cite one plainly and mark the other preliminary. An earlier entry already carries a preliminary sentence.
 - **c-01, c-05 Margarete Pichler and c-09 Rosa Egger** each have an unreviewed finding cited in one of their latest entries, and open tasks. After one new entry, their handover has something under "changes" (the new entry), "open items" (the open tasks) and "watch" (the preliminary sentence). A test (`test_two_clients_give_a_handover_something_to_say_under_every_heading`) keeps this true.
+- **Maria** (`n-02`) has an open visit on 2026-12-02 (14:00, `v-01-98` and `v-09-98`, no entry yet) with c-01 and c-09, who are Ana's clients, so she can open their handover from her own visit list. Ana's visits with them (`v-01-99`, `v-09-99`) are earlier that day. For Maria's visit the previous visit is Ana's of the same day, so a draft for it sees no findings since then; the story about findings is Ana's.
 - Every client has a fresh finding for the open visit, and a history of four to six approved entries.
 
 ## What "valid FHIR R4" means here
@@ -174,5 +179,5 @@ So: our resources are valid against R4 as far as structural validation can tell,
 - A save of an entry and its audit record are two calls; see `docs/CONTRACT.md` section 3.
 - `core/review` writes the audit record only after the change is saved, and writes none for a refused action.
 - `core/context` takes findings whose period ends on or after the day the client's previous visit started (all findings when there is no earlier visit), the five newest approved entries, and the open tasks.
-- Handover rules (an unapproved entry never appears in stored handover data; an acknowledged handover is frozen) come in Wave 3.
+- A handover that lists an entry that does not exist is refused with `InvalidState` (rule 5), also by the fake store.
 - A connection is opened per call. Fine for the MVP; a pool is the first thing to add under load.

@@ -1,8 +1,8 @@
 """The Postgres FHIR R4 store, against a real database.
 
-These tests need Postgres. They use their own database, `homecare_test_records`
-(or RECORDS_TEST_DATABASE_URL), and wipe it, so they never collide with the
-Tester's runs on `homecare_test`, and never touch `homecare`. When the database
+These tests need Postgres. They use their own schema, `records_unit`, in the test
+database `homecare_test` (see pg_support.py), and wipe it, so they never collide
+with other sessions' runs there, and never touch `homecare`. When the database
 cannot be reached they are skipped with a reason, never silently passed.
 """
 
@@ -13,6 +13,8 @@ from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
 import pytest
+
+import pg_support
 
 from app.adapters.common import REPO_DIR
 from app.adapters.records import fhir_r4 as fhir
@@ -28,20 +30,12 @@ from app.domain.models import (
 )
 from app.domain.seed import load_seed
 
-TEST_DSN = os.environ.get(
-    "RECORDS_TEST_DATABASE_URL", "postgresql://localhost:5432/homecare_test_records"
-)
+TEST_DSN = pg_support.DSN
 NOW = datetime(2026, 12, 2, 9, 0, tzinfo=UTC)
 
 
 def _reachable() -> str | None:
-    try:
-        import psycopg
-
-        psycopg.connect(TEST_DSN, connect_timeout=2).close()
-    except Exception as exc:  # noqa: BLE001
-        return f"Postgres not reachable at the test database: {type(exc).__name__}"
-    return None
+    return pg_support.reachable()
 
 
 pytestmark = pytest.mark.skipif(_reachable() is not None, reason=_reachable() or "")
@@ -456,3 +450,55 @@ def test_acknowledging_is_the_only_update_and_it_happens_once(pg):
         pg.save_handover(replace(acknowledged, acknowledged_by="n-01"))
     with pytest.raises(InvalidState):
         pg.save_handover(a_handover(acknowledged_by="n-01", acknowledged_at=NOW))
+
+
+# --- reset on a database of another version -----------------------------------
+
+
+def test_reset_works_on_a_database_with_an_older_shape():
+    """An old table that points at ours used to make `truncate` fail."""
+    import psycopg
+
+    postgres_fhir_r4.build({"seed": "data/scenario", "dsn": TEST_DSN, "reset": True})
+    with psycopg.connect(TEST_DSN) as conn:
+        # What an older or newer version left behind: a table that references ours,
+        # a missing table of ours, and a column and trigger of ours gone.
+        conn.execute("create table handover_note (id text primary key, entry_id text references entry (id))")
+        conn.execute("insert into handover_note select 'x', id from entry limit 1")
+        conn.execute("drop table handover_entry")
+        conn.execute("drop trigger entry_frozen on entry")
+        conn.execute("alter table encounter add column legacy text")
+    with pytest.raises(psycopg.errors.FeatureNotSupported):
+        with psycopg.connect(TEST_DSN) as conn:
+            conn.execute("truncate entry")  # the failure the old reset had
+
+    store = postgres_fhir_r4.build({"seed": "data/scenario", "dsn": TEST_DSN, "reset": True})
+
+    assert store.get_client("c-01")
+    with psycopg.connect(TEST_DSN) as conn:
+        # our tables and rules are back as this version defines them
+        assert conn.execute("select to_regclass('handover_entry')").fetchone()[0]
+        assert conn.execute(
+            "select count(*) from information_schema.columns where table_name = 'encounter' and column_name = 'legacy'"
+            " and table_schema = current_schema()"
+        ).fetchone()[0] == 0
+        assert conn.execute(
+            "select count(*) from pg_trigger where tgname = 'entry_frozen' and tgrelid = 'entry'::regclass"
+        ).fetchone()[0] == 1
+
+
+def test_the_audit_log_resets_from_an_older_shape_too():
+    import psycopg
+
+    from app.adapters.audit import postgres as audit_postgres
+
+    audit_postgres.build({"dsn": TEST_DSN, "reset": True})
+    with psycopg.connect(TEST_DSN) as conn:
+        conn.execute("alter table audit_event add column legacy text")
+    log = audit_postgres.build({"dsn": TEST_DSN, "reset": True})
+    assert log.list() == []
+    with psycopg.connect(TEST_DSN) as conn:
+        assert conn.execute(
+            "select count(*) from information_schema.columns where table_name = 'audit_event'"
+            " and column_name = 'legacy' and table_schema = current_schema()"
+        ).fetchone()[0] == 0

@@ -12,6 +12,8 @@ import os
 
 import pytest
 
+import pg_support
+
 from app.adapters.audit import postgres as audit_postgres
 from app.adapters.findings import fixtures
 from app.adapters.llm.fake import FakeLanguageModel
@@ -21,19 +23,11 @@ from app.core.workflow import Workflow
 from app.domain.errors import NotAllowed
 from app.domain.models import EntryStatus
 
-DSN = os.environ.get(
-    "RECORDS_TEST_DATABASE_URL", "postgresql://localhost:5432/homecare_test_records"
-)
+DSN = pg_support.DSN
 
 
 def _reachable() -> str | None:
-    try:
-        import psycopg
-
-        psycopg.connect(DSN, connect_timeout=2).close()
-    except Exception as exc:  # noqa: BLE001
-        return f"Postgres not reachable at the test database: {type(exc).__name__}"
-    return None
+    return pg_support.reachable()
 
 
 pytestmark = pytest.mark.skipif(_reachable() is not None, reason=_reachable() or "")

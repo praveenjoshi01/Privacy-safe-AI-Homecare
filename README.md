@@ -1,0 +1,36 @@
+# Nursing documentation and handover MVP
+
+Part of a research project on privacy-safe AI for home care in Austria. A nurse dictates after a visit, the system drafts the German entry from what is already known, and nothing enters the record before the nurse approves it.
+
+Synthetic data only. No real client data belongs in this repository or on a machine running it.
+
+## Documents
+
+| File | What it is |
+|---|---|
+| [docs/SPEC.md](docs/SPEC.md) | What we build: architecture, model decisions, data governance |
+| [docs/CONTRACT.md](docs/CONTRACT.md) | The interfaces between the parts, and the HTTP API |
+| [WORKLOAD.md](WORKLOAD.md) | Who builds what, in which order |
+| [MILESTONES.md](MILESTONES.md) | Where we are |
+
+## Run it
+
+Needs `uv` and `pnpm`.
+
+```bash
+make setup
+```
+
+```bash
+make dev
+```
+
+Then open http://localhost:5173. The backend answers at http://127.0.0.1:8000/health.
+
+```bash
+make test
+```
+
+## Replace a part
+
+Each outside dependency sits behind a port. To swap one, add a module under `backend/app/adapters/<folder>/` with a `build(options)` function and name it in `backend/config.yaml`. Details in [docs/CONTRACT.md](docs/CONTRACT.md).

@@ -1,0 +1,16 @@
+# Sections of a nursing entry.
+#
+# PLACEHOLDER, NOT A PARTNER DECISION. The real sections and wording come
+# from the care providers. Changing this file needs no code change.
+
+language: de
+
+sections:
+  - title: Allgemeinzustand
+    hint: Befinden, Stimmung, Schlaf, Ernährung, Mobilität
+  - title: Beobachtungen und Befunde
+    hint: Sensor- und Wundbefunde, Auffälligkeiten
+  - title: Durchgeführte Maßnahmen
+    hint: Was bei diesem Besuch gemacht wurde
+  - title: Offene Punkte
+    hint: Was noch zu erledigen oder zu beobachten ist

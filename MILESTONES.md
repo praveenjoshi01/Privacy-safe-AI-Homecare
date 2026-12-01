@@ -1,0 +1,125 @@
+# Milestones
+
+How to read this: each milestone has a "done when" test that either passes or does not. A box is ticked only after the test has been run and seen to pass. Claude updates this file as work lands; the project owner ticks the "owner checked" box after looking.
+
+Status: `not started` · `in progress` · `done` · `blocked`
+
+Last updated: 2026-12-01
+
+| # | Milestone | Status | Owner checked |
+|---|---|---|---|
+| M0 | Spec agreed | done | [ ] |
+| M1 | Skeleton runs | in progress: all but Postgres | [ ] |
+| M2 | Data in place | not started | [ ] |
+| M3 | Models wired | not started | [ ] |
+| M4 | Draft loop works | not started | [ ] |
+| M5 | Review and approval | not started | [ ] |
+| M6 | Handover | not started | [ ] |
+| M7 | Model comparison | not started | [ ] |
+| M8 | Demo ready | not started | [ ] |
+
+## M0 Spec agreed
+
+- [x] Spec written: [docs/SPEC.md](docs/SPEC.md)
+- [x] Owner has read it and agreed, or sent changes (2026-12-01)
+- [x] Work distribution written: [WORKLOAD.md](WORKLOAD.md)
+- [x] Owner has approved the work distribution (2026-12-01)
+
+Done when: the owner says go.
+
+## M1 Skeleton runs
+
+- [x] Repository layout as in the spec, under version control
+- [x] The five ports defined, each with a fake adapter for tests
+- [x] Config file selects the adapter for each port
+- [ ] Postgres running locally. Not installed on this machine, and neither is Docker. Waiting for the owner's choice of how to install it
+- [x] Backend starts and answers a health check
+- [x] React app starts and shows the health check result (seen in the browser, 2026-12-01)
+- [x] Test that fails if core code imports an adapter
+- [x] Thin path through every port on fake adapters: 24 tests pass
+- [x] Contract written: [docs/CONTRACT.md](docs/CONTRACT.md)
+- [x] Default languages and placeholder entry template as data files
+
+Done when: one command starts database, backend and frontend, and the tests pass.
+
+State: `make dev` starts backend and frontend, and the tests pass. The database is the one open item.
+
+## M2 Data in place
+
+- [ ] Plain data types for client, visit, finding, entry, handover
+- [ ] FHIR R4 mapper, with round-trip tests (our type to FHIR and back gives the same thing)
+- [ ] 10 synthetic clients with visit histories
+- [ ] Sensor and wound fixture files in the agreed finding format
+- [ ] Finding format written up for the partner teams in `docs/`
+
+Done when: the synthetic clients load into Postgres as valid FHIR R4 and read back unchanged.
+
+## M3 Models wired
+
+- [ ] Speech adapter: Whisper large-v3-turbo transcribes a recorded sample
+- [ ] Ollama adapter working with `gemma3:27b`
+- [ ] Ollama adapter working with `qwen3.8:27b-mlx`
+- [ ] Anthropic adapter working with `claude-opus-5-5` (needs the API key in `.env`)
+- [ ] The app runs with Claude switched off when no key is present
+
+Done when: the same prompt returns a valid structured reply from all three models, switched by config only.
+
+## M4 Draft loop works
+
+- [ ] Context collected for a visit: recent entries, open tasks, findings
+- [ ] Names replaced with placeholders before the model call, restored after
+- [ ] German draft with a source on every sentence
+- [ ] Source check rejects sentences with missing or invalid sources
+- [ ] Unreviewed findings marked preliminary
+- [ ] Back-translation into the nurse's language
+
+Done when: a dictated sample in a non-German language produces a sourced German draft and a back-translation, and a planted invented fact is rejected.
+
+## M5 Review and approval
+
+- [ ] Screen: dictate or type, see draft and back-translation side by side, sources visible
+- [ ] Edit, approve, discard
+- [ ] Database refuses an entry without an approver
+- [ ] Audit log records read, create, edit, approve
+- [ ] Audio deleted after approve or discard
+- [ ] Login with nurse, reviewer, admin roles
+
+Done when: a nurse can go from dictation to an approved entry in the browser, and an attempt to write an unapproved entry straight to the record fails.
+
+## M6 Handover
+
+- [ ] Handover built from approved entries only
+- [ ] Shows what changed, what is open, what to watch
+- [ ] Next nurse acknowledges it
+
+Done when: a draft entry that was never approved does not appear in the handover, and an approved one does.
+
+## M7 Model comparison
+
+- [ ] Test set: scenarios with transcripts per language, context, and required facts
+- [ ] Runner executes every scenario against all three models
+- [ ] Automatic scores: invented facts, missing facts, source accuracy, valid output, speed, cost
+- [ ] Sheet for the nursing expert to rate a sample
+- [ ] Speech check: turbo against large-v3 on recorded samples per language
+- [ ] Report with one table per measure and a recommendation
+
+Done when: the report exists and names a model, with the human ratings included or clearly marked as pending.
+
+## M8 Demo ready
+
+- [ ] Seeded demo data and a short demo script
+- [ ] Model picker in the interface, for showing the three side by side
+- [ ] One command to start everything from a clean checkout
+- [ ] README: what it is, how to run it, how to swap an adapter
+
+Done when: someone other than the builder follows the README and completes the demo script.
+
+## Waiting on
+
+| Item | From | Blocks |
+|---|---|---|
+| How to install Postgres on this machine | Owner | Developer A's storage work in Wave 1 |
+| First languages to support | Care provider partners | M4 test sample, M7 |
+| Entry template | Care provider partners | Final draft prompt; placeholder used until then |
+| Claude API key in `.env` | Owner | Third model in M3 and M7 |
+| Nursing expert for scoring | Project lead | Human ratings in M7 |

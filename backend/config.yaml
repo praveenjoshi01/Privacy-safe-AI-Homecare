@@ -1,0 +1,44 @@
+# Which adapter stands behind each port.
+#
+# `adapter: <name>` loads the module app/adapters/<folder>/<name>.py and
+# calls its build(options) function. To replace a part: add a module
+# beside the existing one, then change the name here. No other code changes.
+#
+# A developer may add or change the block for their own adapters. Anything
+# else in this file goes through the Lead.
+
+adapters:
+  speech:
+    adapter: fake
+    options: {}
+
+  # Every model listed here can be picked per request; the default is used
+  # when none is named. `name` is what the interface and the reports show.
+  language_models:
+    - name: fake
+      adapter: fake
+      options: {}
+  default_language_model: fake
+
+  records:
+    adapter: fake
+    options: {}
+
+  findings:
+    adapter: fake
+    options: {}
+
+  audit:
+    adapter: fake
+    options: {}
+
+# Data files, relative to this file.
+data:
+  languages: ../data/languages.yaml
+  entry_template: ../data/templates/entry_template.de.yaml
+
+api:
+  # Browser origins allowed to call the API during development.
+  cors_origins:
+    - http://localhost:5173
+    - http://127.0.0.1:5173

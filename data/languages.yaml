@@ -1,0 +1,26 @@
+# Languages a nurse can dictate in and read the back-translation in.
+#
+# DEFAULT LIST, NOT A PARTNER DECISION. It is the Lead's assumption about
+# home care staff in Austria, used until the care providers name theirs.
+# Changing this file needs no code change.
+#
+# Bosnian, Croatian and Serbian are listed separately because speech
+# recognition and translation treat them as three languages.
+
+entry_language: de
+
+languages:
+  - code: de
+    name: Deutsch
+  - code: ro
+    name: Română
+  - code: sk
+    name: Slovenčina
+  - code: hu
+    name: Magyar
+  - code: bs
+    name: Bosanski
+  - code: hr
+    name: Hrvatski
+  - code: sr
+    name: Srpski

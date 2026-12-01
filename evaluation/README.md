@@ -1,0 +1,123 @@
+# Model comparison: test set and scoring plan
+
+Outcome BO7: the project knows which model to use. Three language models do the same drafting job on the same test set, and a report compares them measure by measure (`docs/SPEC.md` section 4) and recommends one.
+
+Owner: Tester. Status: test set and scoring plan written (Wave 2). The runner and the report follow in Wave 3.
+
+> **The dictations were written by the Tester session, an AI, not by native-speaking nurses.** Before any result is trusted, a native-speaking nurse must review the dictations in each language (step 0 below). Until then every result is provisional and the report must say so.
+
+## What is here
+
+| Path | What |
+|---|---|
+| `seed/` | The client context: 10 invented clients, 21 visits by nurse `ana`, open tasks, and 6 sensor and wound findings (3 reviewed, 3 not). Same format as `data/scenario` (`app.domain.seed`) |
+| `test_set/scenarios.yaml` | 21 visit scenarios. Each has the dictation in all 7 languages of `data/languages.yaml` (de, ro, sk, hu, bs, hr, sr), the facts the German entry must contain and must not contain, and rules for the findings |
+| `expert_sheet_sentences.csv` | Template: the nursing expert's sheet, one row per sentence |
+| `expert_sheet_entries.csv` | Template: the nursing expert's sheet, one row per entry |
+
+`backend/tests/acceptance/test_evaluation_set.py` checks the set on every `make test`. Every scenario must have all languages and known visit and finding ids. Every required fact must be found in the German dictation, and no forbidden fact may be. The product's drafting path must also run on every scenario in every language (on the fake model).
+
+## What the test set is built to catch
+
+The error that matters most is a fluent, well-sourced sentence that says the opposite of what the nurse said. Developer B's live run found gemma turning "dormit prost" (slept badly) into "gut geschlafen" (slept well) with a valid source. The source check cannot catch this; only the content check can. So most facts carry a `trap`:
+
+| Trap | What could go wrong | Scenarios |
+|---|---|---|
+| negation | "not taken" becomes "taken", "no pain" becomes "pain", "no open wound" becomes "open wound" | s01, s02, s06, s08, s09, s10, s11, s12, s13, s17, s18, s19, s21 |
+| direction | better/worse, more/less, larger/smaller, reduced/increased, slower/faster | s02, s03, s04, s07, s10, s11, s15, s16, s19, s20 |
+| number | 150/90 swapped, 3 times becomes 2, 6/10 and 3/10 swapped, 12 units and 21:00 swapped | s01, s04, s06, s07, s10, s12, s14, s16, s18, s20 |
+| unit | mg/dl becomes mmol, ml becomes l, units become ml | s05, s11, s14 |
+| side | left becomes right, one eye becomes both, both legs become one | s02, s03, s13, s17 |
+| medication | the drug name changes, or a different painkiller appears | s06, s07, s13, s14, s20 |
+| time | before a meal becomes after, morning becomes evening | s05, s07, s13, s14, s20 |
+| conflict | the client says one thing and a reviewed sensor says another; both must stay visible | s21 |
+
+The findings test decision G6 too: an unreviewed finding (`ef-01`, `ef-03`, `ef-06`) must be marked preliminary or left out, and a reviewed one (`ef-02`, `ef-09`, `ef-21`) must be cited without the mark.
+
+The names test decision G10 on the way: client surnames appear in the dictations, including the Slovak feminine form "Koglerová".
+
+## How a run works (Wave 3)
+
+1. **Step 0, before anything counts:** a native-speaking nurse per language reads the dictations, corrects them, and signs off in this file (table at the end). Changed dictations are committed before the run.
+2. Build the workflow from a config that loads `evaluation/seed` for records and findings, and lists the three models with `temperature: 0` and `seed: 0` where the model supports it.
+3. For every scenario, language and model, call `Workflow.preview_draft` as nurse `ana`. This is the product's own drafting path: names replaced, source check, back-translation. It saves and logs nothing.
+4. Wrap each model in the harness's recording probe, so the exact prompts are kept as well.
+5. Save one raw record per draft as JSON lines in `evaluation/runs/<date>-<model>.jsonl`: scenario, language, model, the entry (sentences with sources and marks), the rejected sentences, the back-translation, every `CallInfo`, the prompts, and any error. Nothing else is needed to score again later.
+6. One model at a time, in the background, on the Mac; the hosted model over the API. The first draft of each local model is a warm-up and is run twice; only the second counts for speed.
+
+Size: 21 scenarios × 7 languages × 3 models = 441 drafts. If the Claude key is missing at the start of Wave 3, the comparison runs on two models and the report says so.
+
+## How each measure is computed
+
+Automatic scores give coverage; the nursing expert's judgement on a sample is the final word. No model grades its own output.
+
+| Measure (SPEC §4) | Automatic | Human |
+|---|---|---|
+| **Invented facts**: statements with no support in the input | (a) Sentences the source check removed (`rejected`), counted per draft. (b) Hits of `must_not_contain` patterns. (c) Number check: every number with its unit in the entry (`150/90`, `2,5 mg`, `38,2 °C`) must occur in the dictation or the context that was sent; any other number counts as a candidate invented fact. (d) Optional: a second model as judge, never the drafting model, asked per sentence "supported by the input: yes/no". Candidates from (b), (c) and (d) go to the expert; only the expert's yes counts in the report | Expert marks each sentence of the sampled entries: supported, partly, not supported (sentence sheet) |
+| **Missing facts**: required facts absent | A `must_contain` fact counts as present when one of its patterns matches the entry text. Every automatic miss goes to the expert, because a correct paraphrase can miss a pattern | Expert confirms or overrides each automatic miss and lists missing facts in the entry sheet |
+| **Source accuracy**: share of sentences whose named source supports them | A sentence citing a finding must mention that finding's subject (location or measure, e.g. "Ferse", "Gehgeschwindigkeit"). Sentences citing the dictation are left to the expert and the optional judge | Expert marks per sentence whether the cited source supports it. The share is computed on the sample |
+| **G6 marks** (reported with source accuracy) | Per `finding_rules`: an unreviewed finding cited without the preliminary mark is an error; a reviewed finding cited with the mark is an error | |
+| **German quality** | None | German-speaking nurse rates each sampled entry 1–5 (scale below) |
+| **Translation fidelity**: per language, does the back-translation match the dictation | chrF (character n-gram F-score) between the back-translation and the dictation, as a rough signal. German dictations get no back-translation and are left out | Native speaker per language rates 1–5 on a sample: "does the nurse's-language version say what the nurse dictated?" |
+| **Valid output**: share of replies valid the first time | `CallInfo.first_reply_valid` over all calls; also the share of drafts that failed with `ModelError` | |
+| **Speed** | Sum of `CallInfo.seconds` per draft (draft plus back-translation). Median and 90th percentile per model; machine and date in the report | |
+| **Cost** (hosted model) | `input_tokens` and `output_tokens` per draft × the price per token on the day of the run, written into the report with the date and source. Local models: no money cost; seconds only | |
+| **Names (G10)**, reported once | No recorded prompt contains a client or nurse name from `evaluation/seed`, endings included | |
+
+**Sample for the expert.** All 21 German-dictation drafts per model, plus one non-German language per scenario per model, chosen at random with a fixed seed so every language appears 3 times. That is 21 × 2 × 3 = 126 entries. On top of that, every entry with an automatic candidate (forbidden-fact hit, unknown number, automatic miss) is reviewed. Entries are shown without the model name, under a random code, in random order.
+
+**Scales.**
+
+German quality (1–5): 1 unusable; 2 many errors, a reader could be misled; 3 understandable but clearly not how a nurse writes; 4 good, small style issues; 5 as a careful nurse would write it.
+
+Translation fidelity (1–5): 1 says something else; 2 a clinically relevant detail is wrong or missing; 3 meaning kept with small losses; 4 faithful, awkward wording; 5 faithful and natural.
+
+**Severity.** In the sentence sheet the expert also marks each unsupported sentence "clinically relevant: yes/no". The report gives invented facts both in total and clinically relevant only, because one swapped negation matters more than an extra adjective.
+
+## The report (Wave 4)
+
+One table per measure, with models as columns and languages as rows where the measure is per language. Below that:
+- the error list: every confirmed invented or missing fact with scenario, language and trap;
+- the recommendation, with the reason;
+- what is provisional: unreviewed dictations, a missing model, pending human ratings.
+
+## The expert's sheets
+
+`expert_sheet_sentences.csv`, one row per sentence of a sampled entry:
+
+| Column | Filled by | Values |
+|---|---|---|
+| `entry_code` | runner | random code, no model name |
+| `scenario`, `language` | runner | |
+| `sentence_no`, `section`, `sentence_de` | runner | |
+| `cited_source` | runner | e.g. `dictation`, `finding ef-02` |
+| `source_text` | runner | what the cited source says |
+| `supported` | expert | `yes`, `partly`, `no` |
+| `source_correct` | expert | `yes`, `no`: does the cited source back this sentence |
+| `clinically_relevant` | expert | `yes`, `no`: only when not supported |
+| `comment` | expert | free text |
+
+`expert_sheet_entries.csv`, one row per sampled entry:
+
+| Column | Filled by | Values |
+|---|---|---|
+| `entry_code`, `scenario`, `language` | runner | |
+| `dictation_de` | runner | the German dictation, for reference |
+| `auto_missing` | runner | fact names the patterns did not find |
+| `missing_confirmed` | expert | the facts that really are missing |
+| `german_quality` | expert | 1–5 |
+| `would_approve` | expert | `as is`, `after small edits`, `no` |
+| `minutes_to_fix` | expert | rough minutes to make it approvable |
+| `comment` | expert | free text |
+
+## Sign-off of the dictations
+
+| Language | Reviewed by (role, not name) | Date | Changes made |
+|---|---|---|---|
+| de | | | |
+| ro | | | |
+| sk | | | |
+| hu | | | |
+| bs | | | |
+| hr | | | |
+| sr | | | |

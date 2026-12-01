@@ -1,0 +1,149 @@
+[
+  {
+    "id": "ef-01",
+    "type": "sensor",
+    "client_id": "ec-01",
+    "period": {
+      "start": "2026-11-18",
+      "end": "2026-11-20"
+    },
+    "payload": {
+      "measure": "night_time_activity",
+      "change_percent": 40,
+      "direction": "up"
+    },
+    "confidence": "medium",
+    "review": {
+      "status": "unreviewed",
+      "by": null,
+      "on": null
+    },
+    "source": {
+      "system": "sensor_fixture",
+      "record_id": "s-e01"
+    }
+  },
+  {
+    "id": "ef-02",
+    "type": "wound",
+    "client_id": "ec-02",
+    "period": {
+      "start": "2026-11-20",
+      "end": "2026-11-20"
+    },
+    "payload": {
+      "location": "left_heel",
+      "measure": "area_cm2",
+      "value": 3.1,
+      "previous_value": 3.8
+    },
+    "confidence": "high",
+    "review": {
+      "status": "reviewed",
+      "by": "r-01",
+      "on": "2026-11-20"
+    },
+    "source": {
+      "system": "wound_fixture",
+      "record_id": "w-e02"
+    }
+  },
+  {
+    "id": "ef-03",
+    "type": "wound",
+    "client_id": "ec-03",
+    "period": {
+      "start": "2026-11-20",
+      "end": "2026-11-20"
+    },
+    "payload": {
+      "location": "right_lower_leg",
+      "measure": "area_cm2",
+      "value": 6.5,
+      "previous_value": 5.2
+    },
+    "confidence": "medium",
+    "review": {
+      "status": "unreviewed",
+      "by": null,
+      "on": null
+    },
+    "source": {
+      "system": "wound_fixture",
+      "record_id": "w-e03"
+    }
+  },
+  {
+    "id": "ef-06",
+    "type": "sensor",
+    "client_id": "ec-06",
+    "period": {
+      "start": "2026-11-23",
+      "end": "2026-11-25"
+    },
+    "payload": {
+      "measure": "walking_speed_m_per_s",
+      "value": 0.5,
+      "previous_value": 0.7
+    },
+    "confidence": "medium",
+    "review": {
+      "status": "unreviewed",
+      "by": null,
+      "on": null
+    },
+    "source": {
+      "system": "sensor_fixture",
+      "record_id": "s-e06"
+    }
+  },
+  {
+    "id": "ef-09",
+    "type": "wound",
+    "client_id": "ec-09",
+    "period": {
+      "start": "2026-11-26",
+      "end": "2026-11-27"
+    },
+    "payload": {
+      "location": "sacrum",
+      "measure": "skin_redness",
+      "value": "non_blanching_redness",
+      "skin_intact": true
+    },
+    "confidence": "high",
+    "review": {
+      "status": "reviewed",
+      "by": "r-01",
+      "on": "2026-11-27"
+    },
+    "source": {
+      "system": "wound_fixture",
+      "record_id": "w-e09"
+    }
+  },
+  {
+    "id": "ef-21",
+    "type": "sensor",
+    "client_id": "ec-02",
+    "period": {
+      "start": "2026-11-26",
+      "end": "2026-11-28"
+    },
+    "payload": {
+      "measure": "night_time_activity",
+      "change_percent": 35,
+      "direction": "up"
+    },
+    "confidence": "high",
+    "review": {
+      "status": "reviewed",
+      "by": "r-01",
+      "on": "2026-11-28"
+    },
+    "source": {
+      "system": "sensor_fixture",
+      "record_id": "s-e21"
+    }
+  }
+]

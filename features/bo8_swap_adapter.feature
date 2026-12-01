@@ -28,4 +28,14 @@ Feature: BO8 A partner can replace a part without breaking the rest
       | the record store by Postgres | records-postgres |
       | the findings by fixture files| findings-fixtures|
       | the audit log by Postgres    | audit-postgres   |
-      | the language model by replay | model-replay     |
+
+  # Runs a real local model, so it is left out of everyday runs. Run with:
+  #   uv run pytest tests/acceptance -m live
+  # Saved replies cannot stand in here: every draft gets a fresh dictation
+  # id, so no saved reply matches a scenario's prompt.
+  @core @meta @live @bo8_swap_model
+  Scenario: All scenarios still pass when the language model is a local model
+    Given the configuration profile "model-ollama"
+    And every language model in that profile is available
+    When every other scenario is run with that profile
+    Then they all pass

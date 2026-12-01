@@ -18,10 +18,27 @@ Feature: G5 The record itself enforces the approval rule
     Then the record refuses it because of the entry's state
     And the entry is still a draft without an approver
 
-  # Expected to fail: needs Developer A's table and constraint, documented
-  # in Wave 2, so the test can try a raw SQL write to homecare_test.
-  @core @expected_failure @g5_database
-  Scenario: The database refuses an approved entry without an approver, even when the application is bypassed
-    Given the Postgres record store on the test database
-    When an approved entry without an approver is inserted with plain SQL
-    Then the database refuses it
+  @core @g5_author_approves
+  Scenario: Only the author can be the approver of an entry
+    Given the nurse "ana" has dictated "Doamna Hilde a dormit prost." in "ro" for visit "v-01"
+    When the entry is written straight into the record as approved by "maria"
+    Then the record refuses it because of the entry's state
+    And the entry is still a draft without an approver
+
+  # These go around the application and write to the database with plain
+  # SQL, as docs/storage.md describes. They run on the test database only.
+  # Not a mutation check: switching a database constraint off would mean
+  # changing Developer A's schema.
+  @core @postgres @g5_database
+  Scenario Outline: The database itself refuses <what>, even when the application is bypassed
+    Given the Postgres record store on the test database, loaded with the scenario set
+    When <sql> is sent to the database with plain SQL
+    Then the database refuses it with <refusal>
+
+    Examples:
+      | what                                         | sql                                                          | refusal                           |
+      | an approved entry without an approver        | an approved entry without an approver                        | the check entry_approval_complete |
+      | an approved entry approved by someone else   | an approved entry approved by "n-02" for an entry by "n-01"  | a refusal                         |
+      | an approver on a draft                       | a draft entry with an approver                               | the check entry_approver_only_when_final |
+      | a change to an approved entry                | a change to the text of an approved entry                    | the error code HC001              |
+      | deleting an entry                            | a delete of an entry                                         | the error code HC002              |

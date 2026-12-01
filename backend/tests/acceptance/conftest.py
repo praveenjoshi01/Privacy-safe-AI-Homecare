@@ -27,14 +27,26 @@ from tests.acceptance.mutations import MUTATIONS
 
 EXPECTED_FAILURES = {
     "bo7_report": "Wave 2 and 3: the model comparison test set, runner and report do not exist yet",
-    "g5_database": "Wave 2: needs Developer A's table and constraint to try a raw SQL write",
-    "g10_handover": (
-        "defect D1 (reported 2026-12-01): the handover masks only the client and the "
-        "reading nurse, so the name of the nurse who wrote the entry reaches the model"
-    ),
     "g10_third_person": (
         "documented limit (docs/CONTRACT.md section 5): only names the record knows "
         "are replaced; a third person named in a dictation reaches the model"
+    ),
+}
+
+# Expected failures that hold only for one profile: profile -> {tag: reason}.
+EXPECTED_FAILURES_BY_PROFILE = {
+    "records-postgres": {
+        "g5_author_approves": (
+            "defect D2 (reported 2026-12-01): the Postgres store does not enforce store "
+            "rule 4; an entry approved by someone other than its author is saved"
+        ),
+    },
+}
+
+# Examples of a scenario outline that are expected to fail: (tag, first column) -> reason.
+EXPECTED_FAILING_EXAMPLES = {
+    ("g5_database", "an approved entry approved by someone else"): (
+        "defect D2 (reported 2026-12-01): schema_r4.sql has no constraint for store rule 4"
     ),
 }
 
@@ -55,6 +67,7 @@ def pytest_configure(config: pytest.Config) -> None:
 
 def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
     here = os.path.dirname(__file__)
+    run_live = "live" in (config.getoption("-m") or "")
     keep, drop = [], []
     for item in items:
         if not str(item.fspath).startswith(here):
@@ -65,6 +78,15 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
         if driver == "http" and item.get_closest_marker("core") is not None:
             drop.append(item)
             continue
+        if item.get_closest_marker("live") is not None and not run_live:
+            item.add_marker(pytest.mark.skip(reason="calls a real model; run with -m live"))
+        for tag, reason in EXPECTED_FAILURES_BY_PROFILE.get(selected_profile(), {}).items():
+            if item.get_closest_marker(tag) is not None:
+                item.add_marker(pytest.mark.xfail(reason=reason, strict=True))
+        example = callspec.params.get("_pytest_bdd_example", {}) if callspec else {}
+        for (tag, first), reason in EXPECTED_FAILING_EXAMPLES.items():
+            if item.get_closest_marker(tag) is not None and first in example.values():
+                item.add_marker(pytest.mark.xfail(reason=reason, strict=True))
         if item.get_closest_marker("expected_failure") is not None:
             reason = next(
                 (r for tag, r in EXPECTED_FAILURES.items() if item.get_closest_marker(tag)),

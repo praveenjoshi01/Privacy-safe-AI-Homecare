@@ -25,14 +25,20 @@ import pytest
 import yaml
 from pytest_bdd import given, parsers, then, when
 
-from app.config.settings import load_settings
-from app.config.wiring import build_workflow
+import app.config.settings as settings_mod
+from app.adapters.llm.fake import FakeLanguageModel
+from app.config.settings import DEFAULT_CONFIG, AdapterChoice, load_settings
+from app.config.wiring import build_workflow, load_adapter
 from app.domain.errors import ApprovalRequired, InvalidState
 from app.domain.models import EntryStatus, Sentence, SourceKind, SourceRef
 from tests.acceptance.harness import (
     ACCEPTANCE_DIR,
     BACKEND_DIR,
     REPO_DIR,
+    TEST_DSN,
+    ProbeModel,
+    check_test_database,
+    prepare_test_schema,
     Result,
     System,
     missing_adapters,
@@ -365,6 +371,19 @@ def write_draft_with_approver(system: System) -> None:
     )
 
 
+@when(parsers.parse('the entry is written straight into the record as approved by "{nurse}"'))
+def write_approved_by_other(system: System, nurse: str) -> None:
+    _write(
+        system,
+        replace(
+            _stored(system),
+            status=EntryStatus.APPROVED,
+            approved_by=_user_id(system, nurse),
+            approved_at=datetime(2026, 12, 2, tzinfo=UTC),
+        ),
+    )
+
+
 def _write(system: System, entry: Any) -> None:
     try:
         system.workflow.store.save_entry(entry)
@@ -570,19 +589,21 @@ def new_handover(system: System) -> None:
 
 
 @when(parsers.parse(
-    'a trial draft is made for nurse "{nurse}" on visit "{visit}" from "{text}" in "{lang}" with the model "{model}"'
+    'a trial draft is made for nurse "{nurse}" on visit "{visit}" from "{text}" in "{lang}" with the default model'
 ))
-def trial_draft(system: System, nurse: str, visit: str, text: str, lang: str, model: str) -> None:
+def trial_draft(system: System, nurse: str, visit: str, text: str, lang: str) -> None:
     system.story["audit_before"] = len(system.workflow.audit.list())
+    model = system.workflow.default_model
     view = system.workflow.preview_draft(system.driver.user(nurse), visit, text, lang, model)
     system.story["preview"] = view
 
 
-@then(parsers.parse('the trial draft reports a drafting call and a translation call by the model "{model}"'))
-def preview_calls(system: System, model: str) -> None:
+@then("the trial draft reports a drafting call and a translation call by the default model")
+def preview_calls(system: System) -> None:
     calls = system.story["preview"].calls
     assert len(calls) == 2, calls
-    assert all(c.model == model for c in calls)
+    model = system.workflow.models[system.workflow.default_model]
+    assert all(c.model in (system.workflow.default_model, model.inner.name) for c in calls), calls
 
 
 @then("each call reports its attempts and whether the first reply was valid")
@@ -637,13 +658,23 @@ def second_model_config(system: System, tmp_path: Path, name: str) -> None:
 
 @when("the system starts with that configuration")
 def start_with_config(system: System) -> None:
-    system.story["other"] = build_workflow(load_settings(system.story["config"]))
+    settings = system.story.get("settings") or settings_mod.load_settings(system.story["config"])
+    system.story["settings"] = settings
+    system.story["other"] = build_workflow(settings)
 
 
 @then(parsers.parse('the system reports the language models "{names}"'))
 def reports_models(system: System, names: str) -> None:
     listed = [m["name"] for m in system.story["other"].adapters()["language_models"]]
     assert listed == names.split(", ")
+
+
+@given(parsers.parse('every language model in that profile is available'))
+def profile_models_available(system: System) -> None:
+    settings = load_settings(profile_path(system.story["profile"]))
+    workflow = build_workflow(settings)
+    down = [m["name"] for m in workflow.model_list() if not m["available"]]
+    assert not down, f"not available (is Ollama running, is the model pulled?): {down}"
 
 
 @then(parsers.parse('the nurse "{nurse}" can draft with the model "{model}" and the entry names it'))
@@ -860,3 +891,177 @@ def no_names_sent(system: System, names: str) -> None:
 def name_restored(system: System, name: str) -> None:
     assert any(name in s["text"] for s in _entry(system)["sentences"])
 
+
+
+# --- G3: the hosted model ------------------------------------------------
+
+# Adapters that send data off this machine. Only Claude today.
+HOSTED_ADAPTERS = {"claude"}
+FAKE_KEY = "sk-ant-test-not-a-real-key"
+
+
+def _hosted(system: System) -> list[str]:
+    settings = system.story["settings"]
+    return [m.name for m in settings.language_models if m.adapter in HOSTED_ADAPTERS]
+
+
+def _product_settings(monkeypatch: pytest.MonkeyPatch) -> Any:
+    # The product's config, without reading the local .env file.
+    monkeypatch.setattr(settings_mod, "load_env_file", lambda path=None: None)
+    return settings_mod.load_settings(DEFAULT_CONFIG)
+
+
+@given("the product's configuration and no API key")
+def product_config_no_key(system: System, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    system.story["settings"] = _product_settings(monkeypatch)
+
+
+@given("the product's configuration and an API key")
+def product_config_with_key(system: System, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("ANTHROPIC_API_KEY", FAKE_KEY)
+    system.story["settings"] = _product_settings(monkeypatch)
+
+
+@when("the system starts with that configuration, with stand-ins for the hosted models")
+def start_with_stand_ins(system: System) -> None:
+    start_with_config(system)
+    other = system.story["other"]
+    hosted = set(_hosted(system))
+    probes = {}
+    for name, model in list(other.models.items()):
+        # A hosted model is replaced by a stand-in so nothing leaves the machine.
+        probes[name] = ProbeModel(FakeLanguageModel(name) if name in hosted else model)
+        other.models[name] = probes[name]
+    system.story["other_probes"] = probes
+
+
+@then("the configuration lists at least one hosted model")
+def lists_hosted(system: System) -> None:
+    assert _hosted(system), "no hosted model in the product configuration"
+
+
+@then("the default language model is not a hosted model")
+def default_not_hosted(system: System) -> None:
+    assert system.story["other"].default_model not in _hosted(system)
+
+
+@then("every hosted model reports that it is unavailable")
+def hosted_unavailable(system: System) -> None:
+    other = system.story["other"]
+    for name in _hosted(system):
+        assert other.models[name].available() is False, f"{name} is available without a key"
+
+
+@when(parsers.parse('the nurse "{nurse}" drafts an entry for visit "{visit}" without naming a model'))
+def draft_default_model(system: System, nurse: str, visit: str) -> None:
+    other = system.story["other"]
+    other.draft_from_text(other.find_user(nurse), visit, "Doamna a dormit bine.", "ro", None)
+
+
+@when(parsers.parse('the nurse "{nurse}" opens the handover for client "{client}" in that system'))
+def handover_in_other(system: System, nurse: str, client: str) -> None:
+    other = system.story["other"]
+    other.handover_for(other.find_user(nurse), client)
+
+
+def _hosted_calls(system: System) -> list[Any]:
+    probes = system.story["other_probes"]
+    return [r for name in _hosted(system) for r in probes[name].requests]
+
+
+@then("no hosted model was called")
+def hosted_not_called(system: System) -> None:
+    assert _hosted(system), "no hosted model in the product configuration"
+    assert _hosted_calls(system) == []
+
+
+@when(parsers.parse('the nurse "{nurse}" drafts an entry for visit "{visit}" naming the hosted model'))
+def draft_hosted(system: System, nurse: str, visit: str) -> None:
+    other = system.story["other"]
+    name = _hosted(system)[0]
+    view = other.draft_from_text(other.find_user(nurse), visit, "Doamna a dormit bine.", "ro", name)
+    assert view.entry.model == name
+
+
+@then("the hosted model was called for that draft only")
+def hosted_called_once(system: System) -> None:
+    titles = sorted(r.schema.get("title") for r in _hosted_calls(system))
+    assert titles == ["BackTranslation", "Draft"], titles
+
+
+# --- G5: the database itself ---------------------------------------------
+
+
+
+@given("the Postgres record store on the test database, loaded with the scenario set")
+def postgres_store(system: System) -> None:
+    psycopg = pytest.importorskip("psycopg")
+    if os.environ.get("ACCEPTANCE_MUTATION"):
+        pytest.skip("not a mutation target; kept out of the parallel mutation runs")
+    try:
+        psycopg.connect(TEST_DSN, connect_timeout=3).close()
+    except psycopg.OperationalError as exc:
+        pytest.skip(f"the test database is not reachable: {exc}")
+    prepare_test_schema()
+    choice = AdapterChoice("postgres_fhir_r4", {"seed": "data/scenario", "reset": True, "dsn": TEST_DSN})
+    check_test_database(replace(load_settings(profile_path("fake")), records=choice))
+    store = load_adapter("records", choice)
+    # A draft and an approved entry, written the normal way through the store.
+    workflow = build_workflow(load_settings(profile_path("fake")))
+    workflow.store = store
+    ana = workflow.find_user("ana")
+    draft = workflow.draft_from_text(ana, "v-01", "Doamna Hilde a dormit prost.", "ro").entry
+    approved = workflow.draft_from_text(ana, "v-01", "Rana arată mai bine.", "ro").entry
+    workflow.approve_entry(ana, approved.id)
+    system.story["sql"] = {"draft": draft.id, "approved": approved.id}
+
+
+_SQL = {
+    "an approved entry without an approver": (
+        "update entry set status = 'final', resource = jsonb_set(resource, '{status}', '\"final\"')"
+        " where id = %(draft)s"
+    ),
+    'an approved entry approved by "n-02" for an entry by "n-01"': (
+        "update entry set status = 'final', approved_by = 'n-02', approved_at = now(),"
+        " resource = jsonb_set(jsonb_set(resource, '{status}', '\"final\"'), '{attester}',"
+        " jsonb_build_array(jsonb_build_object('mode', 'legal',"
+        " 'time', to_char(now() at time zone 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.US\"+00:00\"'),"
+        " 'party', jsonb_build_object('reference', 'Practitioner/n-02'))))"
+        " where id = %(draft)s"
+    ),
+    "a draft entry with an approver": (
+        "update entry set approved_by = 'n-01', approved_at = now() where id = %(draft)s"
+    ),
+    "a change to the text of an approved entry": (
+        "update entry set resource = jsonb_set(resource, '{title}', '\"geändert\"')"
+        " where id = %(approved)s"
+    ),
+    "a delete of an entry": "delete from entry where id = %(draft)s",
+}
+
+
+@when(parsers.parse("{sql} is sent to the database with plain SQL"))
+def send_sql(system: System, sql: str) -> None:
+    import psycopg
+
+    system.story["sql_error"] = None
+    with psycopg.connect(TEST_DSN) as conn:
+        try:
+            conn.execute(_SQL[sql], system.story["sql"])
+            conn.commit()
+        except psycopg.Error as exc:
+            conn.rollback()
+            system.story["sql_error"] = exc
+
+
+@then(parsers.parse("the database refuses it with {refusal}"))
+def database_refuses(system: System, refusal: str) -> None:
+    error = system.story["sql_error"]
+    assert error is not None, "the database accepted the write"
+    if refusal.startswith("the check "):
+        assert error.diag.constraint_name == refusal.removeprefix("the check "), (
+            error.diag.constraint_name, str(error)
+        )
+    elif refusal.startswith("the error code "):
+        assert error.sqlstate == refusal.removeprefix("the error code "), (error.sqlstate, str(error))

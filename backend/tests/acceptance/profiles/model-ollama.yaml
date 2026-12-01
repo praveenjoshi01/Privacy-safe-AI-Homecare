@@ -1,5 +1,5 @@
-# Acceptance profile "model-replay". The language model answers from saved reply files (Developer B,
-# adapters/llm/replay.py). Assumed adapter name; confirm with Developer B.
+# Acceptance profile "model-ollama". The language model is gemma3:27b through
+# Ollama (Developer B, adapters/llm/ollama.py). Live: runs only with -m live.
 #
 # Same shape as backend/config.yaml. The scenarios run against every
 # profile; "fake" always runs. Data paths are relative to this file.
@@ -12,10 +12,10 @@ adapters:
     options: {}
 
   language_models:
-    - name: fake
-      adapter: replay
-      options: {}
-  default_language_model: fake
+    - name: gemma3-27b
+      adapter: ollama
+      options: {model: "gemma3:27b", temperature: 0, seed: 0}
+  default_language_model: gemma3-27b
 
   records:
     adapter: fake

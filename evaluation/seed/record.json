@@ -1,0 +1,277 @@
+{
+  "_about": "Synthetic clients for the model comparison (evaluation/). All people are invented. Written by the Tester session; same format as data/scenario (app.domain.seed). Ids are relied on by evaluation/test_set/scenarios.yaml.",
+  "users": [
+    {
+      "id": "n-01",
+      "name": "ana",
+      "display_name": "Ana Popescu",
+      "role": "nurse",
+      "language": "ro"
+    },
+    {
+      "id": "n-02",
+      "name": "maria",
+      "display_name": "Maria Huber",
+      "role": "nurse",
+      "language": "de"
+    },
+    {
+      "id": "r-01",
+      "name": "ruth",
+      "display_name": "Ruth Steiner",
+      "role": "reviewer",
+      "language": "de"
+    },
+    {
+      "id": "a-01",
+      "name": "admin",
+      "display_name": "Admin Demo",
+      "role": "admin",
+      "language": "de"
+    }
+  ],
+  "clients": [
+    {
+      "id": "ec-01",
+      "given_name": "Herta",
+      "family_name": "Kogler",
+      "birth_date": "1936-02-11"
+    },
+    {
+      "id": "ec-02",
+      "given_name": "Johann",
+      "family_name": "Pichler",
+      "birth_date": "1939-07-30"
+    },
+    {
+      "id": "ec-03",
+      "given_name": "Theresia",
+      "family_name": "Bauer",
+      "birth_date": "1944-05-02"
+    },
+    {
+      "id": "ec-04",
+      "given_name": "Karl",
+      "family_name": "Wimmer",
+      "birth_date": "1941-10-19"
+    },
+    {
+      "id": "ec-05",
+      "given_name": "Rosa",
+      "family_name": "Lechner",
+      "birth_date": "1947-01-25"
+    },
+    {
+      "id": "ec-06",
+      "given_name": "Josef",
+      "family_name": "Reiter",
+      "birth_date": "1937-12-08"
+    },
+    {
+      "id": "ec-07",
+      "given_name": "Franziska",
+      "family_name": "Moser",
+      "birth_date": "1942-03-17"
+    },
+    {
+      "id": "ec-08",
+      "given_name": "Leopold",
+      "family_name": "Hofer",
+      "birth_date": "1935-09-09"
+    },
+    {
+      "id": "ec-09",
+      "given_name": "Hedwig",
+      "family_name": "Fuchs",
+      "birth_date": "1940-06-21"
+    },
+    {
+      "id": "ec-10",
+      "given_name": "Walter",
+      "family_name": "Brunner",
+      "birth_date": "1938-04-04"
+    }
+  ],
+  "visits": [
+    {
+      "id": "ev-01",
+      "client_id": "ec-01",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-21T08:00:00+01:00",
+      "ended_at": "2026-11-21T08:45:00+01:00"
+    },
+    {
+      "id": "ev-02",
+      "client_id": "ec-02",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-21T10:00:00+01:00",
+      "ended_at": "2026-11-21T10:45:00+01:00"
+    },
+    {
+      "id": "ev-03",
+      "client_id": "ec-03",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-21T12:00:00+01:00",
+      "ended_at": "2026-11-21T12:45:00+01:00"
+    },
+    {
+      "id": "ev-04",
+      "client_id": "ec-04",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-22T08:00:00+01:00",
+      "ended_at": "2026-11-22T08:45:00+01:00"
+    },
+    {
+      "id": "ev-05",
+      "client_id": "ec-05",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-22T10:00:00+01:00",
+      "ended_at": "2026-11-22T10:45:00+01:00"
+    },
+    {
+      "id": "ev-06",
+      "client_id": "ec-06",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-22T12:00:00+01:00",
+      "ended_at": "2026-11-22T12:45:00+01:00"
+    },
+    {
+      "id": "ev-07",
+      "client_id": "ec-07",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-23T08:00:00+01:00",
+      "ended_at": "2026-11-23T08:45:00+01:00"
+    },
+    {
+      "id": "ev-08",
+      "client_id": "ec-08",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-23T10:00:00+01:00",
+      "ended_at": "2026-11-23T10:45:00+01:00"
+    },
+    {
+      "id": "ev-09",
+      "client_id": "ec-09",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-23T12:00:00+01:00",
+      "ended_at": "2026-11-23T12:45:00+01:00"
+    },
+    {
+      "id": "ev-10",
+      "client_id": "ec-10",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-24T08:00:00+01:00",
+      "ended_at": "2026-11-24T08:45:00+01:00"
+    },
+    {
+      "id": "ev-11",
+      "client_id": "ec-02",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-24T10:00:00+01:00",
+      "ended_at": "2026-11-24T10:45:00+01:00"
+    },
+    {
+      "id": "ev-12",
+      "client_id": "ec-03",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-25T08:00:00+01:00",
+      "ended_at": "2026-11-25T08:45:00+01:00"
+    },
+    {
+      "id": "ev-13",
+      "client_id": "ec-04",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-25T10:00:00+01:00",
+      "ended_at": "2026-11-25T10:45:00+01:00"
+    },
+    {
+      "id": "ev-14",
+      "client_id": "ec-05",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-26T08:00:00+01:00",
+      "ended_at": "2026-11-26T08:45:00+01:00"
+    },
+    {
+      "id": "ev-15",
+      "client_id": "ec-06",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-26T10:00:00+01:00",
+      "ended_at": "2026-11-26T10:45:00+01:00"
+    },
+    {
+      "id": "ev-16",
+      "client_id": "ec-07",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-27T08:00:00+01:00",
+      "ended_at": "2026-11-27T08:45:00+01:00"
+    },
+    {
+      "id": "ev-17",
+      "client_id": "ec-08",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-27T10:00:00+01:00",
+      "ended_at": "2026-11-27T10:45:00+01:00"
+    },
+    {
+      "id": "ev-18",
+      "client_id": "ec-09",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-28T08:00:00+01:00",
+      "ended_at": "2026-11-28T08:45:00+01:00"
+    },
+    {
+      "id": "ev-19",
+      "client_id": "ec-10",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-28T10:00:00+01:00",
+      "ended_at": "2026-11-28T10:45:00+01:00"
+    },
+    {
+      "id": "ev-20",
+      "client_id": "ec-01",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-28T12:00:00+01:00",
+      "ended_at": "2026-11-28T12:45:00+01:00"
+    },
+    {
+      "id": "ev-21",
+      "client_id": "ec-02",
+      "nurse_id": "n-01",
+      "started_at": "2026-11-29T08:00:00+01:00",
+      "ended_at": "2026-11-29T08:45:00+01:00"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "et-01",
+      "client_id": "ec-01",
+      "description": "Schmerzverlauf täglich dokumentieren"
+    },
+    {
+      "id": "et-05",
+      "client_id": "ec-05",
+      "description": "Blutzucker vor dem Mittagessen messen"
+    },
+    {
+      "id": "et-06",
+      "client_id": "ec-06",
+      "description": "Metformin am Abend verabreichen"
+    },
+    {
+      "id": "et-07",
+      "client_id": "ec-07",
+      "description": "Medikamentenplan nach Arztbesuch aktualisieren"
+    },
+    {
+      "id": "et-09",
+      "client_id": "ec-09",
+      "description": "Lagerungsplan führen"
+    },
+    {
+      "id": "et-10",
+      "client_id": "ec-10",
+      "description": "Gewicht wöchentlich kontrollieren"
+    }
+  ],
+  "entries": []
+}

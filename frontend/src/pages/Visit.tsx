@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router'
 import * as api from '../api/client'
-import type { Finding } from '../api/client'
+import type { Entry, Finding } from '../api/client'
 import { Dictate } from '../components/Dictate'
 import { Waiting } from '../components/Status'
 import { useLoad } from '../components/useLoad'
@@ -21,6 +21,20 @@ function FindingItem({ f }: { f: Finding }) {
       </div>
       <div>{payloadText(f.payload)}</div>
     </li>
+  )
+}
+
+function RecentEntry({ e }: { e: Entry }) {
+  return (
+    <article className="card">
+      <div className="hint">{formatTime(e.approved_at ?? e.created_at)}</div>
+      {e.sentences.map((s, i) => (
+        <p key={i}>
+          <span className="hint">{s.section}: </span>
+          {s.text}
+        </p>
+      ))}
+    </article>
   )
 }
 
@@ -96,17 +110,19 @@ export default function Visit() {
               {c.recent_entries.length === 0 ? (
                 <p>No earlier entries.</p>
               ) : (
-                c.recent_entries.map((e) => (
-                  <article key={e.id} className="card">
-                    <div className="hint">{formatTime(e.approved_at ?? e.created_at)}</div>
-                    {e.sentences.map((s, i) => (
-                      <p key={i}>
-                        <span className="hint">{s.section}: </span>
-                        {s.text}
-                      </p>
-                    ))}
-                  </article>
-                ))
+                <>
+                  {c.recent_entries.slice(0, 2).map((e) => (
+                    <RecentEntry key={e.id} e={e} />
+                  ))}
+                  {c.recent_entries.length > 2 && (
+                    <details>
+                      <summary>Show {c.recent_entries.length - 2} older entries</summary>
+                      {c.recent_entries.slice(2).map((e) => (
+                        <RecentEntry key={e.id} e={e} />
+                      ))}
+                    </details>
+                  )}
+                </>
               )}
             </section>
 

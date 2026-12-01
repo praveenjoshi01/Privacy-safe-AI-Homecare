@@ -167,12 +167,48 @@ def test_every_error_has_the_same_shape(client):
     assert client.get("/entries/nope", headers=ana).json()["error"] == "NotFound"
 
 
-def test_audio_is_not_written_to_disk(client, tmp_path, monkeypatch):
+@pytest.mark.parametrize(
+    "name, kind",
+    [("note.webm", "audio/webm"), ("note.mp4", "audio/mp4"), ("note.wav", "audio/wav"), ("a.ogg", "")],
+)
+def test_audio_is_not_written_to_disk(client, tmp_path, monkeypatch, name, kind):
+    """Recorded blobs and chosen files take the same upload path; neither leaves a file."""
+    import tempfile
+
     monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
     ana = _login(client, "ana")
-    client.post(
+    reply = client.post(
         "/visits/v-01/dictation/audio",
         headers=ana,
-        files={"audio": ("note.webm", b"bytes", "audio/webm")},
+        files={"audio": (name, b"bytes", kind)} if kind else {"audio": (name, b"bytes")},
     )
-    assert list(tmp_path.iterdir()) == []
+    assert reply.status_code == 201
+    assert list(tmp_path.rglob("*")) == []
+
+
+def test_a_large_upload_stays_in_memory(client, monkeypatch):
+    """Starlette moves uploads over 1 MB to a temporary file unless told otherwise."""
+    import tempfile
+
+    def no_disk(self, *args, **kwargs):
+        raise AssertionError("the upload was moved to disk")
+
+    monkeypatch.setattr(tempfile.SpooledTemporaryFile, "rollover", no_disk)
+    ana = _login(client, "ana")
+    reply = client.post(
+        "/visits/v-01/dictation/audio",
+        headers=ana,
+        files={"audio": ("long.webm", b"x" * (3 * 1024 * 1024), "audio/webm")},
+    )
+    assert reply.status_code == 201
+
+
+def test_a_huge_upload_is_refused(client):
+    ana = _login(client, "ana")
+    reply = client.post(
+        "/visits/v-01/dictation/audio",
+        headers={**ana, "Content-Length": str(60 * 1024 * 1024)},
+        files={"audio": ("long.webm", b"x", "audio/webm")},
+    )
+    assert reply.status_code == 422

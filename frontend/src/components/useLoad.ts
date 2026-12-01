@@ -9,7 +9,6 @@ export type Loaded<T> =
 export function useLoad<T>(load: () => Promise<T>, key: string) {
   const [result, setResult] = useState<Loaded<T>>({ state: 'loading' })
   const [nonce, setNonce] = useState(0)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const run = useCallback(load, [key])
 
   useEffect(() => {

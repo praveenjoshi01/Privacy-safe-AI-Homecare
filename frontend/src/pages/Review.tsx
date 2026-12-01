@@ -3,6 +3,7 @@ import { Link, useLocation, useParams } from 'react-router'
 import * as api from '../api/client'
 import type { EntryView, Rejected, Sentence, SourceView } from '../api/client'
 import { useAuth } from '../auth'
+import { explain } from '../errors'
 import { ErrorLine, Waiting } from '../components/Status'
 import { useLoad } from '../components/useLoad'
 import { KIND_LABEL, clientName, formatTime } from '../format'
@@ -54,7 +55,7 @@ export default function Review() {
       setEditing(null)
       setConfirm(null)
     } catch (e) {
-      setError((e as Error).message)
+      setError(explain(e))
     } finally {
       setBusy(false)
     }

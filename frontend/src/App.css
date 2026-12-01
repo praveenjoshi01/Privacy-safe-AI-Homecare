@@ -72,3 +72,7 @@ fieldset.line { border: 1px solid var(--line); border-radius: 8px; display: flex
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--line); }
+fieldset.plain { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+label.file input { font-size: 0.9rem; }
+h2.group { margin-top: 1.5rem; }
+h2.group.inline { display: inline; }

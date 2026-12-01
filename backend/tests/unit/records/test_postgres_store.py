@@ -168,6 +168,8 @@ def test_entries_are_listed_newest_first_by_approval_or_creation_time(store):
 
 
 def test_handovers_are_saved_replaced_and_found_by_client(store):
+    store.save_entry(a_draft("e-1"))
+    store.save_entry(approved(a_draft("e-1")))
     first = Handover("h-1", "c-01", NOW, ("e-1",), ("a",), ("b",), ("c",))
     later = Handover("h-2", "c-01", NOW + timedelta(days=1), (), (), (), ())
     assert store.latest_handover("c-01") is None
@@ -348,3 +350,109 @@ def test_synthetic_clients_load_as_valid_fhir_and_read_back_unchanged():
         + len(seed.tasks)
         + 2 * len(seed.entries)  # a Composition and a Provenance each
     )
+
+
+# --- handover rules in the database (Wave 3) ----------------------------------
+
+
+def a_handover(handover_id="h-1", entry_ids=("e-1",), **changes) -> Handover:
+    return replace(
+        Handover(handover_id, "c-01", NOW, entry_ids, ("neu",), ("offen",), ("achten",)),
+        **changes,
+    )
+
+
+def test_a_handover_cannot_list_a_draft_or_discarded_entry(pg):
+    pg.save_entry(a_draft("e-draft"))
+    pg.save_entry(replace(a_draft("e-discarded"), status=EntryStatus.DISCARDED))
+    for entry_id in ("e-draft", "e-discarded"):
+        with pytest.raises(InvalidState):
+            pg.save_handover(a_handover(entry_ids=(entry_id,)))
+    with pytest.raises(InvalidState):  # an entry that does not exist is not an approved one
+        pg.save_handover(a_handover(entry_ids=("e-unknown",)))
+    assert pg.latest_handover("c-01") is None
+
+
+def test_a_handover_cannot_list_another_clients_entry(pg):
+    pg.save_entry(a_draft("e-other", client_id="c-02", visit_id="v-02"))
+    pg.save_entry(approved(a_draft("e-other", client_id="c-02", visit_id="v-02")))
+    with pytest.raises(InvalidState):
+        pg.save_handover(a_handover(entry_ids=("e-other",)))
+
+
+def test_raw_sql_cannot_put_an_unapproved_entry_into_a_handover(pg):
+    import psycopg
+    from psycopg.types.json import Jsonb
+
+    pg.save_entry(a_draft("e-draft"))
+    resource = fhir.handover_to_fhir(a_handover(entry_ids=("e-draft",)))
+    with psycopg.connect(TEST_DSN) as conn:
+        conn.execute(
+            "insert into handover (id, patient_id, created_at, resource)"
+            " values ('h-1', 'c-01', %s, %s)",
+            (NOW, Jsonb(resource)),
+        )
+        with pytest.raises(psycopg.Error) as raised:
+            conn.execute(
+                "insert into handover_entry (handover_id, position, entry_id)"
+                " values ('h-1', 0, 'e-draft')"
+            )
+        assert raised.value.sqlstate == "HC005"
+
+
+def test_raw_sql_cannot_hide_an_entry_in_the_json_without_a_link(pg):
+    import psycopg
+    from psycopg.types.json import Jsonb
+
+    pg.save_entry(a_draft("e-draft"))
+    resource = fhir.handover_to_fhir(a_handover(entry_ids=("e-draft",)))
+    with psycopg.connect(TEST_DSN) as conn:
+        conn.execute(
+            "insert into handover (id, patient_id, created_at, resource)"
+            " values ('h-1', 'c-01', %s, %s)",
+            (NOW, Jsonb(resource)),
+        )
+        with pytest.raises(psycopg.Error) as raised:
+            conn.commit()  # the deferred check runs here
+        assert raised.value.sqlstate == "HC006"
+
+
+def test_an_acknowledged_handover_cannot_change_in_raw_sql(pg):
+    import psycopg
+
+    pg.save_entry(a_draft("e-1"))
+    pg.save_entry(approved(a_draft("e-1")))
+    pg.save_handover(a_handover())
+    pg.save_handover(a_handover(acknowledged_by="n-02", acknowledged_at=NOW))
+    for statement in (
+        "update handover set created_at = now() where id = 'h-1'",
+        "update handover set acknowledged_by = null, acknowledged_at = null where id = 'h-1'",
+        "update handover set resource = resource || '{\"title\": \"x\"}'::jsonb where id = 'h-1'",
+        "delete from handover where id = 'h-1'",
+        "update handover_entry set position = 5 where handover_id = 'h-1'",
+        "delete from handover_entry where handover_id = 'h-1'",
+    ):
+        with psycopg.connect(TEST_DSN) as conn:
+            with pytest.raises(psycopg.Error) as raised:
+                conn.execute(statement)
+            assert raised.value.sqlstate == "HC004", statement
+    assert pg.get_handover("h-1").acknowledged_by == "n-02"
+
+
+def test_acknowledging_is_the_only_update_and_it_happens_once(pg):
+    pg.save_entry(a_draft("e-1"))
+    pg.save_entry(approved(a_draft("e-1")))
+    pg.save_handover(a_handover())
+    with pytest.raises(InvalidState):  # changing the text is not an acknowledgement
+        pg.save_handover(a_handover(changes=("anders",), acknowledged_by="n-02", acknowledged_at=NOW))
+    with pytest.raises(InvalidState):  # nor is changing the entries
+        pg.save_handover(a_handover(entry_ids=(), acknowledged_by="n-02", acknowledged_at=NOW))
+    with pytest.raises(InvalidState):  # nor an update that acknowledges nothing
+        pg.save_handover(a_handover(changes=("anders",)))
+    acknowledged = a_handover(acknowledged_by="n-02", acknowledged_at=NOW)
+    pg.save_handover(acknowledged)
+    assert pg.get_handover("h-1") == acknowledged
+    with pytest.raises(InvalidState):
+        pg.save_handover(replace(acknowledged, acknowledged_by="n-01"))
+    with pytest.raises(InvalidState):
+        pg.save_handover(a_handover(acknowledged_by="n-01", acknowledged_at=NOW))

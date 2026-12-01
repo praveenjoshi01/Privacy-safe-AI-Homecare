@@ -40,6 +40,8 @@ SYSTEM_LOGIN = f"{BASE}/login-name"
 SYSTEM_ROLE = f"{BASE}/CodeSystem/role"
 SYSTEM_DOC_TYPE = f"{BASE}/CodeSystem/document-type"
 SYSTEM_DICTATION = f"{BASE}/dictation"
+SYSTEM_FINDING = f"{BASE}/finding"  # findings live in the partner files, not on this server
+SYSTEM_PARTICIPANT = "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
 SYSTEM_LANG = "urn:ietf:bcp:47"
 ACT_CODE = "http://terminology.hl7.org/CodeSystem/v3-ActCode"
 XHTML = "http://www.w3.org/1999/xhtml"
@@ -292,14 +294,14 @@ def entry_to_fhir(entry: Entry) -> tuple[dict[str, Any], dict[str, Any]]:
 def _provenance(entry: Entry) -> dict[str, Any]:
     agent: list[dict[str, Any]] = [
         {
-            "type": {"coding": [{"system": SYSTEM_DOC_TYPE, "code": "author"}]},
+            "type": {"coding": [{"system": SYSTEM_PARTICIPANT, "code": "author"}]},
             "who": _ref("Practitioner", entry.author_id),
         }
     ]
     if entry.model:
         agent.append(
             {
-                "type": {"coding": [{"system": SYSTEM_DOC_TYPE, "code": "language-model"}]},
+                "type": {"coding": [{"system": SYSTEM_PARTICIPANT, "code": "assembler"}]},
                 "who": {"display": entry.model},
             }
         )
@@ -326,14 +328,20 @@ def _provenance(entry: Entry) -> dict[str, Any]:
 
 
 def _source_to_ref(source: SourceRef) -> dict[str, Any]:
+    # No resource exists on this server for a dictation or a finding, so these
+    # are references by identifier. The rest are resources we store.
     if source.kind is SourceKind.DICTATION:
         return {"identifier": {"system": SYSTEM_DICTATION, "value": source.id}}
+    if source.kind is SourceKind.FINDING:
+        return {"identifier": {"system": SYSTEM_FINDING, "value": source.id}}
     return _ref(SOURCE_TO_RESOURCE[source.kind], source.id)
 
 
 def _source_from_ref(reference: dict[str, Any]) -> SourceRef:
     if "identifier" in reference:
-        return SourceRef(SourceKind.DICTATION, reference["identifier"]["value"])
+        identifier = reference["identifier"]
+        kind = SourceKind.FINDING if identifier["system"] == SYSTEM_FINDING else SourceKind.DICTATION
+        return SourceRef(kind, identifier["value"])
     resource_type, _, resource_id = reference["reference"].partition("/")
     return SourceRef(RESOURCE_TO_SOURCE[resource_type], resource_id)
 

@@ -164,10 +164,24 @@ def test_sentence_sources_are_recorded_in_the_provenance():
     provenance = fhir.entry_to_fhir(an_entry())[1]
     whats = [e["what"] for e in provenance["entity"]]
     assert whats[0] == {"identifier": {"system": fhir.SYSTEM_DICTATION, "value": "d-1"}}
-    assert {"reference": "Observation/f-1"} in whats
+    # findings are not stored on this server, so they are cited by identifier
+    assert {"identifier": {"system": fhir.SYSTEM_FINDING, "value": "f-1"}} in whats
     assert {"reference": "Composition/e-0"} in whats
     assert {"reference": "Task/t-1"} in whats
     assert provenance["target"] == [{"reference": "Composition/e-test"}]
+    participant_codes = {a["type"]["coding"][0]["system"] for a in provenance["agent"]}
+    assert participant_codes == {fhir.SYSTEM_PARTICIPANT}
+
+
+def test_an_entry_stored_before_wave_3_still_reads_back():
+    """Old rows cited a finding as `Observation/<id>`; they must stay readable."""
+    entry = an_entry()
+    composition, provenance = (through_json(r) for r in fhir.entry_to_fhir(entry))
+    for entity in provenance["entity"]:
+        what = entity["what"]
+        if what.get("identifier", {}).get("system") == fhir.SYSTEM_FINDING:
+            entity["what"] = {"reference": f"Observation/{what['identifier']['value']}"}
+    assert fhir.entry_from_fhir(composition, provenance) == entry
 
 
 def test_a_datetime_without_timezone_is_refused():

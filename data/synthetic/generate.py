@@ -97,7 +97,15 @@ def at(day: date, hour: int, minute: int = 0) -> datetime:
     return datetime(day.year, day.month, day.day, hour, minute, tzinfo=CET)
 
 
-def make_findings(cid: str, has_wound: bool, has_sensor: bool) -> list[dict]:
+# The demo story. These clients are built so that a nurse who adds one entry and
+# opens the handover sees something under "changes" (the new entry), "open items"
+# (open tasks) and "watch" (a sentence resting on an unreviewed finding):
+#   c-01 Hofer: new findings since the last visit, one reviewed and one unreviewed
+#   c-05 Pichler, c-09 Egger: an unreviewed finding cited in the second-to-last entry
+SHOWCASE = {1, 5, 9}
+
+
+def make_findings(cid: str, has_wound: bool, has_sensor: bool, showcase: bool) -> list[dict]:
     found: list[dict] = []
     n = 0
 
@@ -120,14 +128,15 @@ def make_findings(cid: str, has_wound: bool, has_sensor: bool) -> list[dict]:
         })
 
     if has_sensor:
-        add("sensor", date(2026, 11, 22), {"measure": "night_time_activity",
+        reviewed = rng.random() < 0.6
+        add("sensor", date(2026, 11, 27 if showcase else 22), {"measure": "night_time_activity",
             "change_percent": rng.choice([20, 35, 40, 55]), "direction": "up"},
-            rng.choice(["medium", "high"]), rng.random() < 0.6, "s")
+            rng.choice(["medium", "high"]), reviewed and not showcase, "s")
         add("sensor", date(2026, 12, 1), rng.choice([
             {"measure": "night_time_activity", "change_percent": rng.choice([30, 45]), "direction": "up"},
             {"measure": "bathroom_visits_per_night", "value": rng.choice([3, 4, 5]), "previous_value": 2},
             {"measure": "walking_speed_m_per_s", "value": 0.6, "previous_value": 0.8},
-        ]), rng.choice(["low", "medium"]), rng.random() < 0.4, "s")
+        ]), rng.choice(["low", "medium"]), rng.random() < 0.4 and not showcase, "s")
     if has_wound:
         loc = rng.choice(list(LOCATIONS))
         area = round(rng.uniform(3.0, 7.0), 1)
@@ -136,7 +145,7 @@ def make_findings(cid: str, has_wound: bool, has_sensor: bool) -> list[dict]:
         add("wound", date(2026, 12, 1), {"location": loc, "measure": "area_cm2",
             "value": round(area - 0.6, 1), "previous_value": area,
             "note": rng.choice(["wound edge clean", "slight redness", "less exudate"])},
-            rng.choice(["medium", "high"]), rng.random() < 0.5, "w")
+            rng.choice(["medium", "high"]), rng.random() < 0.5 or showcase, "w")
     return found
 
 
@@ -160,7 +169,7 @@ def main() -> None:
         cid = f"{index:02d}"
         clients.append({"id": f"c-{cid}", "given_name": given, "family_name": family,
                         "birth_date": born})
-        client_findings = make_findings(cid, wound, sensor)
+        client_findings = make_findings(cid, wound, sensor, index in SHOWCASE)
         findings += client_findings
 
         open_task_ids = []
@@ -173,6 +182,8 @@ def main() -> None:
 
         # four to six earlier visits, ending the day before the open visit
         days = sorted(rng.sample(range(16, 31), rng.randint(4, 6)))
+        if index in SHOWCASE:  # the unreviewed finding (ends 11-27) is cited on 11-28
+            days = sorted(rng.sample(range(16, 27), 2)) + [28, 30]
         previous_entry = None
         cited_findings: set[str] = set()
         for k, day_of_month in enumerate(days, start=1):

@@ -502,3 +502,34 @@ def test_the_audit_log_resets_from_an_older_shape_too():
             "select count(*) from information_schema.columns where table_name = 'audit_event'"
             " and column_name = 'legacy' and table_schema = current_schema()"
         ).fetchone()[0] == 0
+
+
+# --- the client's gender (D5) -----------------------------------------------------
+
+
+def test_the_clients_gender_is_stored_read_back_and_valid_fhir():
+    import psycopg
+
+    from app.domain.models import Gender
+
+    store = postgres_fhir_r4.build({"seed": "data/synthetic", "dsn": TEST_DSN, "reset": True})
+    assert store.get_client("c-01").gender is Gender.FEMALE
+    assert store.get_client("c-02").gender is Gender.MALE
+    with psycopg.connect(TEST_DSN) as conn:
+        rows = conn.execute("select id, resource from patient order by id").fetchall()
+    assert {r[1]["gender"] for r in rows} == {"female", "male"}
+    for _, resource in rows:
+        fhir.validate(resource)
+
+
+def test_a_client_stored_before_gender_existed_reads_back_as_unknown():
+    import psycopg
+
+    from app.domain.models import Gender
+
+    store = postgres_fhir_r4.build({"seed": "data/scenario", "dsn": TEST_DSN, "reset": True})
+    with psycopg.connect(TEST_DSN) as conn:
+        conn.execute("update patient set resource = resource - 'gender' where id = 'c-01'")
+    old = store.get_client("c-01")
+    assert old.gender is Gender.UNKNOWN
+    assert old.given_name  # the rest is unharmed

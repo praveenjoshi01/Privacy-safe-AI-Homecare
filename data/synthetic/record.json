@@ -35,61 +35,71 @@
       "id": "c-01",
       "given_name": "Gertrude",
       "family_name": "Hofer",
-      "birth_date": "1938-02-11"
+      "birth_date": "1938-02-11",
+      "gender": "female"
     },
     {
       "id": "c-02",
       "given_name": "Josef",
       "family_name": "Brandl",
-      "birth_date": "1942-06-30"
+      "birth_date": "1942-06-30",
+      "gender": "male"
     },
     {
       "id": "c-03",
       "given_name": "Elfriede",
       "family_name": "Kainz",
-      "birth_date": "1936-11-05"
+      "birth_date": "1936-11-05",
+      "gender": "female"
     },
     {
       "id": "c-04",
       "given_name": "Walter",
       "family_name": "Leitner",
-      "birth_date": "1940-04-19"
+      "birth_date": "1940-04-19",
+      "gender": "male"
     },
     {
       "id": "c-05",
       "given_name": "Margarete",
       "family_name": "Pichler",
-      "birth_date": "1945-09-23"
+      "birth_date": "1945-09-23",
+      "gender": "female"
     },
     {
       "id": "c-06",
       "given_name": "Anton",
       "family_name": "Moser",
-      "birth_date": "1937-01-08"
+      "birth_date": "1937-01-08",
+      "gender": "male"
     },
     {
       "id": "c-07",
       "given_name": "Herta",
       "family_name": "Wallner",
-      "birth_date": "1943-12-02"
+      "birth_date": "1943-12-02",
+      "gender": "female"
     },
     {
       "id": "c-08",
       "given_name": "Karl",
       "family_name": "Aigner",
-      "birth_date": "1939-07-17"
+      "birth_date": "1939-07-17",
+      "gender": "male"
     },
     {
       "id": "c-09",
       "given_name": "Rosa",
       "family_name": "Egger",
-      "birth_date": "1941-03-29"
+      "birth_date": "1941-03-29",
+      "gender": "female"
     },
     {
       "id": "c-10",
       "given_name": "Friedrich",
       "family_name": "Holzer",
-      "birth_date": "1944-10-14"
+      "birth_date": "1944-10-14",
+      "gender": "male"
     }
   ],
   "visits": [

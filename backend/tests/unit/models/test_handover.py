@@ -114,3 +114,19 @@ def test_a_model_item_that_repeats_a_preliminary_line_is_dropped(store):
         "watch_items": ["Die Aktivität stieg um 40 Prozent (vorläufig)."],
     })
     assert len(build(store, model).watch_items) == 1
+
+
+def test_a_nurse_can_acknowledge_once(store):
+    from app.adapters.audit.fake import FakeAuditLog
+    from app.core.handover import acknowledge
+    from app.domain.errors import InvalidState, NotAllowed
+
+    model = ScriptedModel({"changes": [], "open_items": [], "watch_items": []})
+    handover = build(store, model)
+    nurse = store.get_user("n-02")
+    done = acknowledge(store, FakeAuditLog(), handover.id, nurse, NOW)
+    assert done.acknowledged_by == "n-02"
+    with pytest.raises(InvalidState):
+        acknowledge(store, FakeAuditLog(), handover.id, nurse, NOW)
+    with pytest.raises(NotAllowed):
+        acknowledge(store, FakeAuditLog(), handover.id, store.get_user("r-01"), NOW)

@@ -173,3 +173,17 @@ def _same(a: str, b: str) -> bool:
     return bool(words_a and words_b) and len(words_a & words_b) / min(
         len(words_a), len(words_b)
     ) >= 0.75
+
+
+def acknowledge(
+    store: RecordStore, audit: AuditLog, handover_id: str, user: User, now: datetime
+) -> Handover:
+    if user.role is not Role.NURSE:
+        raise NotAllowed("only a nurse can acknowledge a handover")
+    handover = store.get_handover(handover_id)
+    if handover.acknowledged_by is not None:
+        raise InvalidState("handover is already acknowledged")
+    acknowledged = replace(handover, acknowledged_by=user.id, acknowledged_at=now)
+    store.save_handover(acknowledged)
+    audit.record(AuditRecord(user.id, "acknowledge", f"handover:{handover.id}", now))
+    return acknowledged

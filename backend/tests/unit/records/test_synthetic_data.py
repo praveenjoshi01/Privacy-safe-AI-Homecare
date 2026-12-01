@@ -1,0 +1,91 @@
+"""The synthetic data set is complete and consistent with itself."""
+
+from __future__ import annotations
+
+import re
+from datetime import date
+
+import pytest
+
+from app.adapters.common import REPO_DIR
+from app.adapters.findings import fixtures
+from app.domain.models import EntryStatus, FindingType, ReviewStatus, SourceKind
+from app.domain.seed import load_seed
+
+FHIR_ID = re.compile(r"^[A-Za-z0-9.-]{1,64}$")
+
+
+@pytest.fixture(scope="module")
+def seed():
+    return load_seed(REPO_DIR / "data" / "synthetic")
+
+
+def test_has_ten_clients_and_the_four_users(seed):
+    assert len(seed.clients) == 10
+    assert {"ana", "maria", "ruth", "admin"} <= {u.name for u in seed.users}
+
+
+def test_every_client_has_a_history_and_an_open_visit(seed):
+    for client in seed.clients:
+        visits = [v for v in seed.visits if v.client_id == client.id]
+        assert sum(v.ended_at is not None for v in visits) >= 4
+        assert sum(v.ended_at is None for v in visits) == 1
+        assert any(e.client_id == client.id for e in seed.entries)
+    assert {e.status for e in seed.entries} == {EntryStatus.APPROVED}
+
+
+def test_all_ids_are_fhir_ids(seed):
+    everything = [*seed.users, *seed.clients, *seed.visits, *seed.tasks, *seed.entries]
+    everything += list(seed.findings)
+    assert all(FHIR_ID.match(item.id) for item in everything)
+
+
+def test_every_cited_source_exists(seed):
+    findings = {f.id for f in seed.findings}
+    tasks = {t.id for t in seed.tasks}
+    entries = {e.id: e for e in seed.entries}
+    for entry in seed.entries:
+        assert entry.dictation_id and entry.transcript
+        for sentence in entry.sentences:
+            assert sentence.sources
+            for ref in sentence.sources:
+                if ref.kind is SourceKind.DICTATION:
+                    assert ref.id == entry.dictation_id
+                elif ref.kind is SourceKind.FINDING:
+                    assert ref.id in findings
+                elif ref.kind is SourceKind.TASK:
+                    assert ref.id in tasks
+                elif ref.kind is SourceKind.ENTRY:
+                    assert entries[ref.id].client_id == entry.client_id
+                    assert entries[ref.id].approved_at < entry.created_at
+
+
+def test_unreviewed_findings_are_marked_preliminary_in_entries(seed):
+    unreviewed = {f.id for f in seed.findings if not f.reviewed}
+    marked = 0
+    for entry in seed.entries:
+        for sentence in entry.sentences:
+            cites_unreviewed = any(
+                r.kind is SourceKind.FINDING and r.id in unreviewed for r in sentence.sources
+            )
+            assert sentence.preliminary == cites_unreviewed
+            marked += cites_unreviewed
+    assert marked > 0
+
+
+def test_findings_mix_types_and_review_states(seed):
+    assert {f.type for f in seed.findings} == {FindingType.SENSOR, FindingType.WOUND}
+    assert {f.review.status for f in seed.findings} == set(ReviewStatus)
+    assert all(f.client_id in {c.id for c in seed.clients} for f in seed.findings)
+    assert all(not f.reviewed or (f.review.by and f.review.on) for f in seed.findings)
+
+
+def test_the_fixture_source_serves_the_data_set():
+    source = fixtures.build({"seed": "data/synthetic"})
+    expected = load_seed(REPO_DIR / "data" / "synthetic").findings
+    got = [f for c in ("c-01", "c-02", "c-03", "c-04", "c-05", "c-06", "c-07", "c-08",
+                       "c-09", "c-10") for f in source.findings_for(c)]
+    assert sorted(f.id for f in got) == sorted(f.id for f in expected)
+    late = source.findings_for("c-01", since=date(2026, 11, 28))
+    assert all(f.period.end >= date(2026, 11, 28) for f in late)
+    assert source.findings_for("c-nobody") == []

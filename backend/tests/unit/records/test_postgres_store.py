@@ -1,0 +1,295 @@
+"""The Postgres FHIR R4 store, against a real database.
+
+These tests need Postgres. They use TEST_DATABASE_URL (default: the local
+`homecare_test` database) and wipe it. When the database cannot be reached
+they are skipped with a reason, never silently passed.
+"""
+
+from __future__ import annotations
+
+import os
+from dataclasses import replace
+from datetime import UTC, datetime, timedelta
+
+import pytest
+
+from app.adapters.common import REPO_DIR
+from app.adapters.records import fhir_r4 as fhir
+from app.adapters.records import fake, postgres_fhir_r4
+from app.domain.errors import ApprovalRequired, InvalidState, NotFound
+from app.domain.models import (
+    Entry,
+    EntryStatus,
+    Handover,
+    Sentence,
+    SourceKind,
+    SourceRef,
+)
+from app.domain.seed import load_seed
+
+TEST_DSN = os.environ.get("TEST_DATABASE_URL", "postgresql://localhost:5432/homecare_test")
+NOW = datetime(2026, 12, 2, 9, 0, tzinfo=UTC)
+
+
+def _reachable() -> str | None:
+    try:
+        import psycopg
+
+        psycopg.connect(TEST_DSN, connect_timeout=2).close()
+    except Exception as exc:  # noqa: BLE001
+        return f"Postgres not reachable at the test database: {type(exc).__name__}"
+    return None
+
+
+pytestmark = pytest.mark.skipif(_reachable() is not None, reason=_reachable() or "")
+
+
+@pytest.fixture(params=["fake", "postgres"])
+def store(request):
+    """The same scenario data behind each adapter."""
+    options = {"seed": "data/scenario"}
+    if request.param == "fake":
+        return fake.build(options)
+    return postgres_fhir_r4.build({**options, "dsn": TEST_DSN, "reset": True})
+
+
+@pytest.fixture
+def pg():
+    return postgres_fhir_r4.build({"seed": "data/scenario", "dsn": TEST_DSN, "reset": True})
+
+
+def a_draft(entry_id="e-1", **changes) -> Entry:
+    entry = Entry(
+        id=entry_id,
+        visit_id="v-01",
+        client_id="c-01",
+        author_id="n-01",
+        status=EntryStatus.DRAFT,
+        sentences=(
+            Sentence("Allgemeinzustand", "Müde.", (SourceRef(SourceKind.DICTATION, "d-1"),)),
+        ),
+        created_at=NOW,
+        dictation_id="d-1",
+        transcript="Obosită.",
+        transcript_language="ro",
+    )
+    return replace(entry, **changes)
+
+
+def approved(entry: Entry, at: datetime = NOW) -> Entry:
+    return replace(entry, status=EntryStatus.APPROVED, approved_by="n-01", approved_at=at)
+
+
+# --- behaviour every adapter shares (same tests on the fake and Postgres) ---
+
+
+def test_lookups_return_the_seed_data(store):
+    assert store.get_client("c-01").family_name == "Musterfrau"
+    assert store.find_user_by_name("ana").id == "n-01"
+    assert store.find_user_by_name("nobody") is None
+    assert store.get_user("r-01").role.value == "reviewer"
+    assert [v.id for v in store.list_visits("n-01")] == ["v-01", "v-02"]
+    assert [v.id for v in store.list_visits_for_client("c-01")] == ["v-01", "v-03"]
+    assert [t.id for t in store.list_open_tasks("c-01")] == ["t-01"]
+    assert store.get_task("t-02").client_id == "c-02"
+
+
+@pytest.mark.parametrize(
+    "lookup", ["get_user", "get_client", "get_visit", "get_task", "get_entry", "get_handover"]
+)
+def test_unknown_ids_raise_not_found(store, lookup):
+    with pytest.raises(NotFound):
+        getattr(store, lookup)("x-unknown")
+
+
+def test_a_draft_is_saved_changed_and_read_back(store):
+    draft = a_draft()
+    store.save_entry(draft)
+    assert store.get_entry("e-1") == draft
+    edited = replace(draft, sentences=(*draft.sentences, Sentence("Offene Punkte", "Arzt.", ())))
+    store.save_entry(edited)
+    assert store.get_entry("e-1") == edited
+
+
+def test_rule_1_approval_needs_approver_and_time(store):
+    with pytest.raises(ApprovalRequired):
+        store.save_entry(replace(a_draft(), status=EntryStatus.APPROVED))
+    with pytest.raises(ApprovalRequired):
+        store.save_entry(replace(a_draft(), status=EntryStatus.APPROVED, approved_by="n-01"))
+    with pytest.raises(ApprovalRequired):
+        store.save_entry(replace(a_draft(), status=EntryStatus.APPROVED, approved_at=NOW))
+    with pytest.raises(NotFound):
+        store.get_entry("e-1")
+
+
+def test_rule_2_an_approved_or_discarded_entry_cannot_change(store):
+    store.save_entry(a_draft("e-1"))
+    store.save_entry(approved(a_draft("e-1")))
+    store.save_entry(replace(a_draft("e-2"), status=EntryStatus.DISCARDED))
+    for entry_id in ("e-1", "e-2"):
+        with pytest.raises(InvalidState):
+            store.save_entry(replace(a_draft(entry_id), transcript="geändert"))
+        with pytest.raises(InvalidState):
+            store.save_entry(approved(a_draft(entry_id)))
+    assert store.get_entry("e-1").transcript == "Obosită."
+
+
+def test_rule_3_a_draft_or_discarded_entry_cannot_carry_an_approver(store):
+    with pytest.raises(InvalidState):
+        store.save_entry(replace(a_draft(), approved_by="n-01", approved_at=NOW))
+    with pytest.raises(InvalidState):
+        store.save_entry(replace(a_draft(), approved_by="n-01"))
+    with pytest.raises(InvalidState):
+        store.save_entry(
+            replace(a_draft(), status=EntryStatus.DISCARDED, approved_by="n-01", approved_at=NOW)
+        )
+
+
+def test_entries_are_listed_newest_first_by_approval_or_creation_time(store):
+    store.save_entry(approved(a_draft("e-old", created_at=NOW), NOW))
+    store.save_entry(approved(a_draft("e-new", created_at=NOW), NOW + timedelta(hours=2)))
+    store.save_entry(a_draft("e-draft", created_at=NOW + timedelta(hours=1)))
+    assert [e.id for e in store.list_entries("c-01")] == ["e-new", "e-draft", "e-old"]
+    assert [e.id for e in store.list_entries("c-01", EntryStatus.APPROVED)] == ["e-new", "e-old"]
+    assert [e.id for e in store.list_entries("c-01", EntryStatus.DRAFT)] == ["e-draft"]
+    assert store.list_entries("c-02") == []
+    assert len(store.list_entries_for_visit("v-01")) == 3
+    assert store.list_entries_for_visit("v-02") == []
+
+
+def test_handovers_are_saved_replaced_and_found_by_client(store):
+    first = Handover("h-1", "c-01", NOW, ("e-1",), ("a",), ("b",), ("c",))
+    later = Handover("h-2", "c-01", NOW + timedelta(days=1), (), (), (), ())
+    assert store.latest_handover("c-01") is None
+    store.save_handover(first)
+    store.save_handover(later)
+    assert store.latest_handover("c-01") == later
+    acknowledged = replace(first, acknowledged_by="n-02", acknowledged_at=NOW)
+    store.save_handover(acknowledged)
+    assert store.get_handover("h-1") == acknowledged
+    assert store.latest_handover("c-02") is None
+
+
+# --- what only the database can promise ---------------------------------------
+
+
+def test_the_database_itself_refuses_an_approved_entry_without_an_approver(pg):
+    import psycopg
+
+    composition, provenance = fhir.entry_to_fhir(a_draft())
+    composition["status"] = "final"  # a direct write, around the store
+    with psycopg.connect(TEST_DSN) as conn:
+        conn.execute(
+            "insert into entry_provenance (entry_id, resource) values (%s, %s)",
+            ("e-1", psycopg.types.json.Jsonb(provenance)),
+        )
+        with pytest.raises(psycopg.errors.CheckViolation) as raised:
+            conn.execute(
+                "insert into entry (id, patient_id, encounter_id, author_id, status, created_at,"
+                " resource) values ('e-1', 'c-01', 'v-01', 'n-01', 'final', now(), %s)",
+                (psycopg.types.json.Jsonb(composition),),
+            )
+        assert raised.value.diag.constraint_name == "entry_approval_complete"
+
+
+def test_the_database_itself_freezes_an_approved_entry_and_forbids_deleting(pg):
+    import psycopg
+
+    pg.save_entry(a_draft())
+    pg.save_entry(approved(a_draft()))
+    with psycopg.connect(TEST_DSN) as conn:
+        with pytest.raises(psycopg.Error) as raised:
+            conn.execute("update entry set resource = resource || '{}'::jsonb where id = 'e-1'")
+        assert raised.value.sqlstate == "HC001"
+    with psycopg.connect(TEST_DSN) as conn:
+        with pytest.raises(psycopg.Error) as raised:
+            conn.execute("delete from entry where id = 'e-1'")
+        assert raised.value.sqlstate == "HC002"
+    with psycopg.connect(TEST_DSN) as conn:
+        with pytest.raises(psycopg.Error) as raised:
+            conn.execute("update entry_provenance set resource = resource where entry_id = 'e-1'")
+        assert raised.value.sqlstate == "HC001"
+    assert pg.get_entry("e-1").status is EntryStatus.APPROVED
+
+
+def test_the_database_refuses_columns_that_disagree_with_the_fhir_json(pg):
+    import psycopg
+
+    composition, provenance = fhir.entry_to_fhir(a_draft())
+    with psycopg.connect(TEST_DSN) as conn:
+        conn.execute(
+            "insert into entry_provenance (entry_id, resource) values (%s, %s)",
+            ("e-1", psycopg.types.json.Jsonb(provenance)),
+        )
+        with pytest.raises(psycopg.errors.CheckViolation) as raised:
+            conn.execute(
+                "insert into entry (id, patient_id, encounter_id, author_id, status, created_at,"
+                " approved_by, approved_at, resource) values ('e-1', 'c-01', 'v-01', 'n-01',"
+                " 'final', now(), 'n-01', now(), %s)",  # JSON still says preliminary
+                (psycopg.types.json.Jsonb(composition),),
+            )
+        assert raised.value.diag.constraint_name == "entry_resource_matches_columns"
+
+
+def test_a_failed_save_leaves_nothing_behind(pg):
+    with pytest.raises(NotFound):
+        pg.save_entry(a_draft(visit_id="v-unknown"))
+    with pytest.raises(ApprovalRequired):
+        pg.save_entry(replace(a_draft("e-3"), status=EntryStatus.APPROVED))
+    import psycopg
+
+    with psycopg.connect(TEST_DSN) as conn:
+        assert conn.execute("select count(*) from entry_provenance").fetchone()[0] == 0
+
+
+def test_data_survives_a_new_store_and_is_not_loaded_twice():
+    first = postgres_fhir_r4.build({"seed": "data/scenario", "dsn": TEST_DSN, "reset": True})
+    first.save_entry(a_draft())
+    second = postgres_fhir_r4.build({"seed": "data/scenario", "dsn": TEST_DSN})
+    assert second.get_entry("e-1") == a_draft()
+    assert len(second.list_visits("n-01")) == 2
+
+
+# --- M2: the synthetic clients load as valid FHIR R4 and read back unchanged ----
+
+
+def test_synthetic_clients_load_as_valid_fhir_and_read_back_unchanged():
+    import psycopg
+
+    seed = load_seed(REPO_DIR / "data" / "synthetic")
+    store = postgres_fhir_r4.build({"seed": "data/synthetic", "dsn": TEST_DSN, "reset": True})
+
+    assert [store.get_client(c.id) for c in seed.clients] == list(seed.clients)
+    assert [store.get_user(u.id) for u in seed.users] == list(seed.users)
+    assert [store.get_task(t.id) for t in seed.tasks] == list(seed.tasks)
+    for visit in seed.visits:
+        assert store.get_visit(visit.id) == visit
+    for entry in seed.entries:
+        assert store.get_entry(entry.id) == entry
+    for client in seed.clients:
+        expected = sorted(
+            (e for e in seed.entries if e.client_id == client.id),
+            key=lambda e: e.approved_at,
+            reverse=True,
+        )
+        assert store.list_entries(client.id) == expected
+        assert store.list_visits_for_client(client.id) == sorted(
+            (v for v in seed.visits if v.client_id == client.id), key=lambda v: v.started_at
+        )
+
+    checked = 0
+    with psycopg.connect(TEST_DSN) as conn:
+        for table in (
+            "patient", "practitioner", "practitioner_role", "encounter", "task",
+            "entry", "entry_provenance",
+        ):
+            for (resource,) in conn.execute(f"select resource from {table}"):  # noqa: S608
+                fhir.validate(resource)
+                checked += 1
+    assert checked == (
+        len(seed.clients)
+        + 2 * len(seed.users)  # a Practitioner and a PractitionerRole each
+        + len(seed.visits)
+        + len(seed.tasks)
+        + 2 * len(seed.entries)  # a Composition and a Provenance each
+    )

@@ -1,0 +1,47 @@
+{
+  "reply": {
+    "sentences": [
+      {
+        "section": "Allgemeinzustand",
+        "text": "Die Klientin hatte heute keine Schmerzen.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-83ef25197d"
+          }
+        ]
+      },
+      {
+        "section": "Allgemeinzustand",
+        "text": "Der Blutdruck betrug 150 mit 90, etwas höher als gestern.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-83ef25197d"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Die nächtliche Aktivität ist laut Sensor vorläufig um 40 Prozent gestiegen (2026-11-28 bis 2026-11-30).",
+        "sources": [
+          {
+            "kind": "finding",
+            "id": "f-001"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Die Wunde am linken Fersenbereich hatte eine Fläche von 4,2 cm², was eine Verkleinerung um 0,8 cm² gegenüber dem vorherigen Wert von 5,0 cm² bedeutet.",
+        "sources": [
+          {
+            "kind": "finding",
+            "id": "f-002"
+          }
+        ]
+      }
+    ]
+  },
+  "raw_text": "{\"sentences\": [\n  {\"section\": \"Allgemeinzustand\", \"text\": \"Die Klientin hatte heute keine Schmerzen.\", \"sources\": [{\"kind\": \"dictation\", \"id\": \"d-83ef25197d\"}]},\n  {\"section\": \"Allgemeinzustand\", \"text\": \"Der Blutdruck betrug 150 mit 90, etwas höher als gestern.\", \"sources\": [{\"kind\": \"dictation\", \"id\": \"d-83ef25197d\"}]},\n  {\"section\": \"Beobachtungen und Befunde\", \"text\": \"Die nächtliche Aktivität ist laut Sensor vorläufig um 40 Prozent gestiegen (2026-11-28 bis 2026-11-30).\", \"sources\": [{\"kind\": \"finding\", \"id\": \"f-001\"}]},\n  {\"section\": \"Beobachtungen und Befunde\", \"text\": \"Die Wunde am linken Fersenbereich hatte eine Fläche von 4,2 cm², was eine Verkleinerung um 0,8 cm² gegenüber dem vorherigen Wert von 5,0 cm² bedeutet.\", \"sources\": [{\"kind\": \"finding\", \"id\": \"f-002\"}]}\n]\n}"
+}

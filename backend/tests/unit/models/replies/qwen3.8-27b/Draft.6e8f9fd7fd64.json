@@ -1,0 +1,47 @@
+{
+  "reply": {
+    "sentences": [
+      {
+        "section": "Allgemeinzustand",
+        "text": "Der Klient ist heute Morgen im Badezimmer gestürzt, hat sich dabei aber nicht verletzt.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-c896458aea"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Das linke Knie tut weh.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-c896458aea"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Laut Sensor vorläufig stieg die nächtliche Aktivität im Zeitraum vom 28.11.2026 bis 30.11.2026 um 40 Prozent.",
+        "sources": [
+          {
+            "kind": "finding",
+            "id": "f-001"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Laut Dokumentation wurde die Wunde an der linken Ferse am 29.11.2026 kleiner, die Fläche betrug 4,2 cm², zuvor 5,0 cm², eine Differenz von 0,8 cm².",
+        "sources": [
+          {
+            "kind": "finding",
+            "id": "f-002"
+          }
+        ]
+      }
+    ]
+  },
+  "raw_text": "{\n  \"sentences\": [\n    {\n      \"section\": \"Allgemeinzustand\",\n      \"text\": \"Der Klient ist heute Morgen im Badezimmer gestürzt, hat sich dabei aber nicht verletzt.\",\n      \"sources\": [\n        {\n          \"kind\": \"dictation\",\n          \"id\": \"d-c896458aea\"\n        }\n      ]\n    },\n    {\n      \"section\": \"Beobachtungen und Befunde\",\n      \"text\": \"Das linke Knie tut weh.\",\n      \"sources\": [\n        {\n          \"kind\": \"dictation\",\n          \"id\": \"d-c896458aea\"\n        }\n      ]\n    },\n    {\n      \"section\": \"Beobachtungen und Befunde\",\n      \"text\": \"Laut Sensor vorläufig stieg die nächtliche Aktivität im Zeitraum vom 28.11.2026 bis 30.11.2026 um 40 Prozent.\",\n      \"sources\": [\n        {\n          \"kind\": \"finding\",\n          \"id\": \"f-001\"\n        }\n      ]\n    },\n    {\n      \"section\": \"Beobachtungen und Befunde\",\n      \"text\": \"Laut Dokumentation wurde die Wunde an der linken Ferse am 29.11.2026 kleiner, die Fläche betrug 4,2 cm², zuvor 5,0 cm², eine Differenz von 0,8 cm².\",\n      \"sources\": [\n        {\n          \"kind\": \"finding\",\n          \"id\": \"f-002\"\n        }\n      ]\n    }\n  ]\n}"
+}

@@ -72,22 +72,45 @@ BACK_TRANSLATION_SCHEMA: dict[str, Any] = {
     "properties": {"sentences": {"type": "array", "items": {"type": "string"}}},
 }
 
+LANGUAGE_NAMES = {
+    "de": "German", "ro": "Romanian", "sk": "Slovak", "hu": "Hungarian",
+    "bs": "Bosnian", "hr": "Croatian", "sr": "Serbian",
+}
+
 DRAFT_SYSTEM = """You write nursing documentation entries for mobile home care in Austria.
 
-Task: turn the nurse's dictation and the known findings into a short entry in German.
+Task: turn the nurse's dictation and the known findings into a short entry in German. The nurse will check it against what she said, so meaning must survive exactly.
 
-Rules:
-1. Write in German, in plain professional nursing language: short factual sentences in the past tense, one fact per sentence.
-2. Use only facts that appear in the context. Never add a diagnosis, a cause, advice or a measurement the context does not contain. If something is unclear or missing, leave it out.
-3. The dictation may be in another language. Translate its content faithfully into German. Do not copy the original language into the entry.
-4. Every sentence must cite the sources it rests on, using the exact `id` values from the context and the matching `kind`: "dictation" for the dictation, "finding" for an item in `findings`, "task" for an item in `open_tasks`, "entry" for an item in `recent_entries`. Never invent an id.
-5. A finding with "reviewed": false has not been checked by a person. You may mention it, but word it as preliminary (for example "laut Sensor vorläufig ..."), and still cite it.
-6. `section` must be copied exactly from the list `sections`. Put each sentence in the section that fits.
-7. Names appear as placeholders such as [[PERSON_1]]. Copy a placeholder exactly as written, with both pairs of square brackets. Never write a real name and never make up a placeholder.
-8. Do not write greetings, headings or explanations. Return only the JSON object."""
+Faithfulness (most important):
+1. Use only facts that appear in the context. Never add a diagnosis, cause, advice, judgement or measurement that is not there. If something is missing or unclear, leave it out.
+2. The dictation may be in another language. Translate each dictated sentence literally into German first, then write the entry sentence. Do not smooth, soften or summarise.
+3. Negation must survive. "nu a mâncat", "nem volt láza", "nije ozlijedio" are negative: write "hat nicht gegessen", "hatte kein Fieber", "hat sich nicht verletzt". Words like "prost / schlecht / rosszul / zle" mean bad, not good.
+4. Direction words must survive: better, worse, more, less, bigger, smaller, up, down, increased, decreased. If the dictation says a wound looks worse, the entry says it looks worse.
+5. Copy numbers and units exactly as dictated or given (4,2 cm², 130/80 mmHg, 2 Liter). Never round, convert or invent a number.
+6. Use everyday home-care words: kupaonica / kupatilo / fürdőszoba / baie / kúpeľňa = Badezimmer (never Waschküche), spavaća soba / hálószoba / dormitor = Schlafzimmer, kuhinja / konyha / bucătărie = Küche, pansament / obväz / kötés / zavoj = Verband. Who did or said what must survive: if the client said something, write "laut Klientin"; if the nurse did something, write it as done ("wurde gewechselt").
+7. A finding is given as structured data. State its value, the previous value if given, the direction and the period correctly. Use `derived.direction` ("smaller", "larger") and `derived.difference` when present; a wound area that went from 5,0 to 4,2 cm² became smaller, by 0,8 cm². For `direction` "up" or "down" say the measure rose or fell by `change_percent` percent in the period (give the dates).
+8. A finding with "reviewed": false has not been checked by a person. You may mention it, but word it as preliminary (for example "laut Sensor vorläufig ..."), and cite it.
 
-BACK_TRANSLATION_SYSTEM = """You translate German nursing documentation faithfully into the requested language.
-Return exactly one translated sentence for each input sentence, in the same order. Do not merge, split, add or drop sentences. Do not add comments. Copy placeholders such as [[PERSON_1]] exactly as written."""
+Completeness and conflicts:
+9. Every item of `dictation.sentences` must appear in the entry, in the order dictated, before any finding. Never drop a dictated sentence, and never let a finding replace what the nurse said. Dictated facts come first, findings and tasks after them.
+10. If the dictation and a finding disagree (for example the nurse says the wound is bigger, the finding says it got smaller), write both as separate sentences, each with its own source and wording ("laut Dokumentation" for a finding). Never decide which one is right.
+11. Add a finding only when it is about the client's current condition. Mention an open task only when the dictation touches it.
+
+Form:
+12. German, plain professional nursing language, short factual sentences in the past tense, one fact per sentence.
+13. Every sentence cites the sources it rests on, using the exact `id` values from the context and the matching `kind`: "dictation", "finding" (items of `findings`), "task" (items of `open_tasks`), "entry" (items of `recent_entries`). Never invent an id. A sentence about a finding cites that finding, not the dictation.
+14. `section` must be copied exactly from the list `sections`. Choose by each section's hint when given, otherwise by meaning.
+15. Names appear as placeholders such as [[PERSON_1]]. Copy a placeholder exactly as written, with both pairs of square brackets. Never write a real name and never invent a placeholder.
+16. No greetings, headings or explanations. Return only the JSON object.
+
+Example (invented ids). Dictation (Romanian): "Nu a mâncat la prânz. Rana arată mai rău." gives
+{"sentences": [
+ {"section": "Allgemeinzustand", "text": "Die Klientin hat mittags nicht gegessen.", "sources": [{"kind": "dictation", "id": "d-example"}]},
+ {"section": "Beobachtungen und Befunde", "text": "Die Wunde sieht schlechter aus.", "sources": [{"kind": "dictation", "id": "d-example"}]}]}"""
+
+BACK_TRANSLATION_SYSTEM = """You translate German nursing documentation into the requested language so that a nurse can check whether the German says what she meant.
+Translate literally and completely. Keep negation ("nicht", "kein"), direction words (besser, schlechter, mehr, weniger, gestiegen, gesunken), numbers, units and names exactly. Do not improve, explain or shorten.
+Return exactly one translated sentence for each input sentence, in the same order. Do not merge, split, add or drop sentences. Copy placeholders such as [[PERSON_1]] exactly as written."""
 
 def wrap_context(data: dict[str, Any]) -> str:
     return "<context>\n" + json.dumps(data, ensure_ascii=False, indent=2) + "\n</context>"
@@ -100,13 +123,20 @@ def context_to_data(context: Context, sections: list[str]) -> dict[str, Any]:
         "client": f"{context.client.given_name} {context.client.family_name}",
         "dictation": None
         if dictation is None
-        else {"id": dictation.id, "language": dictation.language, "text": dictation.text},
+        else {
+            "id": dictation.id,
+            "language": dictation.language,
+            "text": dictation.text,
+            # The same text cut into numbered sentences, so none can be skipped unnoticed.
+            "sentences": _split(dictation.text),
+        },
         "findings": [
             {
                 "id": f.id,
                 "type": f.type.value,
                 "period": {"start": f.period.start.isoformat(), "end": f.period.end.isoformat()},
                 "payload": f.payload,
+                "derived": _derived(f.payload),
                 "confidence": f.confidence.value,
                 "reviewed": f.reviewed,
             }
@@ -118,6 +148,22 @@ def context_to_data(context: Context, sections: list[str]) -> dict[str, Any]:
             for e in context.recent_entries
         ],
     }
+
+
+def _split(text: str) -> list[str]:
+    return [part.strip() for part in re.split(r"(?<=[.!?])\s+", text) if part.strip()]
+
+
+def _derived(payload: dict[str, Any]) -> dict[str, Any]:
+    """Spell out what a reader would otherwise have to compute: direction and size of a change."""
+    value, previous = payload.get("value"), payload.get("previous_value")
+    numbers = (int, float)
+    if isinstance(value, numbers) and isinstance(previous, numbers) and value != previous:
+        return {
+            "direction": "smaller" if value < previous else "larger",
+            "difference": round(abs(value - previous), 2),
+        }
+    return {}
 
 
 def draft_sentences(
@@ -151,7 +197,8 @@ def back_translate(
     if not sentences:
         return Translated((), None)
     data = {"target_language": language, "sentences": [s.text for s in sentences]}
-    prompt = f"Translate each sentence into the language '{language}'.\n" + masker.mask(
+    name = LANGUAGE_NAMES.get(language, language)
+    prompt = f"Translate each German sentence into {name} (code '{language}').\n" + masker.mask(
         wrap_context(data)
     )
     reply = model.generate(

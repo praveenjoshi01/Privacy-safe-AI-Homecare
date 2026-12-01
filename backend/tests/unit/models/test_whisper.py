@@ -22,9 +22,11 @@ def _tone(fmt: str, seconds: float = 1.0) -> bytes:
     return out.stdout
 
 
-@pytest.mark.parametrize("fmt", ["wav", "ogg", "webm", "mp4"])
+@pytest.mark.parametrize("fmt", ["wav", "ogg", "webm", "mp4", "mp4-index-at-end"])
 def test_decodes_browser_formats_and_keeps_nothing_on_disk(fmt):
-    data = _tone(fmt) if fmt != "mp4" else _fragmented_mp4()
+    data = {"mp4": _fragmented_mp4, "mp4-index-at-end": _indexed_at_end_mp4}.get(
+        fmt, lambda: _tone(fmt)
+    )()
     before = set(Path(tempfile.gettempdir()).glob("*.audio"))
     samples = decode(data)
     assert abs(samples.size - SAMPLE_RATE) < SAMPLE_RATE * 0.2
@@ -51,3 +53,15 @@ def test_empty_recording_is_a_speech_error():
     if adapter.available():
         with pytest.raises(SpeechError):
             adapter.transcribe(b"")
+
+
+def _indexed_at_end_mp4() -> bytes:
+    """What a plain mp4 muxer writes: the index (moov) comes last, so a pipe cannot read it."""
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "clip.mp4"
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=1",
+             "-c:a", "aac", str(path)],
+            check=True,
+        )
+        return path.read_bytes()

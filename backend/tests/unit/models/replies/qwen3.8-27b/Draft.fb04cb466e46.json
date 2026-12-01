@@ -1,0 +1,57 @@
+{
+  "reply": {
+    "sentences": [
+      {
+        "section": "Allgemeinzustand",
+        "text": "Die Klientin hat mittags nichts gegessen.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-7f878a7b72"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Der Blutdruck betrug 130/80 mmHg.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-7f878a7b72"
+          }
+        ]
+      },
+      {
+        "section": "Durchgeführte Maßnahmen",
+        "text": "Der Verband wurde gewechselt.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-7f878a7b72"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Laut Sensor stieg die nächtliche Aktivität vorläufig um 40 Prozent im Zeitraum vom 28.11.2026 bis 30.11.2026.",
+        "sources": [
+          {
+            "kind": "finding",
+            "id": "f-001"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Die Wunde an der linken Ferse wurde kleiner, die Fläche betrug 4,2 cm², zuvor 5,0 cm², eine Differenz von 0,8 cm².",
+        "sources": [
+          {
+            "kind": "finding",
+            "id": "f-002"
+          }
+        ]
+      }
+    ]
+  },
+  "raw_text": "{\n  \"sentences\": [\n    {\n      \"section\": \"Allgemeinzustand\",\n      \"text\": \"Die Klientin hat mittags nichts gegessen.\",\n      \"sources\": [\n        {\n          \"kind\": \"dictation\",\n          \"id\": \"d-7f878a7b72\"\n        }\n      ]\n    },\n    {\n      \"section\": \"Beobachtungen und Befunde\",\n      \"text\": \"Der Blutdruck betrug 130/80 mmHg.\",\n      \"sources\": [\n        {\n          \"kind\": \"dictation\",\n          \"id\": \"d-7f878a7b72\"\n        }\n      ]\n    },\n    {\n      \"section\": \"Durchgeführte Maßnahmen\",\n      \"text\": \"Der Verband wurde gewechselt.\",\n      \"sources\": [\n        {\n          \"kind\": \"dictation\",\n          \"id\": \"d-7f878a7b72\"\n        }\n      ]\n    },\n    {\n      \"section\": \"Beobachtungen und Befunde\",\n      \"text\": \"Laut Sensor stieg die nächtliche Aktivität vorläufig um 40 Prozent im Zeitraum vom 28.11.2026 bis 30.11.2026.\",\n      \"sources\": [\n        {\n          \"kind\": \"finding\",\n          \"id\": \"f-001\"\n        }\n      ]\n    },\n    {\n      \"section\": \"Beobachtungen und Befunde\",\n      \"text\": \"Die Wunde an der linken Ferse wurde kleiner, die Fläche betrug 4,2 cm², zuvor 5,0 cm², eine Differenz von 0,8 cm².\",\n      \"sources\": [\n        {\n          \"kind\": \"finding\",\n          \"id\": \"f-002\"\n        }\n      ]\n    }\n  ]\n}"
+}

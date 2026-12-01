@@ -1,0 +1,12 @@
+{
+  "reply": {
+    "sentences": [
+      "ro: Doamna a dormit prost.",
+      "ro: Rana din zona călcâiului arată mai bine.",
+      "ro: Suprafața rănii din zona călcâiului stâng a fost de 4,2 cm², anterior 5,0 cm², și a devenit mai mică cu 0,8 cm².",
+      "ro: Conform senzorului, activitatea nocturnă în perioada 2026-11-28 până la 2026-11-30 a crescut cu 40 de procente (provizoriu).",
+      "ro: Este sarcina de a contacta medicul de familie în legătură cu medicația pentru somn."
+    ]
+  },
+  "raw_text": "{\"sentences\": [\n    \"ro: Doamna a dormit prost.\",\n    \"ro: Rana din zona călcâiului arată mai bine.\",\n    \"ro: Suprafața rănii din zona călcâiului stâng a fost de 4,2 cm², anterior 5,0 cm², și a devenit mai mică cu 0,8 cm².\",\n    \"ro: Conform senzorului, activitatea nocturnă în perioada 2026-11-28 până la 2026-11-30 a crescut cu 40 de procente (provizoriu).\",\n    \"ro: Este sarcina de a contacta medicul de familie în legătură cu medicația pentru somn.\"\n]}"
+}

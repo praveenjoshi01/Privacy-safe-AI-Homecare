@@ -1,0 +1,12 @@
+{
+  "reply": {
+    "sentences": [
+      "A hölgy ma nem akart felkelni az ágyból.",
+      "A seb rosszabbnak látszik, mint tegnap.",
+      "Nem volt láz.",
+      "A seb felülete 4,2 cm² volt 2026-11-29-én, szemben az 5,0 cm²-vel 2026-11-29-én, tehát 0,8 cm²-vel kisebb.",
+      "Az érzékelő szerint a napi aktivitás 2026-11-28 és 2026-11-30 között 40 százalékkal nőtt."
+    ]
+  },
+  "raw_text": "{\n  \"sentences\": [\n    \"A hölgy ma nem akart felkelni az ágyból.\",\n    \"A seb rosszabbnak látszik, mint tegnap.\",\n    \"Nem volt láz.\",\n    \"A seb felülete 4,2 cm² volt 2026-11-29-én, szemben az 5,0 cm²-vel 2026-11-29-én, tehát 0,8 cm²-vel kisebb.\",\n    \"Az érzékelő szerint a napi aktivitás 2026-11-28 és 2026-11-30 között 40 százalékkal nőtt.\"\n  ]\n}"
+}

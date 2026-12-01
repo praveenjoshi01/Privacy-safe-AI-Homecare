@@ -1,0 +1,57 @@
+{
+  "reply": {
+    "sentences": [
+      {
+        "section": "Allgemeinzustand",
+        "text": "Die Dame wollte heute nicht aus dem Bett aufstehen.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-ecccb8c3ad"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Die Wunde sieht schlechter aus als gestern.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-ecccb8c3ad"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Es lag kein Fieber vor.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-ecccb8c3ad"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Die Wundfläche betrug 4,2 cm², am 2026-11-29, gegenüber 5,0 cm² am 2026-11-29, also kleiner um 0,8 cm².",
+        "sources": [
+          {
+            "kind": "finding",
+            "id": "f-002"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Laut Sensor vorläufig ist die nächtliche Aktivität zwischen dem 2026-11-28 und dem 2026-11-30 um 40 Prozent gestiegen.",
+        "sources": [
+          {
+            "kind": "finding",
+            "id": "f-001"
+          }
+        ]
+      }
+    ]
+  },
+  "raw_text": "{\"sentences\": [\n  {\"section\": \"Allgemeinzustand\", \"text\": \"Die Dame wollte heute nicht aus dem Bett aufstehen.\", \"sources\": [{\"kind\": \"dictation\", \"id\": \"d-ecccb8c3ad\"}]},\n  {\"section\": \"Beobachtungen und Befunde\", \"text\": \"Die Wunde sieht schlechter aus als gestern.\", \"sources\": [{\"kind\": \"dictation\", \"id\": \"d-ecccb8c3ad\"}]},\n  {\"section\": \"Beobachtungen und Befunde\", \"text\": \"Es lag kein Fieber vor.\", \"sources\": [{\"kind\": \"dictation\", \"id\": \"d-ecccb8c3ad\"}]},\n  {\"section\": \"Beobachtungen und Befunde\", \"text\": \"Die Wundfläche betrug 4,2 cm², am 2026-11-29, gegenüber 5,0 cm² am 2026-11-29, also kleiner um 0,8 cm².\", \"sources\": [{\"kind\": \"finding\", \"id\": \"f-002\"}]},\n  {\"section\": \"Beobachtungen und Befunde\", \"text\": \"Laut Sensor vorläufig ist die nächtliche Aktivität zwischen dem 2026-11-28 und dem 2026-11-30 um 40 Prozent gestiegen.\", \"sources\": [{\"kind\": \"finding\", \"id\": \"f-001\"}]}\n]\n}"
+}

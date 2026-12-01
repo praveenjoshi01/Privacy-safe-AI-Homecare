@@ -65,3 +65,37 @@ def _indexed_at_end_mp4() -> bytes:
             check=True,
         )
         return path.read_bytes()
+
+
+def test_weights_come_from_the_local_copy_without_downloading(monkeypatch):
+    import huggingface_hub
+
+    calls = []
+
+    def fake_snapshot(repo, local_files_only=False, **kw):
+        calls.append(local_files_only)
+        return "/local/weights"
+
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", fake_snapshot)
+    adapter = WhisperSpeechToText({})
+    assert adapter._weights() == "/local/weights" and calls == [True]
+
+
+def test_a_missing_model_is_downloaded_once_and_the_log_says_so(monkeypatch, caplog):
+    import huggingface_hub
+    from huggingface_hub.errors import LocalEntryNotFoundError
+
+    calls = []
+
+    def fake_snapshot(repo, local_files_only=False, **kw):
+        calls.append(local_files_only)
+        if local_files_only:
+            raise LocalEntryNotFoundError("not here")
+        return "/downloaded"
+
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", fake_snapshot)
+    adapter = WhisperSpeechToText({})
+    with caplog.at_level("WARNING"):
+        assert adapter._weights() == "/downloaded"
+    assert calls == [True, False] and "downloading model weights" in caplog.text
+    assert adapter._weights() == "/downloaded" and len(calls) == 2

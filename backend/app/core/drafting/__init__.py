@@ -77,6 +77,59 @@ LANGUAGE_NAMES = {
     "bs": "Bosnian", "hr": "Croatian", "sr": "Serbian",
 }
 
+
+# German term -> the same body part in each language, for the parts a wound or
+# skin check usually concerns. Models confuse close neighbours (heel and ankle).
+BODY_PARTS: dict[str, dict[str, str]] = {
+    "Ferse (heel)": {
+        "ro": "călcâi", "sk": "päta", "hu": "sarok", "hr": "peta", "bs": "peta", "sr": "peta",
+    },
+    "Knöchel (ankle, NOT heel)": {
+        "ro": "gleznă", "sk": "členok", "hu": "boka", "hr": "gležanj", "bs": "gležanj",
+        "sr": "članak",
+    },
+    "Schienbein (shin)": {
+        "ro": "tibie", "sk": "holeň", "hu": "sípcsont", "hr": "cjevanica", "bs": "cjevanica",
+        "sr": "cevanica",
+    },
+    "Wade (calf)": {
+        "ro": "pulpă", "sk": "lýtko", "hu": "vádli", "hr": "list", "bs": "list", "sr": "list",
+    },
+    "Unterschenkel (lower leg)": {
+        "ro": "gambă", "sk": "predkolenie", "hu": "lábszár", "hr": "potkoljenica",
+        "bs": "potkoljenica", "sr": "potkolenica",
+    },
+    "Kreuzbein (sacrum)": {
+        "ro": "sacrum", "sk": "krížová oblasť", "hu": "keresztcsont", "hr": "križna kost",
+        "bs": "križna kost", "sr": "krsta",
+    },
+    "Hüfte (hip)": {
+        "ro": "șold", "sk": "bedro", "hu": "csípő", "hr": "kuk", "bs": "kuk", "sr": "kuk",
+    },
+    "Unterarm (forearm)": {
+        "ro": "antebraț", "sk": "predlaktie", "hu": "alkar", "hr": "podlaktica",
+        "bs": "podlaktica", "sr": "podlaktica",
+    },
+}
+SIDES = {
+    "links (left)": "ro stâng, sk ľavý, hu bal, hr/bs lijevi, sr levi",
+    "rechts (right)": "ro drept, sk pravý, hu jobb, hr/bs desni, sr desni",
+}
+
+
+def glossary_for(language: str | None = None) -> str:
+    """The body-part list as text: all languages, or only `language`."""
+    lines = []
+    for german, terms in BODY_PARTS.items():
+        shown = (
+            f"{terms[language]}" if language in terms
+            else "; ".join(f"{code} {word}" for code, word in terms.items())
+        )
+        lines.append(f"- {german}: {shown}")
+    for german, forms in SIDES.items():
+        lines.append(f"- {german}: {forms}")
+    return "\n".join(lines)
+
 DRAFT_SYSTEM = """You write nursing documentation entries for mobile home care in Austria.
 
 Task: turn the nurse's dictation and the known findings into a short entry in German. The nurse will check it against what she said, so meaning must survive exactly.
@@ -87,7 +140,9 @@ Faithfulness (most important):
 3. Negation must survive. "nu a mâncat", "nem volt láza", "nije ozlijedio" are negative: write "hat nicht gegessen", "hatte kein Fieber", "hat sich nicht verletzt". Words like "prost / schlecht / rosszul / zle" mean bad, not good.
 4. Direction words must survive: better, worse, more, less, bigger, smaller, up, down, increased, decreased. If the dictation says a wound looks worse, the entry says it looks worse.
 5. Copy numbers and units exactly as dictated or given (4,2 cm², 130/80 mmHg, 2 Liter). Never round, convert or invent a number.
-6. Use everyday home-care words: kupaonica / kupatilo / fürdőszoba / baie / kúpeľňa = Badezimmer (never Waschküche), spavaća soba / hálószoba / dormitor = Schlafzimmer, kuhinja / konyha / bucătărie = Küche, pansament / obväz / kötés / zavoj = Verband. Who did or said what must survive: if the client said something, write "laut Klientin"; if the nurse did something, write it as done ("wurde gewechselt").
+6. Use everyday home-care words: kupaonica / kupatilo / fürdőszoba / baie / kúpeľňa = Badezimmer (never Waschküche), spavaća soba / hálószoba / dormitor = Schlafzimmer, kuhinja / konyha / bucătărie = Küche, pansament / obväz / kötés / zavoj = Verband. Body parts and sides must be exact: never swap a part for a neighbouring one (a heel is not an ankle; "Fußfessel" is never right) and never swap left and right. Glossary (German term: the same word in the dictation languages):
+{GLOSSARY}
+Who did or said what must survive: if the client said something, write "laut Klientin"; if the nurse did something, write it as done ("wurde gewechselt").
 7. A finding is given as structured data. State its value, the previous value if given, the direction and the period correctly. Use `derived.direction` ("smaller", "larger") and `derived.difference` when present; a wound area that went from 5,0 to 4,2 cm² became smaller, by 0,8 cm². For `direction` "up" or "down" say the measure rose or fell by `change_percent` percent in the period (give the dates).
 8. A finding with "reviewed": false has not been checked by a person. You may mention it, but word it as preliminary (for example "laut Sensor vorläufig ..."), and cite it.
 
@@ -108,9 +163,11 @@ Example (invented ids). Dictation (Romanian): "Nu a mâncat la prânz. Rana arat
  {"section": "Allgemeinzustand", "text": "Die Klientin hat mittags nicht gegessen.", "sources": [{"kind": "dictation", "id": "d-example"}]},
  {"section": "Beobachtungen und Befunde", "text": "Die Wunde sieht schlechter aus.", "sources": [{"kind": "dictation", "id": "d-example"}]}]}"""
 
+DRAFT_SYSTEM = DRAFT_SYSTEM.replace("{GLOSSARY}", glossary_for())
+
 BACK_TRANSLATION_SYSTEM = """You translate German nursing documentation into the requested language so that a nurse can check whether the German says what she meant.
 Translate literally and completely. Keep negation ("nicht", "kein"), direction words (besser, schlechter, mehr, weniger, gestiegen, gesunken), numbers, units and names exactly. Do not improve, explain or shorten.
-Return exactly one translated sentence for each input sentence, in the same order. Do not merge, split, add or drop sentences. Copy placeholders such as [[PERSON_1]] exactly as written."""
+Return exactly one translated sentence for each input sentence, in the same order. Do not merge, split, add or drop sentences. Copy placeholders such as [[PERSON_1]] exactly as written. Start every line directly with the translated sentence: no language code ("ro:"), no number, no label. Keep body parts and sides exact (Ferse = heel, Knöchel = ankle, links = left, rechts = right)."""
 
 def wrap_context(data: dict[str, Any]) -> str:
     return "<context>\n" + json.dumps(data, ensure_ascii=False, indent=2) + "\n</context>"
@@ -197,13 +254,18 @@ def back_translate(
         return Translated((), None)
     data = {"target_language": language, "sentences": [s.text for s in sentences]}
     name = LANGUAGE_NAMES.get(language, language)
-    prompt = f"Translate each German sentence into {name} (code '{language}').\n" + masker.mask(
+    prompt = (
+        f"Translate each German sentence into {name}. Do not write the code '{language}' "
+        f"or any label before a line.\nBody parts in {name}:\n{glossary_for(language)}\n"
+    ) + masker.mask(
         wrap_context(data)
     )
     reply = model.generate(
         ModelRequest(system=BACK_TRANSLATION_SYSTEM, prompt=prompt, schema=BACK_TRANSLATION_SCHEMA)
     )
-    lines = tuple(_restore(masker, str(t)) for t in reply.data.get("sentences", []))
+    lines = tuple(
+        strip_language_prefix(_restore(masker, str(t))) for t in reply.data.get("sentences", [])
+    )
     return Translated(lines if len(lines) == len(sentences) else (), reply.info)
 
 
@@ -234,6 +296,14 @@ _ISO_DATE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
 def normalize_dates(text: str) -> str:
     """2026-11-28 becomes 28.11.2026."""
     return _ISO_DATE.sub(lambda m: f"{m[3]}.{m[2]}.{m[1]}", text)
+
+
+_LANGUAGE_PREFIX = re.compile(r"^\s*(?:[a-z]{2,3}(?:[-_][A-Za-z]{2})?)\s*:\s+")
+
+
+def strip_language_prefix(line: str) -> str:
+    """Remove a leading "ro: " (any language code) that some models put before a translation."""
+    return _LANGUAGE_PREFIX.sub("", line)
 
 
 def _restore(masker: Masker, text: str) -> str:

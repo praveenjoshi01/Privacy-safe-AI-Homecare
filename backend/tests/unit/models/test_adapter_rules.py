@@ -58,3 +58,23 @@ def test_iso_dates_become_german_dates():
     from app.core.drafting import normalize_dates
 
     assert normalize_dates("von 2026-11-28 bis 2026-11-30") == "von 28.11.2026 bis 30.11.2026"
+
+
+@pytest.mark.parametrize("raw, clean", [
+    ("ro: Rana arată mai bine.", "Rana arată mai bine."),
+    ("sk: Pani sa cítila lepšie.", "Pani sa cítila lepšie."),
+    ("hr: Klijent je pao.", "Klijent je pao."),
+    ("Rana arată mai bine.", "Rana arată mai bine."),
+    ("Tensiunea: 130 din 80.", "Tensiunea: 130 din 80."),
+])
+def test_language_code_prefix_is_removed_from_a_translation(raw, clean):
+    from app.core.drafting import strip_language_prefix
+
+    assert strip_language_prefix(raw) == clean
+
+
+def test_back_translation_prompt_has_the_body_part_glossary():
+    from app.core.drafting import DRAFT_SYSTEM, glossary_for
+
+    assert "päta" in DRAFT_SYSTEM and "Fußfessel" in DRAFT_SYSTEM
+    assert "päta" in glossary_for("sk") and "sarok" not in glossary_for("sk")

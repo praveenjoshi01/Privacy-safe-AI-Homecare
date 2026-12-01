@@ -83,7 +83,7 @@ def build_handover(
         ModelRequest(system=HANDOVER_SYSTEM, prompt=prompt, schema=HANDOVER_SCHEMA)
     ).data
 
-    known = _Known(entries, tasks)
+    known = _Known(entries, tasks, _conflict_topics(entries))
     preliminary = [
         PRELIMINARY_PREFIX + normalize_dates(s.text) for e in entries for s in e.sentences if s.preliminary
     ]
@@ -117,13 +117,52 @@ def _entry_data(entry: Entry, newest: bool) -> dict[str, Any]:
     }
 
 
+# Topics a dictated observation and a measurement can both be about. A stem
+# is matched inside lower-case German text.
+TOPICS: dict[str, tuple[str, ...]] = {
+    "wound": ("wund", "ferse", "dekubitus", "geschwür", "fläche", "wundrand"),
+    "activity": ("aktivität", "bewegung", "unruhe"),
+    "blood pressure": ("blutdruck", "mmhg"),
+    "temperature": ("temperatur", "fieber"),
+    "pulse": ("puls", "herzfrequenz"),
+    "weight": ("gewicht", "kilogramm"),
+    "sleep": ("schlaf",),
+}
+_CONFLICT_WORDS = ("widerspruch", "widerspricht", "widersprüchlich", "konflikt", "uneinig")
+
+
+def _topics_in(text: str) -> set[str]:
+    lowered = text.lower()
+    return {t for t, stems in TOPICS.items() if any(stem in lowered for stem in stems)}
+
+
+def _conflict_topics(entries: list[Entry]) -> set[str]:
+    """Topics on which the entries hold both a nurse's sentence and a finding's sentence."""
+    from_nurse: set[str] = set()
+    from_finding: set[str] = set()
+    for entry in entries:
+        for s in entry.sentences:
+            kinds = {r.kind for r in s.sources}
+            topics = _topics_in(s.text)
+            if kinds & {SourceKind.DICTATION, SourceKind.NURSE}:
+                from_nurse |= topics
+            if SourceKind.FINDING in kinds:
+                from_finding |= topics
+    return from_nurse & from_finding
+
+
+def _is_conflict(item: str) -> bool:
+    return any(word in item.lower() for word in _CONFLICT_WORDS)
+
+
 class _Known:
     """The text a handover item may be traced to."""
 
     _NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
     _WORD = re.compile(r"[A-Za-zÄÖÜäöüß]{5,}")
 
-    def __init__(self, entries: list[Entry], tasks: list[str]) -> None:
+    def __init__(self, entries: list[Entry], tasks: list[str], conflict_topics: set[str]) -> None:
+        self.conflict_topics = conflict_topics
         corpus = [s.text for e in entries for s in e.sentences] + tasks
         for e in entries:
             if e.approved_at:
@@ -138,7 +177,13 @@ class _Known:
         return round(float(token.replace(",", ".")), 2)
 
     def traceable(self, item: str) -> bool:
-        """Every number in the item is in the source text, and it shares a word with it."""
+        """Every number in the item is in the source text, and it shares a word with it.
+
+        An item that reports a conflict is kept only when the entries really hold
+        a nurse's sentence and a finding's sentence on the topic it names.
+        """
+        if _is_conflict(item) and not (_topics_in(item) & self.conflict_topics):
+            return False
         if any(self._num(n) not in self.numbers for n in self._NUMBER.findall(item)):
             return False
         stems = {w.lower()[:5] for w in self._WORD.findall(item)}

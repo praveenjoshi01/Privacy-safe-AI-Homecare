@@ -171,6 +171,12 @@ def create_app(
     def me(user: Me) -> Any:
         return jsonable_encoder(user)
 
+    @app.get("/users/{user_id}")
+    def user_name(user_id: str, workflow: Wf, user: Me) -> Any:
+        """A display name for a user id, so screens can show who did something."""
+        found = workflow.get_user(user_id)
+        return {"id": found.id, "name": found.name, "role": found.role}
+
     @app.get("/models")
     def models(workflow: Wf, user: Me) -> Any:
         return {"models": workflow.model_list(), "default": workflow.default_model}

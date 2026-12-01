@@ -33,12 +33,12 @@ export function Dictate({ visitId }: { visitId: string }) {
   const modelList = models.result.state === 'ready' ? models.result.data : null
   const chosen = model || modelList?.default || ''
 
-  async function run(make: () => Promise<EntryView>) {
+  async function run(make: () => Promise<EntryView>, spoken: boolean) {
     setBusy(true)
     setError(null)
     try {
       const view = await make()
-      navigate(`/entries/${view.entry.id}`, { state: { rejected: view.rejected } })
+      navigate(`/entries/${view.entry.id}`, { state: { rejected: view.rejected, spoken } })
     } catch (e) {
       setError(explain(e))
       setBusy(false)
@@ -68,7 +68,7 @@ export function Dictate({ visitId }: { visitId: string }) {
             {(modelList?.models ?? []).map((m) => (
               <option key={m.name} value={m.name} disabled={!m.available}>
                 {m.name}
-                {m.available ? '' : ' (not available)'}
+                {m.available ? '' : ' (not available: not running or no key set)'}
               </option>
             ))}
           </select>
@@ -87,7 +87,7 @@ export function Dictate({ visitId }: { visitId: string }) {
           className="stack"
           onSubmit={(e) => {
             e.preventDefault()
-            void run(() => api.dictateText(visitId, text, language, chosen || undefined))
+            void run(() => api.dictateText(visitId, text, language, chosen || undefined), false)
           }}
         >
           <label>
@@ -102,18 +102,22 @@ export function Dictate({ visitId }: { visitId: string }) {
         <Recorder
           disabled={busy}
           onSubmit={(blob) =>
-            void run(() => api.dictateAudio(visitId, blob, language, chosen || undefined))
+            void run(() => api.dictateAudio(visitId, blob, language, chosen || undefined), true)
           }
         />
       )}
       </fieldset>
       {busy && (
         <p role="status" className="notice">
-          Drafting, this takes about a minute. Please stay on this page. {elapsed} s so far.
+          Drafting. This usually takes about a minute, sometimes a few. Please stay on this page. {elapsed} s so far.
         </p>
       )}
       <ErrorLine message={error} />
-      <p className="hint">Audio is used once for the draft and is not stored.</p>
+      <p className="hint">
+        Audio is used once for the draft and is not kept. If you leave this page while drafting,
+        the draft may still appear under "Drafts waiting for your approval" in your visit list,
+        where you can open or discard it.
+      </p>
     </section>
   )
 }

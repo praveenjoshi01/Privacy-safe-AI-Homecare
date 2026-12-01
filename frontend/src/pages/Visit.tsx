@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router'
 import * as api from '../api/client'
 import type { Entry, Finding } from '../api/client'
+import { Compare } from '../components/Compare'
 import { Dictate } from '../components/Dictate'
 import { Waiting } from '../components/Status'
 import { useLoad } from '../components/useLoad'
@@ -56,6 +57,11 @@ export default function Visit() {
               Born {formatDate(c.client.birth_date)} · visit {formatTime(c.visit.started_at)}
             </p>
 
+            <div className="start-here">
+              Before you start this visit:{' '}
+              <Link to={`/clients/${c.client.id}/handover`}>read the handover for {clientName(c.client)}</Link>
+            </div>
+
             <section aria-labelledby="entries-h">
               <h2 id="entries-h">Entries for this visit</h2>
               <Waiting result={entries.result}>
@@ -68,7 +74,15 @@ export default function Visit() {
                         <li key={e.id}>
                           <Link to={`/entries/${e.id}`}>
                             {formatTime(e.created_at)} <span className={`badge ${e.status}`}>{e.status}</span>
-                          </Link>
+                          </Link>{' '}
+                          <span className="hint">model {e.model}</span>
+                          {' · '}
+                          <a href={`/entries/${e.id}`} target="_blank" rel="noreferrer">
+                            open in a new tab
+                          </a>
+                          {e.status !== 'discarded' && (
+                            <Compare visitId={visitId} entry={e} onCreated={entries.reload} />
+                          )}
                         </li>
                       ))}
                     </ul>
@@ -126,9 +140,6 @@ export default function Visit() {
               )}
             </section>
 
-            <p>
-              <Link to={`/clients/${c.client.id}/handover`}>Handover for {clientName(c.client)}</Link>
-            </p>
           </>
         )}
       </Waiting>

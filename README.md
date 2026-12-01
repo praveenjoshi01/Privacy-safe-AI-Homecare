@@ -46,6 +46,16 @@ Frontend tests: `cd frontend && pnpm test`.
 
 In dev mode React renders every page twice, so each read shows up twice in the audit log. A production build does not do this.
 
+### Running the demo
+
+```bash
+make db-start   # Postgres
+make seed       # load the synthetic data, empties the demo database first
+make demo       # real parts: Postgres, Whisper, local models
+```
+
+Then open http://localhost:5173. The step-by-step walk-through is in [docs/demo-script.md](docs/demo-script.md). To swap an adapter, add a module under `backend/app/adapters/<folder>/` with a `build(options)` function and name it in `backend/config.yaml` (or `config.demo.yaml`). The steps are in [docs/CONTRACT.md](docs/CONTRACT.md) section 4.
+
 ### Trying the microphone by hand
 
 1. Run `make db-start`, `make seed` and `make demo`, open http://localhost:5173 and sign in as `ana`.

@@ -3,13 +3,14 @@ import { Link, useParams } from 'react-router'
 import * as api from '../api/client'
 import type { Handover as HandoverData } from '../api/client'
 import { ErrorLine, Waiting } from '../components/Status'
+import { UserLabel } from '../components/UserLabel'
 import { useLoad } from '../components/useLoad'
 import { explain } from '../errors'
-import { formatTime } from '../format'
+import { clientName, formatTime } from '../format'
 
 function Group({ title, items }: { title: string; items: string[] }) {
   return (
-    <section>
+    <section aria-label={title}>
       <h2>{title}</h2>
       {items.length === 0 ? (
         <p className="hint">Nothing.</p>
@@ -20,6 +21,29 @@ function Group({ title, items }: { title: string; items: string[] }) {
           ))}
         </ul>
       )}
+    </section>
+  )
+}
+
+function Sources({ ids }: { ids: string[] }) {
+  const entries = useLoad(() => Promise.all(ids.map((id) => api.getEntry(id))), `sources-${ids.join(',')}`)
+  if (ids.length === 0) return <p className="hint">No approved entries yet. Drafts are never included.</p>
+  return (
+    <section aria-label="Built from">
+      <h2>Built from these approved entries</h2>
+      <Waiting result={entries.result}>
+        {(views) => (
+          <ul className="plain">
+            {views.map(({ entry }) => (
+              <li key={entry.id}>
+                <Link to={`/entries/${entry.id}`}>{formatTime(entry.approved_at ?? entry.created_at)}</Link>
+                {' · '}
+                <UserLabel id={entry.author_id} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </Waiting>
     </section>
   )
 }
@@ -42,28 +66,38 @@ export default function Handover() {
     }
   }
 
+  const client = useLoad(
+    async () => (await api.getVisits()).map((v) => v.client).find((c) => c.id === clientId) ?? null,
+    `client-${clientId}`,
+  )
+  const name = client.result.state === 'ready' && client.result.data ? clientName(client.result.data) : ''
+
   return (
     <>
       <p>
         <Link to="/">← My visits</Link>
       </p>
-      <h1>Handover</h1>
+      <h1>Handover{name && ` for ${name}`}</h1>
+      {result.state === 'loading' && (
+        <p className="hint">Building the handover from the approved entries. This can take up to a minute.</p>
+      )}
       <Waiting result={result}>
         {(h) => (
           <>
-            <p className="hint">
-              Built {formatTime(h.created_at)} from {h.entry_ids.length} approved{' '}
-              {h.entry_ids.length === 1 ? 'entry' : 'entries'}. Drafts are never included.
-            </p>
+            <p className="hint">Built {formatTime(h.created_at)}.</p>
             <Group title="What changed" items={h.changes} />
-            <Group title="Open items" items={h.open_items} />
+            <Group title="Still open" items={h.open_items} />
             <Group title="Watch" items={h.watch_items} />
+            <Sources ids={h.entry_ids} />
             <ErrorLine message={error} />
             {h.acknowledged_at ? (
-              <p className="notice">Acknowledged {formatTime(h.acknowledged_at)}.</p>
+              <p className="ack" role="status">
+                Acknowledged by <UserLabel id={h.acknowledged_by} /> on {formatTime(h.acknowledged_at)}.
+                You can start the visit.
+              </p>
             ) : (
               <button className="primary" disabled={busy} onClick={() => void acknowledge(h)}>
-                Acknowledge handover
+                {busy ? 'Saving…' : 'I have read this handover'}
               </button>
             )}
           </>

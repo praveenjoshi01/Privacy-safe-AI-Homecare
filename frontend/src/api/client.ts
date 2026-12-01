@@ -188,3 +188,5 @@ export const discardEntry = (id: string) => post<EntryView>(`/entries/${id}/disc
 export const getHandover = (clientId: string) => request<Handover>(`/clients/${clientId}/handover`)
 export const acknowledgeHandover = (id: string) => post<Handover>(`/handovers/${id}/acknowledge`)
 export const getAudit = () => request<AuditRecord[]>('/audit')
+export type UserName = { id: string; name: string; role: Role }
+export const getUser = (id: string) => request<UserName>(`/users/${encodeURIComponent(id)}`)

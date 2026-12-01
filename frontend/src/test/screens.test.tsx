@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import * as api from '../api/client'
 import type { Entry, EntryView, Handover as HandoverData } from '../api/client'
+import Audit from '../pages/Audit'
 import Handover from '../pages/Handover'
 import Login from '../pages/Login'
 import Review from '../pages/Review'
@@ -72,6 +73,7 @@ function renderReview(state?: unknown) {
 
 beforeEach(() => {
   vi.resetAllMocks()
+  m.getUser.mockResolvedValue({ id: 'n-01', name: 'ana', role: 'nurse' })
   m.getTemplate.mockResolvedValue({ sections: ['Allgemeinzustand', 'Beobachtungen'] })
   m.getLanguages.mockResolvedValue({ languages: [{ code: 'ro', name: 'Română' }, { code: 'de', name: 'Deutsch' }] })
 })
@@ -174,10 +176,54 @@ describe('review', () => {
   })
 })
 
+describe('review: what was heard and grouping', () => {
+  it('opens the transcript for a spoken dictation and folds it for a typed one', async () => {
+    m.getEntry.mockResolvedValue(view())
+    const { unmount } = renderReview({ spoken: true })
+    const heard = (await screen.findByText(/What the system heard/)).closest('details')
+    expect(heard).toHaveAttribute('open')
+    expect(heard).toHaveTextContent('Doamna a dormit prost.')
+    unmount()
+    renderReview({ spoken: false })
+    expect((await screen.findByText(/What the system heard/)).closest('details')).not.toHaveAttribute('open')
+  })
+
+  it('shows each section once, in template order, keeping the translation beside its sentence', async () => {
+    const sentences = [
+      { section: 'Beobachtungen', text: 'B1', sources: [{ kind: 'dictation' as const, id: 'd-1' }], preliminary: false },
+      { section: 'Allgemeinzustand', text: 'A1', sources: [{ kind: 'dictation' as const, id: 'd-1' }], preliminary: false },
+      { section: 'Beobachtungen', text: 'B2', sources: [{ kind: 'dictation' as const, id: 'd-1' }], preliminary: false },
+      { section: 'Allgemeinzustand', text: 'A2', sources: [{ kind: 'dictation' as const, id: 'd-1' }], preliminary: false },
+    ]
+    m.getEntry.mockResolvedValue(view({ sentences, back_translation: ['tB1', 'tA1', 'tB2', 'tA2'] }))
+    renderReview()
+    await screen.findByText('A1')
+    expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Allgemeinzustand', 'Beobachtungen'])
+    const items = screen.getAllByRole('listitem').filter((li) => li.className === '' && li.querySelector('.pair'))
+    expect(items.map((li) => li.textContent?.replace(/Sources.*/, ''))).toEqual([
+      expect.stringContaining('A1'),
+      expect.stringContaining('A2'),
+      expect.stringContaining('B1'),
+      expect.stringContaining('B2'),
+    ])
+    const a1 = screen.getByText('A1').closest('.pair')
+    expect(a1).toHaveTextContent('tA1')
+    expect(screen.getByText('B2').closest('.pair')).toHaveTextContent('tB2')
+  })
+
+  it('names the model that wrote the entry and its author', async () => {
+    m.getEntry.mockResolvedValue(view({ model: 'qwen3.8-27b' }))
+    renderReview()
+    expect(await screen.findByText(/by model qwen3.8-27b/)).toHaveTextContent('ana')
+  })
+})
+
 describe('handover', () => {
   it('can be acknowledged', async () => {
     const open: HandoverData = { id: 'h-1', client_id: 'c-01', created_at: '2026-12-01T10:00:00Z', entry_ids: ['e-1'], changes: ['Wound smaller'], open_items: ['Call the doctor'], watch_items: [], acknowledged_by: null, acknowledged_at: null }
     m.getHandover.mockResolvedValue(open)
+    m.getEntry.mockResolvedValue(view({ status: 'approved', approved_at: '2026-12-01T09:00:00Z' }))
+    m.getVisits.mockResolvedValue([])
     m.acknowledgeHandover.mockResolvedValue({ ...open, acknowledged_by: 'n-01', acknowledged_at: '2026-12-01T12:00:00Z' })
     render(
       <MemoryRouter initialEntries={['/clients/c-01/handover']}>
@@ -185,8 +231,27 @@ describe('handover', () => {
       </MemoryRouter>,
     )
     expect(await screen.findByText('Wound smaller')).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: 'Acknowledge handover' }))
-    expect(await screen.findByText(/Acknowledged/)).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'I have read this handover' }))
+    expect(await screen.findByText(/Acknowledged by/)).toHaveTextContent('ana')
+    expect(screen.getByRole('region', { name: 'Built from' })).toHaveTextContent('ana')
+    expect(screen.getByRole('region', { name: 'Still open' })).toHaveTextContent('Call the doctor')
     expect(m.acknowledgeHandover).toHaveBeenCalledWith('h-1')
+  })
+})
+
+describe('audit', () => {
+  it('shows names, newest first, and filters by action', async () => {
+    m.getAudit.mockResolvedValue([
+      { who: 'n-01', action: 'create', what: 'entry:e-1', when: '2026-12-01T09:00:00Z' },
+      { who: 'n-01', action: 'approve', what: 'entry:e-1', when: '2026-12-01T10:00:00Z' },
+    ])
+    render(<Audit />)
+    await screen.findByText('approve', { selector: 'td' })
+    const rows = screen.getAllByRole('row').slice(1)
+    expect(rows[0]).toHaveTextContent('approve')
+    expect(rows[0]).toHaveTextContent('ana')
+    await userEvent.selectOptions(screen.getByLabelText('Action'), 'create')
+    expect(screen.getAllByRole('row')).toHaveLength(2)
+    expect(screen.getByText('1 of 2 records, newest first.')).toBeInTheDocument()
   })
 })

@@ -212,3 +212,14 @@ def test_a_huge_upload_is_refused(client):
         files={"audio": ("long.webm", b"x", "audio/webm")},
     )
     assert reply.status_code == 422
+
+
+def test_a_user_id_resolves_to_a_display_name(client):
+    ana = _login(client, "ana")
+    assert client.get("/users/n-02", headers=ana).json() == {
+        "id": "n-02",
+        "name": "maria",
+        "role": "nurse",
+    }
+    assert client.get("/users/nope", headers=ana).status_code == 404
+    assert client.get("/users/n-02").status_code == 401

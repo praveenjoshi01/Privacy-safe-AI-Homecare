@@ -25,9 +25,16 @@ def test_has_ten_clients_and_the_four_users(seed):
     assert {"ana", "maria", "ruth", "admin"} <= {u.name for u in seed.users}
 
 
+def _own_visits(seed, client_id):
+    """The visits of the client's own nurse (the one who made the history), not a covering nurse's."""
+    visits = [v for v in seed.visits if v.client_id == client_id]
+    own = min(visits, key=lambda v: v.started_at).nurse_id
+    return [v for v in visits if v.nurse_id == own]
+
+
 def test_every_client_has_a_history_and_an_open_visit(seed):
     for client in seed.clients:
-        visits = [v for v in seed.visits if v.client_id == client.id]
+        visits = _own_visits(seed, client.id)
         assert sum(v.ended_at is not None for v in visits) >= 4
         assert sum(v.ended_at is None for v in visits) == 1
         assert any(e.client_id == client.id for e in seed.entries)
@@ -96,7 +103,7 @@ def test_the_fixture_source_serves_the_data_set():
 
 def _since_previous_visit(seed, client_id):
     """The open visit of a client and the findings a draft for it would see."""
-    visits = sorted((v for v in seed.visits if v.client_id == client_id), key=lambda v: v.started_at)
+    visits = sorted(_own_visits(seed, client_id), key=lambda v: v.started_at)
     *earlier, open_visit = visits
     since = earlier[-1].started_at.date()
     return [f for f in seed.findings if f.client_id == client_id and f.period.end >= since]
@@ -126,3 +133,22 @@ def test_two_clients_give_a_handover_something_to_say_under_every_heading(seed):
         if recent and watch and has_open:
             ready.append(client.id)
     assert len(ready) >= 2, ready
+
+
+def test_maria_has_an_open_visit_on_dec_2_with_two_clients_that_ana_visits(seed):
+    ana = next(u for u in seed.users if u.name == "ana")
+    maria = next(u for u in seed.users if u.name == "maria")
+    day = date(2026, 12, 2)
+    entered = {e.visit_id for e in seed.entries}
+    anas_clients = {
+        v.client_id
+        for v in seed.visits
+        if v.nurse_id == ana.id and v.started_at.date() in (date(2026, 12, 1), day)
+    }
+    marias = {
+        v.client_id
+        for v in seed.visits
+        if v.nurse_id == maria.id and v.started_at.date() == day and v.id not in entered
+    }
+    assert len(marias & anas_clients) >= 2
+    assert {"c-01", "c-09"} <= marias

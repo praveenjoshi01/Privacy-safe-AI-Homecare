@@ -7,24 +7,18 @@ from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
 
+import pg_support
+
 from app.adapters.audit import fake, postgres
 from app.domain.models import AuditRecord
 
-DSN = os.environ.get(
-    "RECORDS_TEST_DATABASE_URL", "postgresql://localhost:5432/homecare_test_records"
-)
+DSN = pg_support.DSN
 T0 = datetime(2026, 12, 2, 9, 0, 0, 250000, tzinfo=UTC)
 CET = timezone(timedelta(hours=1))
 
 
 def _reachable() -> str | None:
-    try:
-        import psycopg
-
-        psycopg.connect(DSN, connect_timeout=2).close()
-    except Exception as exc:  # noqa: BLE001
-        return f"Postgres not reachable at the test database: {type(exc).__name__}"
-    return None
+    return pg_support.reachable()
 
 
 pytestmark = pytest.mark.skipif(_reachable() is not None, reason=_reachable() or "")

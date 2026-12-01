@@ -79,8 +79,15 @@ class PostgresFhirR4Store:
             conn.execute(SCHEMA.read_text(encoding="utf-8"))
 
     def reset(self) -> None:
+        """Start from nothing, whatever version of our tables is there.
+
+        Truncating fails when an older or newer schema has tables that point at
+        ours, so drop our tables (with whatever depends on them) and make them
+        again from schema_r4.sql.
+        """
         with self._tx() as conn:
-            conn.execute(f"truncate {TABLES}")
+            conn.execute(f"drop table if exists {TABLES} cascade")
+            conn.execute(SCHEMA.read_text(encoding="utf-8"))
         log.info("record store emptied")
 
     def is_empty(self) -> bool:

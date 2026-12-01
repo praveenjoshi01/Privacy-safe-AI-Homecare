@@ -33,13 +33,16 @@ class PostgresAuditLog:
             conn.execute(SCHEMA.read_text(encoding="utf-8"))
 
     def reset(self) -> None:
-        """Empty the log. The one place the append-only trigger is switched off, for tests."""
+        """Start the log again, whatever shape the table has. Only for tests.
+
+        Dropping the table is the one way past the append-only triggers; the
+        table is then made again from schema.sql.
+        """
         import psycopg
 
         with psycopg.connect(self._dsn) as conn:
-            conn.execute("alter table audit_event disable trigger audit_event_no_truncate")
-            conn.execute("truncate audit_event restart identity")
-            conn.execute("alter table audit_event enable trigger audit_event_no_truncate")
+            conn.execute("drop table if exists audit_event cascade")
+            conn.execute(SCHEMA.read_text(encoding="utf-8"))
 
     def record(self, record: AuditRecord) -> None:
         import psycopg

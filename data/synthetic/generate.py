@@ -103,6 +103,8 @@ def at(day: date, hour: int, minute: int = 0) -> datetime:
 #   c-01 Hofer: new findings since the last visit, one reviewed and one unreviewed
 #   c-05 Pichler, c-09 Egger: an unreviewed finding cited in the second-to-last entry
 SHOWCASE = {1, 5, 9}
+# Clients (by number) that Maria also visits on 2026-12-02, besides their own nurse.
+MARIA_COVERS = {1, 9}
 
 
 def make_findings(cid: str, has_wound: bool, has_sensor: bool, showcase: bool) -> list[dict]:
@@ -256,6 +258,11 @@ def main() -> None:
         # the visit that is still to come: no entry yet
         visits.append({"id": f"v-{cid}-99", "client_id": f"c-{cid}", "nurse_id": nurse,
                        "started_at": at(date(2026, 12, 2), 8 + index % 4, 15 * (index % 3)).isoformat()})
+        if index in MARIA_COVERS:
+            # Maria also has an open visit with this client later the same day, so
+            # a second nurse can open the handover from her own visit list.
+            visits.append({"id": f"v-{cid}-98", "client_id": f"c-{cid}", "nurse_id": "n-02",
+                           "started_at": at(date(2026, 12, 2), 14, 0).isoformat()})
 
     record = {
         "_about": "Synthetic demo data set: 10 invented clients with visit histories. "

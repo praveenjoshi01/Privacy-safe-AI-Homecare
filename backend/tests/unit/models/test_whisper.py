@@ -1,0 +1,53 @@
+from __future__ import annotations
+
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+import pytest
+
+from app.adapters.speech.whisper import SAMPLE_RATE, WhisperSpeechToText, decode
+from app.ports.speech_to_text import SpeechError
+
+pytestmark = pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg not installed")
+
+
+def _tone(fmt: str, seconds: float = 1.0) -> bytes:
+    out = subprocess.run(
+        ["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"sine=frequency=440:duration={seconds}",
+         "-f", fmt, "pipe:1"],
+        capture_output=True, check=True,
+    )
+    return out.stdout
+
+
+@pytest.mark.parametrize("fmt", ["wav", "ogg", "webm", "mp4"])
+def test_decodes_browser_formats_and_keeps_nothing_on_disk(fmt):
+    data = _tone(fmt) if fmt != "mp4" else _fragmented_mp4()
+    before = set(Path(tempfile.gettempdir()).glob("*.audio"))
+    samples = decode(data)
+    assert abs(samples.size - SAMPLE_RATE) < SAMPLE_RATE * 0.2
+    assert set(Path(tempfile.gettempdir()).glob("*.audio")) == before
+
+
+def _fragmented_mp4() -> bytes:
+    return subprocess.run(
+        ["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=1",
+         "-c:a", "aac", "-movflags", "frag_keyframe+empty_moov", "-f", "mp4", "pipe:1"],
+        capture_output=True, check=True,
+    ).stdout
+
+
+def test_garbage_is_a_speech_error_and_leaves_no_file():
+    before = set(Path(tempfile.gettempdir()).glob("*.audio"))
+    with pytest.raises(SpeechError):
+        decode(b"this is not audio")
+    assert set(Path(tempfile.gettempdir()).glob("*.audio")) == before
+
+
+def test_empty_recording_is_a_speech_error():
+    adapter = WhisperSpeechToText({})
+    if adapter.available():
+        with pytest.raises(SpeechError):
+            adapter.transcribe(b"")

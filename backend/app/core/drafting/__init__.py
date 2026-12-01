@@ -8,6 +8,7 @@ that must stay: input goes to the model as a JSON block between
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from typing import Any
 
@@ -71,17 +72,22 @@ BACK_TRANSLATION_SCHEMA: dict[str, Any] = {
     "properties": {"sentences": {"type": "array", "items": {"type": "string"}}},
 }
 
-DRAFT_SYSTEM = (
-    "You write nursing documentation for home care in Austria. Write in German. "
-    "Use only facts given in the context. Every sentence must name the source it "
-    "rests on. If a fact is not in the context, leave it out."
-)
+DRAFT_SYSTEM = """You write nursing documentation entries for mobile home care in Austria.
 
-BACK_TRANSLATION_SYSTEM = (
-    "You translate German nursing documentation faithfully, sentence by sentence. "
-    "Return exactly one translated sentence per input sentence, in the same order."
-)
+Task: turn the nurse's dictation and the known findings into a short entry in German.
 
+Rules:
+1. Write in German, in plain professional nursing language: short factual sentences in the past tense, one fact per sentence.
+2. Use only facts that appear in the context. Never add a diagnosis, a cause, advice or a measurement the context does not contain. If something is unclear or missing, leave it out.
+3. The dictation may be in another language. Translate its content faithfully into German. Do not copy the original language into the entry.
+4. Every sentence must cite the sources it rests on, using the exact `id` values from the context and the matching `kind`: "dictation" for the dictation, "finding" for an item in `findings`, "task" for an item in `open_tasks`, "entry" for an item in `recent_entries`. Never invent an id.
+5. A finding with "reviewed": false has not been checked by a person. You may mention it, but word it as preliminary (for example "laut Sensor vorläufig ..."), and still cite it.
+6. `section` must be copied exactly from the list `sections`. Put each sentence in the section that fits.
+7. Names appear as placeholders such as [[PERSON_1]]. Copy a placeholder exactly as written, with both pairs of square brackets. Never write a real name and never make up a placeholder.
+8. Do not write greetings, headings or explanations. Return only the JSON object."""
+
+BACK_TRANSLATION_SYSTEM = """You translate German nursing documentation faithfully into the requested language.
+Return exactly one translated sentence for each input sentence, in the same order. Do not merge, split, add or drop sentences. Do not add comments. Copy placeholders such as [[PERSON_1]] exactly as written."""
 
 def wrap_context(data: dict[str, Any]) -> str:
     return "<context>\n" + json.dumps(data, ensure_ascii=False, indent=2) + "\n</context>"
@@ -119,14 +125,14 @@ def draft_sentences(
 ) -> Drafted:
     """Ask the model for a draft. The result is NOT yet checked for sources."""
     prompt = (
-        "Write the entry for this visit. Put each sentence in one of the given sections.\n"
+        "Write the entry for this visit from the context below.\n"
         + masker.mask(wrap_context(context_to_data(context, sections)))
     )
     reply = model.generate(ModelRequest(system=DRAFT_SYSTEM, prompt=prompt, schema=DRAFT_SCHEMA))
     sentences = tuple(
         Sentence(
             section=str(item.get("section", "")),
-            text=masker.unmask(str(item.get("text", ""))),
+            text=_restore(masker, str(item.get("text", ""))),
             sources=tuple(_source_refs(item.get("sources", []))),
         )
         for item in reply.data.get("sentences", [])
@@ -151,8 +157,16 @@ def back_translate(
     reply = model.generate(
         ModelRequest(system=BACK_TRANSLATION_SYSTEM, prompt=prompt, schema=BACK_TRANSLATION_SCHEMA)
     )
-    lines = tuple(masker.unmask(str(t)) for t in reply.data.get("sentences", []))
+    lines = tuple(_restore(masker, str(t)) for t in reply.data.get("sentences", []))
     return Translated(lines if len(lines) == len(sentences) else (), reply.info)
+
+
+_MANGLED_PLACEHOLDER = re.compile(r"\[{1,2}\s*PERSON[_ ]?(\d+)\s*\]{1,2}", re.IGNORECASE)
+
+
+def _restore(masker: Masker, text: str) -> str:
+    """Put names back. Models sometimes write [PERSON_1] or [[Person 1]]; fix those first."""
+    return masker.unmask(_MANGLED_PLACEHOLDER.sub(r"[[PERSON_\1]]", text))
 
 
 def _source_refs(items: list[dict[str, Any]]) -> list[SourceRef]:

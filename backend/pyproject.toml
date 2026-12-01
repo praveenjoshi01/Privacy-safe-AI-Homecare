@@ -20,14 +20,32 @@ dev = [
     "pytest>=8",
     "httpx2",
 ]
-records = [       # Developer A
+
+# Developer A
+records = [
     "psycopg[binary]>=3.2",
     "fhir.resources>=8",
 ]
-models = []       # Developer B
-interface = []    # Developer C
-acceptance = []   # Tester
+
+# Developer B
+models = [
+    "httpx>=0.27",
+    "anthropic>=0.40",
+    "mlx-whisper>=0.4",
+    "jsonschema>=4.20",
+]
+
+# Developer C
+interface = []
+
+# Tester
+acceptance = [
+    "pytest-bdd>=9.0.1",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+markers = [
+    "live: calls a real model; excluded unless run with -m live",
+]

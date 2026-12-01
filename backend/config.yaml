@@ -11,6 +11,9 @@ adapters:
   speech:
     adapter: fake
     options: {}
+    # To use real speech recognition (needs ffmpeg and the `models` group):
+    #   adapter: whisper
+    #   options: {model: mlx-community/whisper-large-v3-turbo}
 
   # Every model listed here can be picked per request; the default is used
   # when none is named. `name` is what the interface and the reports show.
@@ -18,6 +21,17 @@ adapters:
     - name: fake
       adapter: fake
       options: {}
+    # Local models through Ollama. Shown as unavailable when Ollama is not running.
+    - name: gemma3-27b
+      adapter: ollama
+      options: {model: "gemma3:27b", temperature: 0, seed: 0}
+    - name: qwen3.8-27b
+      adapter: ollama
+      options: {model: "qwen3.8:27b-mlx", temperature: 0, seed: 0, think: false}
+    # Hosted model. Unavailable until ANTHROPIC_API_KEY is set in the environment.
+    - name: claude-opus-5-5
+      adapter: claude
+      options: {model: claude-opus-5-5}
   default_language_model: fake
 
   records:

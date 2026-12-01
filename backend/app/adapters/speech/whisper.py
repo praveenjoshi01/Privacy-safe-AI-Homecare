@@ -5,6 +5,10 @@ Options:
             (about 1.6 GB, downloaded on first use)
   fp16      default true
 
+The weights are loaded from the local copy whenever it exists, with no call
+to Hugging Face (decision G2: the default setup makes no outside call).
+Only when the model is missing is it downloaded once, and the log says so.
+
 Audio arrives exactly as the browser recorded it. ffmpeg decodes it from
 memory to 16 kHz mono samples, so nothing is written to disk. Only when
 a container cannot be read from a pipe (some mp4 files) a temporary file
@@ -41,6 +45,7 @@ class WhisperSpeechToText:
         self.model = str(options.get("model", DEFAULT_MODEL))
         self.fp16 = bool(options.get("fp16", True))
         self._lock = threading.Lock()  # one transcription at a time on the GPU
+        self._path: str | None = None  # local folder of the weights, once known
 
     def available(self) -> bool:
         return shutil.which("ffmpeg") is not None and (
@@ -62,7 +67,7 @@ class WhisperSpeechToText:
             with self._lock:
                 result = mlx_whisper.transcribe(
                     samples,
-                    path_or_hf_repo=self.model,
+                    path_or_hf_repo=self._weights(),
                     language=language,
                     fp16=self.fp16,
                     condition_on_previous_text=False,
@@ -75,6 +80,22 @@ class WhisperSpeechToText:
             text=str(result.get("text", "")).strip(),
             language=str(result.get("language") or language or ""),
         )
+
+    def _weights(self) -> str:
+        """Folder of the model weights. Local files only; downloads once when absent."""
+        if self._path is None:
+            from huggingface_hub import snapshot_download
+            from huggingface_hub.errors import LocalEntryNotFoundError
+
+            try:
+                self._path = snapshot_download(self.model, local_files_only=True)
+            except LocalEntryNotFoundError:
+                log.warning(
+                    "downloading model weights for %s from Hugging Face (first use only)",
+                    self.model,
+                )
+                self._path = snapshot_download(self.model)
+        return self._path
 
 
 def decode(audio: bytes) -> Any:

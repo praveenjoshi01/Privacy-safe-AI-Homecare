@@ -78,12 +78,12 @@ def test_model_items_are_kept_cleaned_and_deduplicated(store):
     model = ScriptedModel({
         "changes": ["Die Wunde ist jetzt größer als beim letzten Mal (id: e-2)."],
         "open_items": ["Hausarzt wegen Schlafmedikation kontaktieren"],  # repeats a task
-        "watch_items": ["Widerspruch: Die Wunde wurde als besser beschrieben, dann als größer."],
+        "watch_items": ["Die Wunde wurde zuerst als besser, dann als größer beschrieben."],
     })
     result = build(store, model)
     assert result.changes == ("Die Wunde ist jetzt größer als beim letzten Mal.",)
     assert len(result.open_items) == 1
-    assert result.watch_items[-1].startswith("Widerspruch")
+    assert result.watch_items[-1].startswith("Die Wunde wurde zuerst")
 
 
 def test_an_invented_number_or_unrelated_item_is_dropped(store):
@@ -132,3 +132,19 @@ def test_a_nurse_can_acknowledge_once(store):
         acknowledge(store, FakeAuditLog(), handover.id, nurse, NOW)
     with pytest.raises(NotAllowed):
         acknowledge(store, FakeAuditLog(), handover.id, store.get_user("r-01"), NOW)
+
+
+def test_a_conflict_line_needs_a_nurse_sentence_and_a_finding_on_the_same_topic():
+    store = FakeRecordStore()
+    store.save_entry(entry("e-1", 1, sentence("Die Klientin hatte keine Schmerzen."),
+                           sentence("Die Aktivität stieg um 40 Prozent.", SourceKind.FINDING)))
+    line = "Widerspruch: Eine Pflegekraft beobachtete eine größere Wunde, die Messung zeigt eine kleinere Fläche."
+    model = ScriptedModel({"changes": [], "open_items": [], "watch_items": [line]})
+    assert build(store, model).watch_items == ()  # nobody dictated anything about a wound
+
+    store = FakeRecordStore()
+    store.save_entry(entry("e-1", 1, sentence("Die Wunde ist größer als beim letzten Mal."),
+                           sentence("Die Wundfläche betrug 4,2 cm².", SourceKind.FINDING)))
+    model = ScriptedModel({"changes": [], "open_items": [], "watch_items": [
+        "Widerspruch: Eine Pflegekraft beobachtete eine größere Wunde, die Messung zeigt 4,2 cm²."]})
+    assert len(build(store, model).watch_items) == 1

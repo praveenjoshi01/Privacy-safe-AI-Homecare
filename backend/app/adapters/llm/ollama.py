@@ -9,6 +9,9 @@ Options (all optional except `model`):
   temperature  default 0
   seed         default 0 (same input, same output where the model allows)
   think        False turns off thinking for models that think (default False)
+  allow_remote true lets `host` point at another machine. Without it any host
+               except localhost, 127.0.0.1 and ::1 is refused when the model
+               is built, so a typo cannot send data off this machine.
   timeout      seconds for one call, default 600
   keep_alive   how long Ollama keeps the model loaded, default "10m"
   num_ctx      context window in tokens, default 8192
@@ -21,12 +24,26 @@ output to it; the shared loop still validates and retries once.
 from __future__ import annotations
 
 import logging
+import time
 from typing import Any
+from urllib.parse import urlparse
 
 from app.adapters.llm._structured import Answer, structured_reply
 from app.ports.language_model import ModelError, ModelReply, ModelRequest, ModelUnavailable
 
 log = logging.getLogger("app.adapters.llm.ollama")
+
+LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1"}
+AVAILABLE_CACHE_SECONDS = 5.0
+
+
+def check_host(host: str, allow_remote: bool) -> None:
+    name = (urlparse(host if "//" in host else f"//{host}").hostname or "").lower()
+    if name not in LOCAL_HOSTS and not allow_remote:
+        raise ValueError(
+            f"the Ollama host '{name or host}' is not this machine; "
+            "set allow_remote: true in the options to allow it"
+        )
 
 
 class OllamaLanguageModel:
@@ -34,6 +51,9 @@ class OllamaLanguageModel:
         self.model = str(options.get("model", ""))
         self.name = name or self.model or "ollama"
         self.host = str(options.get("host", "http://localhost:11434")).rstrip("/")
+        check_host(self.host, bool(options.get("allow_remote", False)))
+        self._checked_at = float("-inf")
+        self._checked_value = False
         self.temperature = options.get("temperature", 0)
         self.seed = options.get("seed", 0)
         self.think = options.get("think", False)
@@ -51,6 +71,15 @@ class OllamaLanguageModel:
         return self._client
 
     def available(self) -> bool:
+        """Is Ollama up and the model pulled? The answer is kept for a few seconds,
+        so a health check does not wait on a server that is down each time."""
+        now = time.monotonic()
+        if now - self._checked_at > AVAILABLE_CACHE_SECONDS:
+            self._checked_value = self._ask_server()
+            self._checked_at = now
+        return self._checked_value
+
+    def _ask_server(self) -> bool:
         if not self.model:
             return False
         try:

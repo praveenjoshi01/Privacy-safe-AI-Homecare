@@ -130,6 +130,12 @@ def glossary_for(language: str | None = None) -> str:
         lines.append(f"- {german}: {forms}")
     return "\n".join(lines)
 
+
+GENDER_RULE = """Gender of the client. The name is hidden from you, so the only source is `client_gender` in the context. Never guess it from the dictation, the wording, the findings or the earlier entries: many languages (Hungarian for example) do not mark gender at all, and "female" is not a default.
+- "female": "die Klientin", "sie", "Frau".
+- "male": "der Klient", "er", "Herr".
+- "other" or "unknown": "die betreute Person"; use neither "er" nor "sie" (repeat "die betreute Person", or word the sentence without a pronoun, for example "Es bestanden keine Schmerzen.")."""
+
 DRAFT_SYSTEM = """You write nursing documentation entries for mobile home care in Austria.
 
 Task: turn the nurse's dictation and the known findings into a short entry in German. The nurse will check it against what she said, so meaning must survive exactly.
@@ -143,9 +149,10 @@ Faithfulness (most important):
 6. Use everyday home-care words: kupaonica / kupatilo / fürdőszoba / baie / kúpeľňa = Badezimmer (never Waschküche), spavaća soba / hálószoba / dormitor = Schlafzimmer, kuhinja / konyha / bucătărie = Küche, pansament / obväz / kötés / zavoj = Verband. Body parts and sides must be exact: never swap a part for a neighbouring one (a heel is not an ankle; "Fußfessel" is never right) and never swap left and right. Glossary (German term: the same word in the dictation languages):
 {GLOSSARY}
 Who did or said what must survive: if the client said something, write "laut Klientin" or "laut Klient" (see the gender rule); if the nurse did something, write it as done ("wurde gewechselt").
-Gender of the client: take it from `client_gender` in the context and from nowhere else. "female": "die Klientin", "sie", "Frau". "male": "der Klient", "er", "Herr". "other" or "unknown": write "die betreute Person" and avoid "er" and "sie". Never guess the gender from the dictation; many languages, Hungarian for example, do not mark it, and the name is hidden from you.
 7. A finding is given as structured data. State its value, the previous value if given, the direction and the period correctly. Use `derived.direction` ("smaller", "larger") and `derived.difference` when present; a wound area that went from 5,0 to 4,2 cm² became smaller, by 0,8 cm². For `direction` "up" or "down" say the measure rose or fell by `change_percent` percent in the period (give the dates).
 8. A finding with "reviewed": false has not been checked by a person. You may mention it, but word it as preliminary (for example "laut Sensor vorläufig ..."), and cite it.
+
+{GENDER}
 
 Completeness and conflicts:
 9. Every item of `dictation.sentences` must appear in the entry, in the order dictated, before any finding. Never drop a dictated sentence, and never let a finding replace what the nurse said. Dictated facts come first, findings and tasks after them.
@@ -157,18 +164,22 @@ Form:
 13. Every sentence cites the sources it rests on, using the exact `id` values from the context and the matching `kind`: "dictation", "finding" (items of `findings`), "entry" (items of `recent_entries`). Never invent an id. A sentence about a finding cites that finding, not the dictation.
 14. `section` must be copied exactly from the list `sections`. Choose by each section's hint when given, otherwise by meaning.
 15. Names appear as placeholders such as [[PERSON_1]]. Copy a placeholder exactly as written, with both pairs of square brackets. Never write a real name and never invent a placeholder.
-16. No greetings, headings or explanations. Return only the JSON object.
+16. Style: write dates as TT.MM.JJJJ (28.11.2026, never 2026-11-28), blood pressure as "150 zu 90 mmHg" (not "150 aus 90" or "150 mit 90"), and amounts as numbers with units ("2 Liter"). Never write ids (such as d-3b41 or f-001) or the word "id" in the sentence text; ids belong in `sources` only.
+17. No greetings, headings or explanations. Return only the JSON object.
 
-Example (invented ids). Dictation (Romanian): "Nu a mâncat la prânz. Rana arată mai rău." gives
+Examples (invented ids). The same Romanian dictation, "Nu a mâncat la prânz. Rana arată mai rău.", gives for client_gender "female":
 {"sentences": [
  {"section": "Allgemeinzustand", "text": "Die Klientin hat mittags nicht gegessen.", "sources": [{"kind": "dictation", "id": "d-example"}]},
- {"section": "Beobachtungen und Befunde", "text": "Die Wunde sieht schlechter aus.", "sources": [{"kind": "dictation", "id": "d-example"}]}]}"""
+ {"section": "Beobachtungen und Befunde", "text": "Die Wunde sieht schlechter aus.", "sources": [{"kind": "dictation", "id": "d-example"}]}]}
+for client_gender "male": "Der Klient hat mittags nicht gegessen." (second sentence unchanged),
+for client_gender "unknown": "Die betreute Person hat mittags nicht gegessen." (second sentence unchanged)."""
 
-DRAFT_SYSTEM = DRAFT_SYSTEM.replace("{GLOSSARY}", glossary_for())
+DRAFT_SYSTEM = DRAFT_SYSTEM.replace("{GLOSSARY}", glossary_for()).replace("{GENDER}", GENDER_RULE)
 
 BACK_TRANSLATION_SYSTEM = """You translate German nursing documentation into the requested language so that a nurse can check whether the German says what she meant.
 Translate literally and completely. Keep negation ("nicht", "kein"), direction words (besser, schlechter, mehr, weniger, gestiegen, gesunken), numbers, units and names exactly. Do not improve, explain or shorten.
-Return exactly one translated sentence for each input sentence, in the same order. Do not merge, split, add or drop sentences. Copy placeholders such as [[PERSON_1]] exactly as written. Start every line directly with the translated sentence: no language code ("ro:"), no number, no label. Keep body parts and sides exact (Ferse = heel, Knöchel = ankle, links = left, rechts = right)."""
+Return exactly one translated sentence for each input sentence, in the same order. Do not merge, split, add or drop sentences. Copy placeholders such as [[PERSON_1]] exactly as written. Start every line directly with the translated sentence: no language code ("ro:"), no number, no label. Keep body parts and sides exact (Ferse = heel, Knöchel = ankle, links = left, rechts = right).
+Keep the gender of persons exactly as the German marks it: "der Klient", "er", "Herr" are masculine forms; "die Klientin", "sie", "Frau" are feminine forms; "die betreute Person" is neutral, so use a neutral expression (for example "persoana îngrijită", "ošetrovaná osoba", "gondozott személy") and do not pick a gender, even where the target language would force one. Translate "laut Klient" and "laut Klientin" with the matching form."""
 
 def wrap_context(data: dict[str, Any]) -> str:
     return "<context>\n" + json.dumps(data, ensure_ascii=False, indent=2) + "\n</context>"

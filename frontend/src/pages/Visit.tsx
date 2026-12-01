@@ -1,0 +1,121 @@
+import { Link, useParams } from 'react-router'
+import * as api from '../api/client'
+import type { Finding } from '../api/client'
+import { Dictate } from '../components/Dictate'
+import { Waiting } from '../components/Status'
+import { useLoad } from '../components/useLoad'
+import { clientName, findingTitle, formatDate, formatTime, payloadText } from '../format'
+
+function FindingItem({ f }: { f: Finding }) {
+  const reviewed = f.review.status === 'reviewed'
+  return (
+    <li>
+      <strong>{findingTitle(f)}</strong>{' '}
+      <span className={`badge ${reviewed ? 'approved' : 'preliminary'}`}>
+        {reviewed ? 'reviewed' : 'not yet reviewed'}
+      </span>
+      <div className="hint">
+        {formatDate(f.period.start)}
+        {f.period.end !== f.period.start && ` to ${formatDate(f.period.end)}`}, confidence{' '}
+        {f.confidence}
+      </div>
+      <div>{payloadText(f.payload)}</div>
+    </li>
+  )
+}
+
+export default function Visit() {
+  const { visitId = '' } = useParams()
+  const context = useLoad(() => api.getContext(visitId), `context-${visitId}`)
+  const entries = useLoad(() => api.listEntries(visitId), `entries-${visitId}`)
+
+  return (
+    <>
+      <p>
+        <Link to="/">← My visits</Link>
+      </p>
+      <Waiting result={context.result}>
+        {(c) => (
+          <>
+            <h1>{clientName(c.client)}</h1>
+            <p className="hint">
+              Born {formatDate(c.client.birth_date)} · visit {formatTime(c.visit.started_at)}
+            </p>
+
+            <section aria-labelledby="entries-h">
+              <h2 id="entries-h">Entries for this visit</h2>
+              <Waiting result={entries.result}>
+                {(list) =>
+                  list.length === 0 ? (
+                    <p>No entry yet.</p>
+                  ) : (
+                    <ul className="plain">
+                      {list.map((e) => (
+                        <li key={e.id}>
+                          <Link to={`/entries/${e.id}`}>
+                            {formatTime(e.created_at)} <span className={`badge ${e.status}`}>{e.status}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )
+                }
+              </Waiting>
+            </section>
+
+            <Dictate visitId={visitId} />
+
+            <section aria-labelledby="findings-h">
+              <h2 id="findings-h">Findings</h2>
+              {c.findings.length === 0 ? (
+                <p>No findings.</p>
+              ) : (
+                <ul className="plain">
+                  {c.findings.map((f) => (
+                    <FindingItem key={f.id} f={f} />
+                  ))}
+                </ul>
+              )}
+            </section>
+
+            <section aria-labelledby="tasks-h">
+              <h2 id="tasks-h">Open tasks</h2>
+              {c.open_tasks.length === 0 ? (
+                <p>No open tasks.</p>
+              ) : (
+                <ul className="plain">
+                  {c.open_tasks.map((t) => (
+                    <li key={t.id}>{t.description}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+
+            <section aria-labelledby="recent-h">
+              <h2 id="recent-h">Recent entries</h2>
+              {c.recent_entries.length === 0 ? (
+                <p>No earlier entries.</p>
+              ) : (
+                c.recent_entries.map((e) => (
+                  <article key={e.id} className="card">
+                    <div className="hint">{formatTime(e.approved_at ?? e.created_at)}</div>
+                    {e.sentences.map((s, i) => (
+                      <p key={i}>
+                        <span className="hint">{s.section}: </span>
+                        {s.text}
+                      </p>
+                    ))}
+                  </article>
+                ))
+              )}
+            </section>
+
+            <p>
+              <Link to={`/clients/${c.client.id}/handover`}>Handover for {clientName(c.client)}</Link>
+            </p>
+          </>
+        )}
+      </Waiting>
+    </>
+  )
+}

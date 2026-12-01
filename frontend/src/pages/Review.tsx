@@ -6,7 +6,8 @@ import { useAuth } from '../auth'
 import { explain } from '../errors'
 import { ErrorLine, Waiting } from '../components/Status'
 import { useLoad } from '../components/useLoad'
-import { KIND_LABEL, clientName, formatTime } from '../format'
+import { UserLabel } from '../components/UserLabel'
+import { KIND_LABEL, clientName, formatTime, sectionOrder } from '../format'
 
 type Line = { section: string; text: string }
 
@@ -46,6 +47,8 @@ export default function Review() {
   const [error, setError] = useState<string | null>(null)
   const initial = (location.state as { rejected?: Rejected[] } | null)?.rejected ?? []
   const [rejected] = useState<Rejected[]>(initial)
+  // A dictation that was spoken is shown open; a typed one is folded.
+  const spoken = (location.state as { spoken?: boolean } | null)?.spoken === true
 
   async function act(make: () => Promise<EntryView>) {
     setBusy(true)
@@ -77,7 +80,8 @@ export default function Review() {
         const canAct = mine && isDraft
         const translated = entry.back_translation_language
         const incomplete = !!translated && entry.back_translation.length < entry.sentences.length
-        const same = entry.sentences.map((s) => ({ section: s.section, text: s.text }))
+        const order = sectionOrder(entry.sentences, sections)
+        const same = order.map((i) => ({ section: entry.sentences[i].section, text: entry.sentences[i].text }))
         let lastSection = ''
 
         return (
@@ -91,7 +95,8 @@ export default function Review() {
             </h1>
             <p className="hint">
               Written {formatTime(entry.created_at)}
-              {entry.model && <> with model {entry.model}</>}
+              {entry.model && <> by model {entry.model}</>}
+              {' · '}author <UserLabel id={entry.author_id} />
               {entry.approved_at && <> · approved {formatTime(entry.approved_at)}</>}
             </p>
             {!isDraft && (
@@ -158,11 +163,20 @@ export default function Review() {
                 </div>
               </form>
             ) : (
+              <>
+              {entry.transcript && (
+                <details className="transcript heard" open={spoken}>
+                  <summary>What the system heard ({langName(entry.transcript_language)})</summary>
+                  <blockquote lang={entry.transcript_language}>{entry.transcript}</blockquote>
+                  <p className="hint">Check this against what you said before you trust the draft.</p>
+                </details>
+              )}
               <section aria-labelledby="draft-h">
                 <h2 id="draft-h">{isDraft ? 'Draft' : 'Entry'}</h2>
                 {entry.sentences.length === 0 && <p>The draft has no sentences.</p>}
                 <ol className="pairs">
-                  {entry.sentences.map((s, i) => {
+                  {order.map((i) => {
+                    const s = entry.sentences[i]
                     const heading = s.section !== lastSection ? s.section : null
                     lastSection = s.section
                     return (
@@ -186,6 +200,7 @@ export default function Review() {
                   })}
                 </ol>
               </section>
+              </>
             )}
 
             {rejected.length > 0 && (
@@ -262,12 +277,6 @@ export default function Review() {
               </div>
             )}
 
-            {entry.transcript && (
-              <details className="transcript">
-                <summary>What was dictated ({langName(entry.transcript_language)})</summary>
-                <blockquote>{entry.transcript}</blockquote>
-              </details>
-            )}
 
             {entry.status === 'approved' && mine && (
               <p>

@@ -22,6 +22,8 @@ export function explain(e: unknown): string {
       if (/language/i.test(e.detail)) return 'This language is not supported. Choose another spoken language.'
       return e.detail
     default:
+      if (e.status >= 500)
+        return 'The server could not do this (an internal error). Try again; if it keeps failing, tell the person running the demo.'
       return e.detail || 'Something went wrong. Try again.'
   }
 }

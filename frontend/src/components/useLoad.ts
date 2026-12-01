@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { explain } from '../errors'
 
 export type Loaded<T> =
   | { state: 'loading' }
@@ -16,7 +17,7 @@ export function useLoad<T>(load: () => Promise<T>, key: string) {
     setResult({ state: 'loading' })
     run().then(
       (data) => live && setResult({ state: 'ready', data }),
-      (e: Error) => live && setResult({ state: 'error', message: e.message }),
+      (e: unknown) => live && setResult({ state: 'error', message: explain(e) }),
     )
     return () => {
       live = false

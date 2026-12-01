@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import * as api from '../api/client'
 import { ApiError } from '../api/client'
+import { Compare } from '../components/Compare'
 import { Dictate } from '../components/Dictate'
 import { Recorder } from '../components/Recorder'
 import { explain } from '../errors'
@@ -102,7 +103,7 @@ describe('dictate screen', () => {
     renderDictate()
     await userEvent.type(screen.getByLabelText('What happened during the visit?'), 'Bine.')
     await userEvent.click(screen.getByRole('button', { name: 'Create draft' }))
-    expect(await screen.findByText(/Drafting, this takes about a minute/)).toBeInTheDocument()
+    expect(await screen.findByText(/Drafting. This usually takes about a minute/)).toBeInTheDocument()
     expect(screen.getByLabelText('What happened during the visit?')).toBeDisabled()
     expect(screen.getByLabelText('Model')).toBeDisabled()
   })
@@ -125,6 +126,35 @@ describe('dictate screen', () => {
     await userEvent.upload(screen.getByLabelText('or choose an audio file'), file)
     await userEvent.click(screen.getByRole('button', { name: 'Create draft from audio' }))
     await waitFor(() => expect(m.dictateAudio).toHaveBeenCalledWith('v-01', file, 'ro', 'fake'))
+  })
+})
+
+describe('compare models', () => {
+  const entry = { id: 'e-1', model: 'gemma', transcript: 'Bine.', transcript_language: 'ro' } as never
+
+  it('drafts the same dictation again with another available model', async () => {
+    m.getModels.mockResolvedValue({
+      models: [
+        { name: 'gemma', available: true },
+        { name: 'claude', available: false },
+        { name: 'qwen', available: true },
+      ],
+      default: 'gemma',
+    })
+    m.dictateText.mockResolvedValue({ entry: { id: 'e-2' } } as never)
+    const created = vi.fn()
+    render(<Compare visitId="v-01" entry={entry} onCreated={created} />)
+    expect(await screen.findByRole('option', { name: 'qwen' })).toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'claude' })).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'Compare models' }))
+    await waitFor(() => expect(created).toHaveBeenCalledWith('e-2'))
+    expect(m.dictateText).toHaveBeenCalledWith('v-01', 'Bine.', 'ro', 'qwen')
+  })
+
+  it('says so when there is no other model', async () => {
+    m.getModels.mockResolvedValue({ models: [{ name: 'gemma', available: true }], default: 'gemma' })
+    render(<Compare visitId="v-01" entry={entry} onCreated={vi.fn()} />)
+    expect(await screen.findByText(/No other model/)).toBeInTheDocument()
   })
 })
 

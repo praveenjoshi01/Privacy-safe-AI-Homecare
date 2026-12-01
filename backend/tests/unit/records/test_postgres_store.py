@@ -1,8 +1,9 @@
 """The Postgres FHIR R4 store, against a real database.
 
-These tests need Postgres. They use TEST_DATABASE_URL (default: the local
-`homecare_test` database) and wipe it. When the database cannot be reached
-they are skipped with a reason, never silently passed.
+These tests need Postgres. They use their own database, `homecare_test_records`
+(or RECORDS_TEST_DATABASE_URL), and wipe it, so they never collide with the
+Tester's runs on `homecare_test`, and never touch `homecare`. When the database
+cannot be reached they are skipped with a reason, never silently passed.
 """
 
 from __future__ import annotations
@@ -27,7 +28,9 @@ from app.domain.models import (
 )
 from app.domain.seed import load_seed
 
-TEST_DSN = os.environ.get("TEST_DATABASE_URL", "postgresql://localhost:5432/homecare_test")
+TEST_DSN = os.environ.get(
+    "RECORDS_TEST_DATABASE_URL", "postgresql://localhost:5432/homecare_test_records"
+)
 NOW = datetime(2026, 12, 2, 9, 0, tzinfo=UTC)
 
 
@@ -134,6 +137,13 @@ def test_rule_2_an_approved_or_discarded_entry_cannot_change(store):
     assert store.get_entry("e-1").transcript == "Obosită."
 
 
+def test_rule_4_only_the_author_can_approve(store):
+    store.save_entry(a_draft())
+    with pytest.raises(InvalidState):
+        store.save_entry(replace(approved(a_draft()), approved_by="n-02"))
+    assert store.get_entry("e-1").status is EntryStatus.DRAFT
+
+
 def test_rule_3_a_draft_or_discarded_entry_cannot_carry_an_approver(store):
     with pytest.raises(InvalidState):
         store.save_entry(replace(a_draft(), approved_by="n-01", approved_at=NOW))
@@ -190,6 +200,51 @@ def test_the_database_itself_refuses_an_approved_entry_without_an_approver(pg):
                 (psycopg.types.json.Jsonb(composition),),
             )
         assert raised.value.diag.constraint_name == "entry_approval_complete"
+
+
+def test_the_database_itself_refuses_an_approver_who_is_not_the_author(pg):
+    import psycopg
+
+    composition, provenance = fhir.entry_to_fhir(approved(a_draft(), NOW))
+    composition["attester"][0]["party"] = {"reference": "Practitioner/n-02"}  # JSON and column agree
+    with psycopg.connect(TEST_DSN) as conn:
+        conn.execute(
+            "insert into entry_provenance (entry_id, resource) values (%s, %s)",
+            ("e-1", psycopg.types.json.Jsonb(provenance)),
+        )
+        with pytest.raises(psycopg.errors.CheckViolation) as raised:
+            conn.execute(
+                "insert into entry (id, patient_id, encounter_id, author_id, status, created_at,"
+                " approved_by, approved_at, resource) values ('e-1', 'c-01', 'v-01', 'n-01',"
+                " 'final', now(), 'n-02', %s, %s)",
+                (NOW, psycopg.types.json.Jsonb(composition)),
+            )
+        assert raised.value.diag.constraint_name == "entry_approver_is_author"
+
+
+def test_the_database_refuses_to_approve_an_existing_draft_by_raw_update(pg):
+    import psycopg
+
+    pg.save_entry(a_draft())
+    with psycopg.connect(TEST_DSN) as conn:
+        with pytest.raises(psycopg.errors.CheckViolation) as raised:
+            conn.execute("update entry set status = 'final' where id = 'e-1'")
+        assert raised.value.diag.constraint_name == "entry_approval_complete"
+    assert pg.get_entry("e-1").status is EntryStatus.DRAFT
+
+
+def test_reset_is_refused_on_a_database_that_is_not_a_test_database():
+    with pytest.raises(ValueError, match="test database"):
+        postgres_fhir_r4.build({"dsn": "postgresql://localhost:5432/homecare", "reset": True})
+    with pytest.raises(ValueError, match="test database"):
+        postgres_fhir_r4.build({"database": "homecare", "reset": True})
+
+
+def test_the_database_option_names_another_database_on_the_server(monkeypatch):
+    monkeypatch.setenv("DATABASE_URL", "postgresql://localhost:5432/homecare")
+    from app.adapters.records.connection import resolve_dsn
+
+    assert resolve_dsn({"database": "homecare_test"}).endswith("/homecare_test")
 
 
 def test_the_database_itself_freezes_an_approved_entry_and_forbids_deleting(pg):

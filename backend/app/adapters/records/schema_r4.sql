@@ -6,6 +6,7 @@
 --
 -- The approval rule (decision G5) lives in the entry table, not in Python:
 --   entry_approval_complete        a final entry has an approver and a time
+--   entry_approver_is_author       whoever approves is the author of the entry (rule 4)
 --   entry_approver_only_when_final only a final entry has an approver
 --   entry_resource_matches_columns the FHIR JSON says what the columns say
 --   entry_status_known             status is preliminary, final or entered-in-error
@@ -124,3 +125,9 @@ end $$;
 drop trigger if exists entry_provenance_frozen on entry_provenance;
 create trigger entry_provenance_frozen before insert or update or delete on entry_provenance
     for each row execute function entry_provenance_frozen();
+
+-- Rule 4, added in Wave 2. `create table if not exists` does not touch an
+-- existing table, so the check is added separately.
+alter table entry drop constraint if exists entry_approver_is_author;
+alter table entry add constraint entry_approver_is_author
+    check (approved_by is null or approved_by = author_id);

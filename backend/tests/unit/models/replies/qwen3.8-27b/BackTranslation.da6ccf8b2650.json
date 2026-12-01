@@ -1,0 +1,11 @@
+{
+  "reply": {
+    "sentences": [
+      "Clienta a dormit prost.",
+      "Rana de la călcâi arată mai bine.",
+      "Conform senzorului, activitatea nocturnă a crescut provizoriu cu 40 % în perioada 28.11.2026 până la 30.11.2026.",
+      "Conform documentației, rana de la călcâiul stâng a devenit mai mică la data de 29.11.2026, suprafața a fost de 4,2 cm² (până acum 5,0 cm², diferență 0,8 cm²)."
+    ]
+  },
+  "raw_text": "{\n  \"sentences\": [\n    \"Clienta a dormit prost.\",\n    \"Rana de la călcâi arată mai bine.\",\n    \"Conform senzorului, activitatea nocturnă a crescut provizoriu cu 40 % în perioada 28.11.2026 până la 30.11.2026.\",\n    \"Conform documentației, rana de la călcâiul stâng a devenit mai mică la data de 29.11.2026, suprafața a fost de 4,2 cm² (până acum 5,0 cm², diferență 0,8 cm²).\"\n  ]\n}"
+}

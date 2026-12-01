@@ -1,0 +1,47 @@
+{
+  "reply": {
+    "sentences": [
+      {
+        "section": "Allgemeinzustand",
+        "text": "Der Klient ist heute Morgen im Badezimmer gestürzt, hat sich aber nicht verletzt.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-8d85885b19"
+          }
+        ]
+      },
+      {
+        "section": "Allgemeinzustand",
+        "text": "Der Klient hat Schmerzen im linken Knie.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-8d85885b19"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Die Wunde am linken Fersenbereich ist von 5,0 cm² auf 4,2 cm² geschrumpft.",
+        "sources": [
+          {
+            "kind": "finding",
+            "id": "f-002"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Laut Sensor ist die nächtliche Aktivität im Zeitraum vom 2026-11-28 bis 2026-11-30 um 40 Prozent gestiegen (vorläufig).",
+        "sources": [
+          {
+            "kind": "finding",
+            "id": "f-001"
+          }
+        ]
+      }
+    ]
+  },
+  "raw_text": "{\"sentences\": [\n  {\"section\": \"Allgemeinzustand\", \"text\": \"Der Klient ist heute Morgen im Badezimmer gestürzt, hat sich aber nicht verletzt.\", \"sources\": [{\"kind\": \"dictation\", \"id\": \"d-8d85885b19\"}]},\n  {\"section\": \"Allgemeinzustand\", \"text\": \"Der Klient hat Schmerzen im linken Knie.\", \"sources\": [{\"kind\": \"dictation\", \"id\": \"d-8d85885b19\"}]},\n  {\"section\": \"Beobachtungen und Befunde\", \"text\": \"Die Wunde am linken Fersenbereich ist von 5,0 cm² auf 4,2 cm² geschrumpft.\", \"sources\": [{\"kind\": \"finding\", \"id\": \"f-002\"}]},\n  {\"section\": \"Beobachtungen und Befunde\", \"text\": \"Laut Sensor ist die nächtliche Aktivität im Zeitraum vom 2026-11-28 bis 2026-11-30 um 40 Prozent gestiegen (vorläufig).\", \"sources\": [{\"kind\": \"finding\", \"id\": \"f-001\"}]}\n]\n}"
+}

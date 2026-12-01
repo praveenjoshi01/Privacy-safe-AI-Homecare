@@ -6,9 +6,12 @@ Wave 0 skeleton; Developer B owns it.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, replace
+from datetime import date
+from typing import Any
 
-from app.domain.models import Context, Sentence, SourceKind
+from app.domain.models import Context, Finding, Sentence, SourceKind
 
 
 @dataclass(frozen=True)
@@ -37,8 +40,17 @@ def check(
     preliminary (decision G6). `nurse_id` makes that nurse a valid source,
     for sentences typed or edited during review.
 
-    This proves that a source exists, not that it supports the sentence.
-    Whether the content is faithful is measured by the evaluation.
+    Two more rules, for sentences that cite a finding (the findings are
+    structured, so code can check them without a model):
+    - every number in the sentence must be in the cited findings (a value,
+      a previous value, their difference, or a part of the period dates),
+      or in the dictation when the sentence cites it as well;
+    - the sentence must not say the opposite of the finding's direction
+      (for example "gestiegen" for a value that fell).
+
+    For sentences that cite only the dictation, only the existence of the
+    source is proved. Whether the content is faithful is measured by the
+    evaluation.
     """
     valid = context.source_ids()
     if nurse_id is not None:
@@ -61,6 +73,10 @@ def check(
             names = ", ".join(f"{s.kind.value}:{s.id}" for s in unknown)
             rejected.append(Rejected(sentence, f"source not in context: {names}"))
             continue
+        problem = _finding_problem(sentence, context)
+        if problem:
+            rejected.append(Rejected(sentence, problem))
+            continue
         preliminary = any(
             s.kind is SourceKind.FINDING
             and (finding := context.finding(s.id)) is not None
@@ -69,3 +85,105 @@ def check(
         )
         accepted.append(replace(sentence, preliminary=preliminary))
     return CheckResult(tuple(accepted), tuple(rejected))
+
+
+_DATE = re.compile(r"\b(\d{1,2})\.\s?(\d{1,2})\.(?:\s?(\d{4}))?")
+_ISO_DATE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
+_ID = re.compile(r"\b[a-z]{1,3}-[\w]+\b")
+_NUMBER = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)?")
+_UP_WORDS = ("gestiegen", "angestiegen", "zugenommen", "erhöht", "höher", "größer", "vergrößert",
+             "vermehrt")
+_DOWN_WORDS = ("gesunken", "abgenommen", "verringert", "reduziert", "zurückgegangen", "geringer",
+               "kleiner", "verkleinert", "weniger", "abgefallen")
+
+
+def _finding_problem(sentence: Sentence, context: Context) -> str | None:
+    findings = [
+        f
+        for ref in sentence.sources
+        if ref.kind is SourceKind.FINDING and (f := context.finding(ref.id)) is not None
+    ]
+    if not findings:
+        return None
+
+    allowed: set[float] = set()
+    for finding in findings:
+        allowed |= _numbers_of(finding)
+    if any(ref.kind is SourceKind.DICTATION for ref in sentence.sources) and context.dictation:
+        allowed |= {_to_number(m) for m in _NUMBER.findall(context.dictation.text)}
+    text = _ID.sub(" ", _ISO_DATE.sub(lambda m: f"{m[3]}.{m[2]}.{m[1]}", sentence.text))
+    for match in _DATE.finditer(text):
+        day, month, year = int(match[1]), int(match[2]), int(match[3]) if match[3] else None
+        if not any(_in_period(f, day, month, year) for f in findings):
+            return f"date {match[0]} is outside the cited finding's period"
+    text = _DATE.sub(" ", text)
+    for token in _NUMBER.findall(text):
+        if round(_to_number(token), 2) not in allowed:
+            return f"number {token} is not in the cited finding"
+
+    lowered = sentence.text.lower()
+    for finding in findings:
+        direction = _direction_of(finding)
+        if direction == "up" and _says(lowered, _DOWN_WORDS) and not _says(lowered, _UP_WORDS):
+            return "the sentence says the value fell, the finding says it rose"
+        if direction == "down" and _says(lowered, _UP_WORDS) and not _says(lowered, _DOWN_WORDS):
+            return "the sentence says the value rose, the finding says it fell"
+    return None
+
+
+def _in_period(finding: Finding, day: int, month: int, year: int | None) -> bool:
+    year = year or finding.period.end.year
+    try:
+        when = date(year, month, day)
+    except ValueError:
+        return False
+    return finding.period.start <= when <= finding.period.end
+
+
+def _says(text: str, words: tuple[str, ...]) -> bool:
+    return any(word in text for word in words)
+
+
+def _to_number(token: str) -> float:
+    return round(float(token.replace(",", ".")), 2)
+
+
+def _numbers_of(finding: Finding) -> set[float]:
+    found: set[float] = set()
+
+    def walk(value: Any) -> None:
+        if isinstance(value, bool):
+            return
+        if isinstance(value, (int, float)):
+            found.add(round(float(value), 2))
+        elif isinstance(value, dict):
+            for item in value.values():
+                walk(item)
+        elif isinstance(value, list):
+            for item in value:
+                walk(item)
+
+    walk(finding.payload)
+    value, previous = finding.payload.get("value"), finding.payload.get("previous_value")
+    if isinstance(value, (int, float)) and isinstance(previous, (int, float)):
+        found.add(round(abs(float(value) - float(previous)), 2))
+        if previous:
+            found.add(round(abs(value - previous) / abs(previous) * 100, 1))
+            found.add(round(abs(value - previous) / abs(previous) * 100))
+    for day in (finding.period.start, finding.period.end):
+        found |= _date_numbers(day)
+    return found
+
+
+def _date_numbers(day: date) -> set[float]:
+    return {float(day.day), float(day.month), float(day.year), float(day.year % 100)}
+
+
+def _direction_of(finding: Finding) -> str | None:
+    direction = finding.payload.get("direction")
+    if direction in ("up", "down"):
+        return str(direction)
+    value, previous = finding.payload.get("value"), finding.payload.get("previous_value")
+    if isinstance(value, (int, float)) and isinstance(previous, (int, float)) and value != previous:
+        return "up" if value > previous else "down"
+    return None

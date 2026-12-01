@@ -1,0 +1,11 @@
+{
+  "reply": {
+    "sentences": [
+      "Klijentkinja nije imala danas bolova.",
+      "Krvni pritisak je bio 150/90 mmHg i bio je nešto viši nego juče.",
+      "Prema senzoru, noćna aktivnost u periodu od 28.11.2026. do 30.11.2026. privremeno je porasla za 40 odsto.",
+      "Rana na levoj peti je 29.11.2026. postala manja i iznosila je 4,2 cm², što odgovara smanjenju od 0,8 cm² u odnosu na prethodnu vrednost od 5,0 cm²."
+    ]
+  },
+  "raw_text": "{\n  \"sentences\": [\n    \"Klijentkinja nije imala danas bolova.\",\n    \"Krvni pritisak je bio 150/90 mmHg i bio je nešto viši nego juče.\",\n    \"Prema senzoru, noćna aktivnost u periodu od 28.11.2026. do 30.11.2026. privremeno je porasla za 40 odsto.\",\n    \"Rana na levoj peti je 29.11.2026. postala manja i iznosila je 4,2 cm², što odgovara smanjenju od 0,8 cm² u odnosu na prethodnu vrednost od 5,0 cm².\"\n  ]\n}"
+}

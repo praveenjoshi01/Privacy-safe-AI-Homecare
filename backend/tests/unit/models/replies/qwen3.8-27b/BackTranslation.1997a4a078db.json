@@ -1,0 +1,12 @@
+{
+  "reply": {
+    "sentences": [
+      "Rana na peti je veća nego prošlog puta.",
+      "Klijentica odbija tablete za spavanje.",
+      "Prema senzoru, noćna aktivnost je privremeno porasla za 40 % u razdoblju od 28.11.2026. do 30.11.2026.",
+      "Prema dokumentaciji, rana na lijevoj peti izmjerena je 29.11.2026. s površinom od 4,2 cm², što odgovara smanjenju za 0,8 cm² u odnosu na prethodnu vrijednost od 5,0 cm².",
+      "Obiteljski liječnik treba biti kontaktiran zbog lijekova za spavanje."
+    ]
+  },
+  "raw_text": "{\n  \"sentences\": [\n    \"Rana na peti je veća nego prošlog puta.\",\n    \"Klijentica odbija tablete za spavanje.\",\n    \"Prema senzoru, noćna aktivnost je privremeno porasla za 40 % u razdoblju od 28.11.2026. do 30.11.2026.\",\n    \"Prema dokumentaciji, rana na lijevoj peti izmjerena je 29.11.2026. s površinom od 4,2 cm², što odgovara smanjenju za 0,8 cm² u odnosu na prethodnu vrijednost od 5,0 cm².\",\n    \"Obiteljski liječnik treba biti kontaktiran zbog lijekova za spavanje.\"\n  ]\n}"
+}

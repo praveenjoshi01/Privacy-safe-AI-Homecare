@@ -1,0 +1,11 @@
+{
+  "reply": {
+    "sentences": [
+      "Klijent je jutros pao u kupaonici, ali se nije ozlijedio.",
+      "Klijent ima bolove u lijevom koljenu.",
+      "Rana na lijevom području pete se smanjila s 5,0 cm² na 4,2 cm².",
+      "Prema senzoru, noćna aktivnost u razdoblju od 2026-11-28 do 2026-11-30 porasla je za 40 posto (privremeno)."
+    ]
+  },
+  "raw_text": "{\n  \"sentences\": [\n    \"Klijent je jutros pao u kupaonici, ali se nije ozlijedio.\",\n    \"Klijent ima bolove u lijevom koljenu.\",\n    \"Rana na lijevom području pete se smanjila s 5,0 cm² na 4,2 cm².\",\n    \"Prema senzoru, noćna aktivnost u razdoblju od 2026-11-28 do 2026-11-30 porasla je za 40 posto (privremeno).\"\n  ]\n}"
+}

@@ -1,0 +1,57 @@
+{
+  "reply": {
+    "sentences": [
+      {
+        "section": "Allgemeinzustand",
+        "text": "Die Wunde an der Ferse ist größer als beim letzten Mal.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-7955013b59"
+          }
+        ]
+      },
+      {
+        "section": "Allgemeinzustand",
+        "text": "Die Patientin lehnt Schlafmittel ab.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-7955013b59"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Die Wunde an der Ferse ist von 5,0 cm² auf 4,2 cm² geschrumpft, um 0,8 cm².",
+        "sources": [
+          {
+            "kind": "finding",
+            "id": "f-002"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Laut Sensor ist die nächtliche Aktivität zwischen dem 2026-11-28 und dem 2026-11-30 um 40 Prozent gestiegen (vorläufig).",
+        "sources": [
+          {
+            "kind": "finding",
+            "id": "f-001"
+          }
+        ]
+      },
+      {
+        "section": "Offene Punkte",
+        "text": "Der Hausarzt soll wegen der Schlafmedikation kontaktiert werden.",
+        "sources": [
+          {
+            "kind": "task",
+            "id": "t-01"
+          }
+        ]
+      }
+    ]
+  },
+  "raw_text": "{\"sentences\": [\n  {\"section\": \"Allgemeinzustand\", \"text\": \"Die Wunde an der Ferse ist größer als beim letzten Mal.\", \"sources\": [{\"kind\": \"dictation\", \"id\": \"d-7955013b59\"}]},\n  {\"section\": \"Allgemeinzustand\", \"text\": \"Die Patientin lehnt Schlafmittel ab.\", \"sources\": [{\"kind\": \"dictation\", \"id\": \"d-7955013b59\"}]},\n  {\"section\": \"Beobachtungen und Befunde\", \"text\": \"Die Wunde an der Ferse ist von 5,0 cm² auf 4,2 cm² geschrumpft, um 0,8 cm².\", \"sources\": [{\"kind\": \"finding\", \"id\": \"f-002\"}]},\n  {\"section\": \"Beobachtungen und Befunde\", \"text\": \"Laut Sensor ist die nächtliche Aktivität zwischen dem 2026-11-28 und dem 2026-11-30 um 40 Prozent gestiegen (vorläufig).\", \"sources\": [{\"kind\": \"finding\", \"id\": \"f-001\"}]},\n  {\"section\": \"Offene Punkte\", \"text\": \"Der Hausarzt soll wegen der Schlafmedikation kontaktiert werden.\", \"sources\": [{\"kind\": \"task\", \"id\": \"t-01\"}]}\n]}"
+}

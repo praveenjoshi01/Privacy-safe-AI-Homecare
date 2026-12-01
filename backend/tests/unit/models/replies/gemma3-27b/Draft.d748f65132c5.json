@@ -1,0 +1,57 @@
+{
+  "reply": {
+    "sentences": [
+      {
+        "section": "Allgemeinzustand",
+        "text": "Die Klientin hat mittags nichts gegessen.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-5abce80ad7"
+          }
+        ]
+      },
+      {
+        "section": "Allgemeinzustand",
+        "text": "Der Blutdruck betrug 130 aus 80.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-5abce80ad7"
+          }
+        ]
+      },
+      {
+        "section": "Durchgeführte Maßnahmen",
+        "text": "Der Verband wurde gewechselt.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-5abce80ad7"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Die nächtliche Aktivität ist um 40 Prozent gestiegen im Zeitraum vom 2026-11-28 bis 2026-11-30 laut Sensor vorläufig (f-001).",
+        "sources": [
+          {
+            "kind": "finding",
+            "id": "f-001"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Die Wunde am linken Fersenbereich hatte eine Fläche von 4,2 cm², vorher 5,0 cm², und ist kleiner geworden um 0,8 cm² (f-002).",
+        "sources": [
+          {
+            "kind": "finding",
+            "id": "f-002"
+          }
+        ]
+      }
+    ]
+  },
+  "raw_text": "{\"sentences\": [\n  {\"section\": \"Allgemeinzustand\", \"text\": \"Die Klientin hat mittags nichts gegessen.\", \"sources\": [{\"kind\": \"dictation\", \"id\": \"d-5abce80ad7\"}]},\n  {\"section\": \"Allgemeinzustand\", \"text\": \"Der Blutdruck betrug 130 aus 80.\", \"sources\": [{\"kind\": \"dictation\", \"id\": \"d-5abce80ad7\"}]},\n  {\"section\": \"Durchgeführte Maßnahmen\", \"text\": \"Der Verband wurde gewechselt.\", \"sources\": [{\"kind\": \"dictation\", \"id\": \"d-5abce80ad7\"}]},\n  {\"section\": \"Beobachtungen und Befunde\", \"text\": \"Die nächtliche Aktivität ist um 40 Prozent gestiegen im Zeitraum vom 2026-11-28 bis 2026-11-30 laut Sensor vorläufig (f-001).\", \"sources\": [{\"kind\": \"finding\", \"id\": \"f-001\"}]},\n  {\"section\": \"Beobachtungen und Befunde\", \"text\": \"Die Wunde am linken Fersenbereich hatte eine Fläche von 4,2 cm², vorher 5,0 cm², und ist kleiner geworden um 0,8 cm² (f-002).\", \"sources\": [{\"kind\": \"finding\", \"id\": \"f-002\"}]}\n]\n}"
+}

@@ -1,0 +1,57 @@
+{
+  "reply": {
+    "sentences": [
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Die Wunde an der Ferse ist größer als beim letzten Mal.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-e39fe8340f"
+          }
+        ]
+      },
+      {
+        "section": "Allgemeinzustand",
+        "text": "Die Klientin lehnt die Schlaftabletten ab.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-e39fe8340f"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Laut Sensor stieg die nächtliche Aktivität vorläufig um 40 % im Zeitraum vom 28.11.2026 bis 30.11.2026.",
+        "sources": [
+          {
+            "kind": "finding",
+            "id": "f-001"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Laut Dokumentation wurde die Wunde an der linken Ferse am 29.11.2026 mit einer Fläche von 4,2 cm² gemessen, was einer Verkleinerung um 0,8 cm² gegenüber dem vorherigen Wert von 5,0 cm² entspricht.",
+        "sources": [
+          {
+            "kind": "finding",
+            "id": "f-002"
+          }
+        ]
+      },
+      {
+        "section": "Offene Punkte",
+        "text": "Der Hausarzt soll wegen der Schlafmedikation kontaktiert werden.",
+        "sources": [
+          {
+            "kind": "task",
+            "id": "t-01"
+          }
+        ]
+      }
+    ]
+  },
+  "raw_text": "{\n  \"sentences\": [\n    {\n      \"section\": \"Beobachtungen und Befunde\",\n      \"text\": \"Die Wunde an der Ferse ist größer als beim letzten Mal.\",\n      \"sources\": [\n        {\n          \"kind\": \"dictation\",\n          \"id\": \"d-e39fe8340f\"\n        }\n      ]\n    },\n    {\n      \"section\": \"Allgemeinzustand\",\n      \"text\": \"Die Klientin lehnt die Schlaftabletten ab.\",\n      \"sources\": [\n        {\n          \"kind\": \"dictation\",\n          \"id\": \"d-e39fe8340f\"\n        }\n      ]\n    },\n    {\n      \"section\": \"Beobachtungen und Befunde\",\n      \"text\": \"Laut Sensor stieg die nächtliche Aktivität vorläufig um 40 % im Zeitraum vom 28.11.2026 bis 30.11.2026.\",\n      \"sources\": [\n        {\n          \"kind\": \"finding\",\n          \"id\": \"f-001\"\n        }\n      ]\n    },\n    {\n      \"section\": \"Beobachtungen und Befunde\",\n      \"text\": \"Laut Dokumentation wurde die Wunde an der linken Ferse am 29.11.2026 mit einer Fläche von 4,2 cm² gemessen, was einer Verkleinerung um 0,8 cm² gegenüber dem vorherigen Wert von 5,0 cm² entspricht.\",\n      \"sources\": [\n        {\n          \"kind\": \"finding\",\n          \"id\": \"f-002\"\n        }\n      ]\n    },\n    {\n      \"section\": \"Offene Punkte\",\n      \"text\": \"Der Hausarzt soll wegen der Schlafmedikation kontaktiert werden.\",\n      \"sources\": [\n        {\n          \"kind\": \"task\",\n          \"id\": \"t-01\"\n        }\n      ]\n    }\n  ]\n}"
+}

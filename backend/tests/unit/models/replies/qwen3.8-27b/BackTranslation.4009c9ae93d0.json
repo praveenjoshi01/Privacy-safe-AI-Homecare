@@ -1,0 +1,11 @@
+{
+  "reply": {
+    "sentences": [
+      "Klijent je jutros pao u kupaonici, ali se pri tome nije ozlijedio.",
+      "Lijeva koljena boli.",
+      "Prema senzoru, noćna aktivitet je u razdoblju od 28.11.2026. do 30.11.2026. privremeno porasla za 40 posto.",
+      "Prema dokumentaciji, rana na lijevom peti je 29.11.2026. postala manja, površina je iznosila 4,2 cm², prethodno 5,0 cm², razlika od 0,8 cm²."
+    ]
+  },
+  "raw_text": "{\n  \"sentences\": [\n    \"Klijent je jutros pao u kupaonici, ali se pri tome nije ozlijedio.\",\n    \"Lijeva koljena boli.\",\n    \"Prema senzoru, noćna aktivitet je u razdoblju od 28.11.2026. do 30.11.2026. privremeno porasla za 40 posto.\",\n    \"Prema dokumentaciji, rana na lijevom peti je 29.11.2026. postala manja, površina je iznosila 4,2 cm², prethodno 5,0 cm², razlika od 0,8 cm².\"\n  ]\n}"
+}

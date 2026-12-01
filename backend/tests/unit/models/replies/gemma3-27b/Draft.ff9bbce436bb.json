@@ -1,0 +1,57 @@
+{
+  "reply": {
+    "sentences": [
+      {
+        "section": "Allgemeinzustand",
+        "text": "Die Dame hat schlecht geschlafen.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-76623b969b"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Die Wunde am Fersenbereich sieht besser aus.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-76623b969b"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Die Wundfläche am linken Fersenbereich betrug 4,2 cm², vorher 5,0 cm², und ist um 0,8 cm² kleiner geworden.",
+        "sources": [
+          {
+            "kind": "finding",
+            "id": "f-002"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Laut Sensor ist die nächtliche Aktivität im Zeitraum vom 2026-11-28 bis 2026-11-30 um 40 Prozent gestiegen (vorläufig).",
+        "sources": [
+          {
+            "kind": "finding",
+            "id": "f-001"
+          }
+        ]
+      },
+      {
+        "section": "Offene Punkte",
+        "text": "Es ist die Aufgabe, den Hausarzt bezüglich Schlafmedikation zu kontaktieren.",
+        "sources": [
+          {
+            "kind": "task",
+            "id": "t-01"
+          }
+        ]
+      }
+    ]
+  },
+  "raw_text": "{\"sentences\": [\n  {\"section\": \"Allgemeinzustand\", \"text\": \"Die Dame hat schlecht geschlafen.\", \"sources\": [{\"kind\": \"dictation\", \"id\": \"d-76623b969b\"}]},\n  {\"section\": \"Beobachtungen und Befunde\", \"text\": \"Die Wunde am Fersenbereich sieht besser aus.\", \"sources\": [{\"kind\": \"dictation\", \"id\": \"d-76623b969b\"}]},\n  {\"section\": \"Beobachtungen und Befunde\", \"text\": \"Die Wundfläche am linken Fersenbereich betrug 4,2 cm², vorher 5,0 cm², und ist um 0,8 cm² kleiner geworden.\", \"sources\": [{\"kind\": \"finding\", \"id\": \"f-002\"}]},\n  {\"section\": \"Beobachtungen und Befunde\", \"text\": \"Laut Sensor ist die nächtliche Aktivität im Zeitraum vom 2026-11-28 bis 2026-11-30 um 40 Prozent gestiegen (vorläufig).\", \"sources\": [{\"kind\": \"finding\", \"id\": \"f-001\"}]},\n  {\"section\": \"Offene Punkte\", \"text\": \"Es ist die Aufgabe, den Hausarzt bezüglich Schlafmedikation zu kontaktieren.\", \"sources\": [{\"kind\": \"task\", \"id\": \"t-01\"}]}\n]}"
+}

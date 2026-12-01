@@ -1,0 +1,12 @@
+{
+  "reply": {
+    "sentences": [
+      "ro: Clienta nu a mâncat nimic la prânz.",
+      "ro: Tensiunea arterială a fost 130 din 80.",
+      "ro: Pansamentul a fost schimbat.",
+      "ro: Activitatea nocturnă a crescut cu 40 de procente în perioada 2026-11-28 până la 2026-11-30 conform senzorului provizoriu (f-001).",
+      "ro: Rana în zona călcâiului stâng avea o suprafață de 4,2 cm², anterior 5,0 cm², și a devenit mai mică cu 0,8 cm² (f-002)."
+    ]
+  },
+  "raw_text": "{\"sentences\": [\n    \"ro: Clienta nu a mâncat nimic la prânz.\",\n    \"ro: Tensiunea arterială a fost 130 din 80.\",\n    \"ro: Pansamentul a fost schimbat.\",\n    \"ro: Activitatea nocturnă a crescut cu 40 de procente în perioada 2026-11-28 până la 2026-11-30 conform senzorului provizoriu (f-001).\",\n    \"ro: Rana în zona călcâiului stâng avea o suprafață de 4,2 cm², anterior 5,0 cm², și a devenit mai mică cu 0,8 cm² (f-002).\"\n]}"
+}

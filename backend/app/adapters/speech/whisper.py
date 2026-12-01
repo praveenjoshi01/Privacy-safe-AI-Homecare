@@ -82,7 +82,7 @@ def decode(audio: bytes) -> Any:
     import numpy as np
 
     out = _run(_FFMPEG + ["pipe:0"] + _OUTPUT, audio)
-    if out is None:
+    if not out:
         # Some mp4 files need a seekable input. The file lives only inside this block.
         fd, path = tempfile.mkstemp(suffix=".audio")
         try:
@@ -94,7 +94,7 @@ def decode(audio: bytes) -> Any:
                 os.remove(path)
             except FileNotFoundError:
                 pass
-    if out is None:
+    if not out:
         raise SpeechError("the recording could not be decoded")
     return np.frombuffer(out, dtype=np.float32)
 

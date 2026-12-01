@@ -1,0 +1,57 @@
+{
+  "reply": {
+    "sentences": [
+      {
+        "section": "Allgemeinzustand",
+        "text": "Die Klientin wollte heute nicht aus dem Bett aufstehen.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-7e2ce05c6d"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Die Wunde scheint schlechter zu sein als gestern.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-7e2ce05c6d"
+          }
+        ]
+      },
+      {
+        "section": "Allgemeinzustand",
+        "text": "Die Klientin hatte kein Fieber.",
+        "sources": [
+          {
+            "kind": "dictation",
+            "id": "d-7e2ce05c6d"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Laut Sensor stieg die nächtliche Aktivität vorläufig um 40 Prozent im Zeitraum vom 28.11.2026 bis 30.11.2026.",
+        "sources": [
+          {
+            "kind": "finding",
+            "id": "f-001"
+          }
+        ]
+      },
+      {
+        "section": "Beobachtungen und Befunde",
+        "text": "Laut Dokumentation wurde die Wunde an der linken Ferse am 29.11.2026 mit einer Fläche von 4,2 cm² gemessen, was einer Verkleinerung um 0,8 cm² gegenüber dem vorherigen Wert von 5,0 cm² entspricht.",
+        "sources": [
+          {
+            "kind": "finding",
+            "id": "f-002"
+          }
+        ]
+      }
+    ]
+  },
+  "raw_text": "{\n  \"sentences\": [\n    {\n      \"section\": \"Allgemeinzustand\",\n      \"text\": \"Die Klientin wollte heute nicht aus dem Bett aufstehen.\",\n      \"sources\": [\n        {\n          \"kind\": \"dictation\",\n          \"id\": \"d-7e2ce05c6d\"\n        }\n      ]\n    },\n    {\n      \"section\": \"Beobachtungen und Befunde\",\n      \"text\": \"Die Wunde scheint schlechter zu sein als gestern.\",\n      \"sources\": [\n        {\n          \"kind\": \"dictation\",\n          \"id\": \"d-7e2ce05c6d\"\n        }\n      ]\n    },\n    {\n      \"section\": \"Allgemeinzustand\",\n      \"text\": \"Die Klientin hatte kein Fieber.\",\n      \"sources\": [\n        {\n          \"kind\": \"dictation\",\n          \"id\": \"d-7e2ce05c6d\"\n        }\n      ]\n    },\n    {\n      \"section\": \"Beobachtungen und Befunde\",\n      \"text\": \"Laut Sensor stieg die nächtliche Aktivität vorläufig um 40 Prozent im Zeitraum vom 28.11.2026 bis 30.11.2026.\",\n      \"sources\": [\n        {\n          \"kind\": \"finding\",\n          \"id\": \"f-001\"\n        }\n      ]\n    },\n    {\n      \"section\": \"Beobachtungen und Befunde\",\n      \"text\": \"Laut Dokumentation wurde die Wunde an der linken Ferse am 29.11.2026 mit einer Fläche von 4,2 cm² gemessen, was einer Verkleinerung um 0,8 cm² gegenüber dem vorherigen Wert von 5,0 cm² entspricht.\",\n      \"sources\": [\n        {\n          \"kind\": \"finding\",\n          \"id\": \"f-002\"\n        }\n      ]\n    }\n  ]\n}"
+}

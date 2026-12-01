@@ -1,0 +1,12 @@
+{
+  "reply": {
+    "sentences": [
+      "sk: Pacientka sa cítila dnes lepšie.",
+      "sk: Bolesť v nohe je menšia.",
+      "sk: Vypila približne dva litre vody.",
+      "sk: Nočná aktivita stúpla o 40 percent v období od 2026-11-28 do 2026-11-30 podľa senzora predbežne (f-001).",
+      "sk: Rana na ľavej oblasti päty mala plochu 4,2 cm², predtým 5,0 cm², a zmenšila sa o 0,8 cm² (f-002)."
+    ]
+  },
+  "raw_text": "{\n  \"sentences\": [\n    \"sk: Pacientka sa cítila dnes lepšie.\",\n    \"sk: Bolesť v nohe je menšia.\",\n    \"sk: Vypila približne dva litre vody.\",\n    \"sk: Nočná aktivita stúpla o 40 percent v období od 2026-11-28 do 2026-11-30 podľa senzora predbežne (f-001).\",\n    \"sk: Rana na ľavej oblasti päty mala plochu 4,2 cm², predtým 5,0 cm², a zmenšila sa o 0,8 cm² (f-002).\"\n  ]\n}"
+}

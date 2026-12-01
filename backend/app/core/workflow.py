@@ -225,7 +225,7 @@ class Workflow:
 
         dictation = Dictation(self._new_id("d"), visit.id, text.strip(), language)
         context = build_context(self.store, self.findings, visit, dictation)
-        masker = self._masker(context.client, user)
+        masker = self._masker(context.client, user, context.recent_entries)
 
         drafted = draft_sentences(context, llm, self.sections, masker)
         result = check(drafted.sentences, context, self.sections)
@@ -310,7 +310,7 @@ class Workflow:
         translated: tuple[str, ...] = ()
         if entry.back_translation_language is not None:
             llm = self._model(entry.model or None)
-            masker = self._masker(self.store.get_client(entry.client_id), user)
+            masker = self._masker(self.store.get_client(entry.client_id), user, (entry,))
             translated = back_translate(
                 tuple(sentences), entry.back_translation_language, llm, masker
             ).lines
@@ -344,10 +344,11 @@ class Workflow:
         """The current handover. A new one is built only when the approved entries changed."""
         self._require(user, Role.NURSE)
         client = self.store.get_client(client_id)
+        approved = self.store.list_entries(client.id, EntryStatus.APPROVED)
         result = handover_mod.build_handover(
             self.store,
             self._model(None),
-            self._masker(client, user),
+            self._masker(client, user, approved),
             client.id,
             self._new_id("h"),
             self._now(),
@@ -432,17 +433,28 @@ class Workflow:
             raise ModelUnavailable(f"language model '{key}' is not available right now")
         return model
 
-    @staticmethod
-    def _masker(client: Client, user: User) -> Masker:
-        return Masker(
-            [
-                f"{client.given_name} {client.family_name}",
-                client.given_name,
-                client.family_name,
-                user.shown_name,
-                *user.shown_name.split(),
-            ]
-        )
+    def _masker(self, client: Client, user: User, entries: Any = ()) -> Masker:
+        """Hide the client, the acting user, and everyone who wrote or approved `entries`.
+
+        Earlier entries are sent to the model as context, and their text can
+        name the colleague who wrote them.
+        """
+        people = {user.id: user}
+        for entry in entries:
+            for person_id in (entry.author_id, entry.approved_by):
+                if person_id and person_id not in people:
+                    try:
+                        people[person_id] = self.store.get_user(person_id)
+                    except NotFound:
+                        continue
+        names = [
+            f"{client.given_name} {client.family_name}",
+            client.given_name,
+            client.family_name,
+        ]
+        for person in people.values():
+            names += [person.shown_name, *person.shown_name.split()]
+        return Masker(names)
 
     @staticmethod
     def _require(user: User, role: Role) -> None:

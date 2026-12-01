@@ -94,6 +94,7 @@ Lookups, entries and handovers; see the file for the full list. Three rules ever
 1. Saving an entry as `approved` without `approved_by` and `approved_at` raises `ApprovalRequired`.
 2. Saving over an entry that is already `approved` or `discarded` raises `InvalidState`.
 3. Saving a non-approved entry that carries an approver raises `InvalidState`.
+4. Saving an entry as `approved` with an approver who is not its author raises `InvalidState`. (Added at the Wave 1 gate.)
 
 Ordering: visits oldest first; entries newest first, by approval time when approved, otherwise creation time.
 
@@ -170,7 +171,7 @@ All of these run on the fake adapters today. Owners may rewrite the inside freel
 
 ### What the name replacement does and does not do
 
-`Masker` replaces the names the record knows, the client and the nurse, including short grammatical endings such as "Hildes" or "Popescului". It does not recognise a third person mentioned in a dictation, such as a relative or a doctor. With synthetic data this is harmless. It is an open point in the spec before any real data.
+`Masker` replaces the names the record knows: the client, the acting user, and whoever wrote or approved the earlier entries that are sent along as context. That includes short grammatical endings such as "Hildes" or "Popescului". It does not recognise a third person mentioned in a dictation, such as a relative or a doctor. With synthetic data this is harmless. It is an open point in the spec before any real data.
 
 ## 6. HTTP API
 

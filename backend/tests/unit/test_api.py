@@ -25,7 +25,8 @@ def test_health_names_the_adapters(client):
     body = reply.json()
     assert body["status"] == "ok"
     assert body["adapters"]["records"] == "fake"
-    assert body["adapters"]["language_models"] == [{"name": "fake", "available": True}]
+    assert {"name": "fake", "available": True} in body["adapters"]["language_models"]
+    assert body["adapters"]["default_language_model"] == "fake"
     assert body["adapters"]["speech"] == {"name": "fake", "available": True}
 
 
@@ -105,7 +106,12 @@ def test_unknown_ids_are_404(client):
 
 def test_models_report_availability(client):
     reply = client.get("/models", headers=_login(client, "ana")).json()
-    assert reply == {"models": [{"name": "fake", "available": True}], "default": "fake"}
+    assert reply["default"] == "fake"
+    assert {"name": "fake", "available": True} in reply["models"]
+    # Decision G3: the hosted model is listed but never the default, and
+    # without a key it reports itself as not available.
+    claude = [m for m in reply["models"] if m["name"].startswith("claude")]
+    assert all(m["name"] != reply["default"] for m in claude)
 
 
 def test_a_model_that_is_down_is_503_not_500(client):

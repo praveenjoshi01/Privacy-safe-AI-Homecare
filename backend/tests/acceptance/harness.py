@@ -40,7 +40,13 @@ DEFAULT_PROFILE = "fake"
 
 # Login passwords for the scenario users. The Wave 0 API checks none.
 # Developer C's login (Wave 1) will need the demo passwords from the README.
-PASSWORDS: dict[str, str] = {}
+PASSWORDS: dict[str, str] = {
+    # Filled in by the Lead at the Wave 1 merge, from the README's demo logins.
+    "ana": "ana-demo-2026",
+    "maria": "maria-demo-2026",
+    "ruth": "ruth-demo-2026",
+    "admin": "admin-demo-2026",
+}
 
 _CONTEXT = re.compile(r"<context>\s*(.*?)\s*</context>", re.DOTALL)
 

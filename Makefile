@@ -1,4 +1,4 @@
-.PHONY: setup dev backend frontend test check db-start db-stop db-create db-status
+.PHONY: setup dev backend frontend test check seed db-start db-stop db-create db-status
 
 PG_BIN := /opt/homebrew/opt/postgresql@17/bin
 
@@ -36,6 +36,11 @@ frontend:
 test:
 	cd backend && uv run pytest -q
 
+# Empty the Postgres store and load the synthetic demo data.
+seed:
+	cd backend && uv run python -m app.adapters.records.seed
+
 # Everything a merge has to pass.
 check: test
+	cd frontend && pnpm test
 	cd frontend && pnpm build

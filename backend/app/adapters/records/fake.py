@@ -83,6 +83,8 @@ class FakeRecordStore:
         if entry.status is EntryStatus.APPROVED:
             if not entry.approved_by or entry.approved_at is None:
                 raise ApprovalRequired("an approved entry needs an approver and a time")
+            if entry.approved_by != entry.author_id:
+                raise InvalidState("an entry is approved by its author, nobody else")
         elif entry.approved_by or entry.approved_at is not None:
             raise InvalidState("only an approved entry may carry an approver")
         self._entries[entry.id] = entry

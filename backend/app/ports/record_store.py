@@ -16,6 +16,8 @@ class RecordStore(Protocol):
        `InvalidState`. Corrections are new entries.
     3. `save_entry` with a non-approved status but an approver set raises
        `InvalidState`.
+    4. `save_entry` with status APPROVED and an approver who is not the
+       author raises `InvalidState`.
 
     Lookups by id raise `NotFound` when nothing matches.
 

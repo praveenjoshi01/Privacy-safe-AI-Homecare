@@ -11,8 +11,8 @@ Last updated: 2026-12-01
 | M0 | Spec agreed | done | [ ] |
 | M1 | Skeleton runs | done | [ ] |
 | W1 | Wave 1 contract check | done: contract frozen at version 1 | |
-| M2 | Data in place | not started | [ ] |
-| M3 | Models wired | not started | [ ] |
+| M2 | Data in place | done, Tester confirmation pending | [ ] |
+| M3 | Models wired | done for local models and speech; Claude waits for the key | [ ] |
 | M4 | Draft loop works | not started | [ ] |
 | M5 | Review and approval | not started | [ ] |
 | M6 | Handover | not started | [ ] |
@@ -47,23 +47,27 @@ State: met. `make dev` starts backend and frontend, Postgres runs as a backgroun
 
 ## M2 Data in place
 
-- [ ] Plain data types for client, visit, finding, entry, handover
-- [ ] FHIR R4 mapper, with round-trip tests (our type to FHIR and back gives the same thing)
-- [ ] 10 synthetic clients with visit histories
-- [ ] Sensor and wound fixture files in the agreed finding format
-- [ ] Finding format written up for the partner teams in `docs/`
+- [x] Plain data types for client, visit, finding, entry, handover
+- [x] FHIR R4 mapper, with round-trip tests (our type to FHIR and back gives the same thing)
+- [x] 10 synthetic clients with visit histories (58 visits, 46 approved entries, 24 findings)
+- [x] Sensor and wound fixture files in the agreed finding format
+- [x] Finding format written up for the partner teams: [docs/finding-format.md](docs/finding-format.md)
 
 Done when: the synthetic clients load into Postgres as valid FHIR R4 and read back unchanged.
 
+State: the Lead ran the test for this on the merged main line and it passed against the real `homecare_test` database (2026-12-01). Validation is structural, against the R4B models of the library; Developer A also parsed all 188 resources once with the true R4 models. Details in [docs/storage.md](docs/storage.md). The Tester's independent confirmation is pending.
+
 ## M3 Models wired
 
-- [ ] Speech adapter: Whisper large-v3-turbo transcribes a recorded sample
-- [ ] Ollama adapter working with `gemma3:27b`
-- [ ] Ollama adapter working with `qwen3.8:27b-mlx`
-- [ ] Anthropic adapter working with `claude-opus-5-5` (needs the API key in `.env`)
-- [ ] The app runs with Claude switched off when no key is present
+- [x] Speech adapter: Whisper large-v3-turbo transcribes a recorded sample (a German test clip, transcribed exactly)
+- [x] Ollama adapter working with `gemma3:27b` (valid structured reply, live)
+- [x] Ollama adapter working with `qwen3.8:27b-mlx` (valid structured reply, live)
+- [ ] Anthropic adapter working with `claude-opus-5-5`: built and tested on saved replies; the live run needs the API key in `.env`
+- [x] The app runs with Claude switched off when no key is present
 
 Done when: the same prompt returns a valid structured reply from all three models, switched by config only.
+
+State: met for the two local models, as reported by Developer B from live runs; not yet re-run by the Tester. Open for Claude until the key is there.
 
 ## M4 Draft loop works
 

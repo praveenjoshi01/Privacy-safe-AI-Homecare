@@ -57,9 +57,11 @@ Use a phone-width window for a second pass (browser developer tools, device tool
 Rosa Egger is ana's client. Maria is the next nurse who comes to her, so she reads what ana approved.
 
 1. Sign out. Sign in as `maria` with `maria-demo-2026`.
-2. Go to http://localhost:5173/clients/c-09/handover (Rosa Egger). In daily use a nurse reaches this page from the box "Before you start this visit" on the client's visit page.
+2. In "My visits" under "Upcoming", maria opens her visit for **Rosa Egger**.
+   *Expected:* the box "Before you start this visit: read the handover for Rosa Egger".
+3. Press the link in that box.
    *Expected:* "Building the handover from the approved entries. This can take up to a minute." Then "What changed", "Still open", "Watch", then "Built from these approved entries" with the date and **ana** as author. Drafts are never in it.
-3. Press **I have read this handover**.
+4. Press **I have read this handover**.
    *Expected:* "Acknowledged by maria on <date>. You can start the visit."
 
 ## 6. The same dictation on a second model (1 minute)

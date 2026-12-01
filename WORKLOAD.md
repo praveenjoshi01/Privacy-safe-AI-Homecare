@@ -13,7 +13,10 @@ Reference documents: [docs/SPEC.md](docs/SPEC.md) says what we build. [MILESTONE
 | Developer B | "Models" | Sonnet 5.5 | Speech, the three language models, drafting, source check, handover logic |
 | Developer C | "Interface" | Sonnet 5.5 | Backend API, login and roles, React interface |
 | Tester | "Acceptance" | Opus 5.5 | Writes the business scenarios before the build, checks every wave, runs the model comparison |
+| Reviewer | "Reviewer" | Fable 5.2 | Added 2026-12-01 by the owner's decision. Reviews the comparison dictations in all seven languages, then rates a blind sample of model drafts. Stands in for the native-speaking nurses and the nursing expert the plan called for |
 | Owner | Praveen | | Approves, answers questions, ticks "owner checked" in the milestones |
+
+The Reviewer is an AI session, not a native speaker or a nurse. Its review makes the comparison independent of the session that wrote the test set, but it does not replace human review, and the report says which kind of review each result has had. One more limit: the Reviewer is a Claude model and one of the three models compared is a Claude model. It rates drafts blind, without knowing which model wrote which, and the report states this.
 
 ## 2. Business outcomes drive the work
 
@@ -42,7 +45,8 @@ Two sessions never write the same files. If a session needs a change in someone 
 | `backend/app/adapters/records/`, `adapters/audit/`, `adapters/findings/`, `backend/app/core/review/`, `core/context/`, `data/synthetic/` | Developer A |
 | `backend/app/adapters/speech/`, `adapters/llm/`, `backend/app/core/drafting/`, `core/source_check/`, `core/handover/` | Developer B |
 | `backend/app/api/` (including login and audio upload), `frontend/` | Developer C |
-| `features/` (business scenarios), `backend/tests/acceptance/`, `evaluation/` | Tester |
+| `features/` (business scenarios), `backend/tests/acceptance/`, `evaluation/` except `evaluation/review/` | Tester |
+| `evaluation/review/` | Reviewer |
 | `backend/tests/unit/<area>/` | Whoever owns that area |
 
 The ports and domain types are the contract between the three developers. They are frozen after the contract check at the start of Wave 1. A later change goes through the Lead and is announced to all sessions.

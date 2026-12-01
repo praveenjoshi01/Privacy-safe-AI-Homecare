@@ -289,4 +289,4 @@ These are the decisions the build will follow. Items marked "needs sign-off" are
 | Sign-off on G4, G7, G12 | Data protection lead | Any real data. Not the MVP |
 | Recognising names of third parties in a dictation (relatives, doctors) so they are also replaced | Lead, with the data protection lead | Any real data. Not the MVP |
 | Claude API key in `.env` | Project owner | Evaluation of the third model only |
-| Nursing expert time for scoring | Project lead | Final evaluation report |
+| Human review: native-speaking nurses for the test dictations, a nursing expert for rating drafts | Care provider partners | Nothing in the MVP. For the MVP an independent AI reviewer session does both (owner's decision, 2026-12-01), and the report is marked accordingly. Needed before the results are used for a real decision |

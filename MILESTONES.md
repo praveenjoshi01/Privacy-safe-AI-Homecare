@@ -129,5 +129,5 @@ Done when: someone other than the builder follows the README and completes the d
 |---|---|---|
 | First languages to support | Care provider partners | M4 test sample, M7 |
 | Entry template | Care provider partners | Final draft prompt; placeholder used until then |
-| Claude API key in `.env` | Owner | Third model in M3 and M7 |
-| Nursing expert for scoring | Project lead | Human ratings in M7 |
+| Human reviewers (native speakers, nursing expert) | Care provider partners | Not blocking: an AI reviewer session stands in for the MVP, and M7 is marked "AI-reviewed" |
+| Microphone hand test | Owner, at the very end | Last open item of M5 |

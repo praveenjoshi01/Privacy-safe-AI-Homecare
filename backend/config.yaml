@@ -23,10 +23,20 @@ adapters:
   records:
     adapter: fake
     options: {}
+    # Postgres, FHIR R4 JSON. Needs the database to be running (make db-start).
+    # `seed` is a data set folder; `reset: true` empties the store at start-up.
+    # The connection string comes from DATABASE_URL (.env.example).
+    #
+    # adapter: postgres_fhir_r4
+    # options: {seed: data/synthetic}
 
   findings:
     adapter: fake
     options: {}
+    # Partner fixture files (docs/finding-format.md): <seed>/findings.json.
+    #
+    # adapter: fixtures
+    # options: {seed: data/synthetic}
 
   audit:
     adapter: fake

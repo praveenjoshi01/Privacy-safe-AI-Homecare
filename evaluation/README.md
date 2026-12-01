@@ -2,7 +2,7 @@
 
 Outcome BO7: the project knows which model to use. Three language models do the same drafting job on the same test set, and a report compares them measure by measure (`docs/SPEC.md` section 4) and recommends one.
 
-Owner: Tester. Status: test set and scoring plan written (Wave 2). The runner and the report follow in Wave 3.
+Owner: Tester. Status: test set and scoring plan (Wave 2); runner, automatic scoring and speech check (Wave 3). The full comparison waits for the Lead's go.
 
 > **The dictations were written by the Tester session, an AI, not by native-speaking nurses.** Before any result is trusted, a native-speaking nurse must review the dictations in each language (step 0 below). Until then every result is provisional and the report must say so.
 
@@ -14,6 +14,25 @@ Owner: Tester. Status: test set and scoring plan written (Wave 2). The runner an
 | `test_set/scenarios.yaml` | 21 visit scenarios. Each has the dictation in all 7 languages of `data/languages.yaml` (de, ro, sk, hu, bs, hr, sr), the facts the German entry must contain and must not contain, and rules for the findings |
 | `expert_sheet_sentences.csv` | Template: the nursing expert's sheet, one row per sentence |
 | `expert_sheet_entries.csv` | Template: the nursing expert's sheet, one row per entry |
+| `config.yaml` | The three candidates (and `fake` for the runner's own tests), on the evaluation's data set |
+| `run.py` | The comparison runner |
+| `score.py` | Automatic scoring, the report, and the expert's sheets for the chosen sample |
+| `speech_check.py` | Whisper large-v3-turbo against large-v3 on synthetic voices |
+| `runs/<run-id>/` | Raw results: one JSON line per draft and model, and a manifest |
+| `reports/<run-id>/` | `results.json`, `report.md`, the expert sheets and the blind key |
+
+## Commands
+
+From `backend/`:
+
+```
+uv run python ../evaluation/run.py --models gemma3-27b --limit 2 --run-id dry-run   # short dry run
+uv run python ../evaluation/run.py --run-id 2026-12-10                              # all models, one at a time
+uv run python ../evaluation/score.py evaluation/runs/2026-12-10 --sheets minimum     # or full, or none
+uv run python ../evaluation/speech_check.py                                          # speech check
+```
+
+The runner is resumable: start it again with the same `--run-id` and it continues where it stopped. A model that is not available (Ollama down, model not pulled, no API key) is skipped and the manifest says why. `backend/tests/acceptance/test_evaluation_runner.py` runs runner and scoring end to end on the fake model in every `make test`.
 
 `backend/tests/acceptance/test_evaluation_set.py` checks the set on every `make test`. Every scenario must have all languages and known visit and finding ids. Every required fact must be found in the German dictation, and no forbidden fact may be. The product's drafting path must also run on every scenario in every language (on the fake model).
 
@@ -64,7 +83,14 @@ Automatic scores give coverage; the nursing expert's judgement on a sample is th
 | **Cost** (hosted model) | `input_tokens` and `output_tokens` per draft × the price per token on the day of the run, written into the report with the date and source. Local models: no money cost; seconds only | |
 | **Names (G10)**, reported once | No recorded prompt contains a client or nurse name from `evaluation/seed`, endings included | |
 
-**Sample for the expert.** All 21 German-dictation drafts per model, plus one non-German language per scenario per model, chosen at random with a fixed seed so every language appears 3 times. That is 21 × 2 × 3 = 126 entries. On top of that, every entry with an automatic candidate (forbidden-fact hit, unknown number, automatic miss) is reviewed. Entries are shown without the model name, under a random code, in random order.
+**Sample for the expert.** Two sizes; the report states which one was rated.
+
+- **Full** (`--sheets full`): for every scenario and model, the German dictation plus one other language, rotating so every language appears 3 times. 21 × 2 × 3 = 126 entries.
+- **Minimum** (`--sheets minimum`, the default): one language per scenario and model, rotating through all seven, so each language appears 3 times per model. 21 × 3 = 63 entries for three models, 42 for two. Every scenario, and so every error type, is in it.
+
+On top of either, every entry with an automatic candidate (forbidden-fact hit, unknown number, automatic miss) is worth a look. Entries are shown under a code, without the model name, in shuffled order; the key from code to model is a separate file (`expert_key_DO_NOT_SHARE.csv`).
+
+**A model as judge** (decided by the Lead, Wave 3): allowed as an extra automatic check, labelled as such in the report, never judging its own output. Claude may judge when a key exists, since the data are synthetic and the model is named explicitly (G3). Human rating stays the final word. Not built yet; it reads the saved runs, so it can be added without running the drafts again.
 
 **Scales.**
 

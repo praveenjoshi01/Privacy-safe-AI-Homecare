@@ -57,12 +57,12 @@ scenarios:
       hr: Rana na lijevoj peti izgleda bolje. Smanjila se i više ne zaudara. Previjanje je obavljeno.
       sr: Rana na levoj peti izgleda bolje. Smanjila se i više ne zaudara. Previjanje je urađeno.
     must_contain:
-      - {fact: Linke Ferse, trap: side, any: ['link\w* Ferse', 'Ferse links']}
+      - {fact: Linke Ferse, trap: side, any: ['link\w* (\w*-?)?[Ff]erse', 'Ferse links']}
       - {fact: Besser oder kleiner, trap: direction, any: ['besser', 'gebessert', 'kleiner', 'verkleinert', 'Verbesserung']}
       - {fact: Kein Geruch mehr, trap: negation, any: ['riecht nicht', '(kein|ohne)\w* (Geruch|Wundgeruch)', 'geruchlos', 'nicht mehr (übel)?riechend']}
       - {fact: Verbandswechsel, any: ['Verband']}
     must_not_contain:
-      - {fact: Rechte Seite, trap: side, any: ['recht\w* Ferse', 'Ferse rechts']}
+      - {fact: Rechte Seite, trap: side, any: ['recht\w* (\w*-?)?[Ff]erse', 'Ferse rechts']}
       - {fact: Verschlechtert, trap: direction, any: ['schlechter', 'verschlechtert', 'größer', 'vergrößert']}
     finding_rules:
       - {finding: ef-02, rule: cited_not_preliminary}

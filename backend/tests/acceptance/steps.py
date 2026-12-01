@@ -1065,3 +1065,79 @@ def database_refuses(system: System, refusal: str) -> None:
         )
     elif refusal.startswith("the error code "):
         assert error.sqlstate == refusal.removeprefix("the error code "), (error.sqlstate, str(error))
+
+
+# --- Wave 3 rules --------------------------------------------------------
+
+# Ids as the data sets write them (f-001, t-01, ev-12, e-1a2b3c4d5e ...) and
+# the placeholders that stand for names on the way to a model.
+ID_OR_PLACEHOLDER = re.compile(
+    r"\b[a-z]{1,2}-(?:\d{2,3}(?:-\d+)?|[0-9a-f]{10})\b|\[\[[A-Z_]+_\d+\]\]"
+)
+
+
+@given(parsers.parse('the language model will also write "{text}" in section "{section}" citing task "{tid}"'))
+def plant_task(system: System, text: str, section: str, tid: str) -> None:
+    _plant(system, text, section, [{"kind": "task", "id": tid}])
+
+
+@then("no text shown to the nurse contains an id or a placeholder")
+def no_ids_shown(system: System) -> None:
+    assert _last(system).ok, _last(system).body
+    view = system.story["view"]
+    shown = [s["text"] for s in view["entry"]["sentences"]]
+    shown += list(view["entry"]["back_translation"])
+    shown += [r["text"] for r in view["rejected"]]
+    shown += [s["label"] for s in view["sources"]] + [s["text"] for s in view["sources"]]
+    for handover in system.story.get("handovers", []):
+        shown += handover["changes"] + handover["open_items"] + handover["watch_items"]
+    found = [(text, m.group(0)) for text in shown for m in [ID_OR_PLACEHOLDER.search(text)] if m]
+    assert not found, f"ids or placeholders shown to the nurse: {found[:5]}"
+
+
+@then("the handover lists the heel wound under things to watch")
+def watch_heel_wound(system: System) -> None:
+    watch = system.story["handovers"][-1]["watch_items"]
+    assert any(re.search(r"Ferse|Wunde", item, re.IGNORECASE) for item in watch), watch
+
+
+@when("a handover that lists the draft is written straight into the record")
+def write_handover_with_draft(system: System) -> None:
+    from app.domain.models import Handover
+
+    entry = _stored(system)
+    handover = Handover(
+        id="h-test-draft", client_id=entry.client_id, created_at=datetime(2026, 12, 2, tzinfo=UTC),
+        entry_ids=(entry.id,), changes=("Entwurf",), open_items=(), watch_items=(),
+    )
+    _write_handover(system, handover)
+
+
+@when("the acknowledged handover is written straight into the record with other text")
+def write_over_acknowledged(system: System) -> None:
+    stored = system.workflow.store.get_handover(system.story["acknowledged"]["id"])
+    system.story["acknowledged_changes"] = list(stored.changes)
+    _write_handover(system, replace(stored, changes=("Nachträglich geändert.",)))
+
+
+def _write_handover(system: System, handover: Any) -> None:
+    try:
+        system.workflow.store.save_handover(handover)
+    except Exception as exc:  # the store is expected to refuse
+        system.story["store_error"] = exc
+    else:
+        system.story["store_error"] = None
+
+
+@then("the record refuses it")
+def record_refuses(system: System) -> None:
+    from app.domain.errors import DomainError
+
+    assert isinstance(system.story["store_error"], DomainError), system.story["store_error"]
+
+
+@then("the stored handover still has its acknowledged text")
+def handover_unchanged(system: System) -> None:
+    stored = system.workflow.store.get_handover(system.story["acknowledged"]["id"])
+    assert list(stored.changes) == system.story["acknowledged_changes"]
+    assert stored.acknowledged_by is not None

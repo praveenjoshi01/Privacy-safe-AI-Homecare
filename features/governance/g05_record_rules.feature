@@ -42,3 +42,19 @@ Feature: G5 The record itself enforces the approval rule
       | an approver on a draft                       | a draft entry with an approver                               | the check entry_approver_only_when_final |
       | a change to an approved entry                | a change to the text of an approved entry                    | the error code HC001              |
       | deleting an entry                            | a delete of an entry                                         | the error code HC002              |
+
+  # Expected to fail: Wave 3 store rules (Developer A), not merged yet.
+  @core @expected_failure @g5_handover_approved_only
+  Scenario: A stored handover can reference approved entries only
+    Given the nurse "ana" has dictated "Doamna Hilde a dormit prost." in "ro" for visit "v-01"
+    When a handover that lists the draft is written straight into the record
+    Then the record refuses it
+
+  @core @expected_failure @g5_handover_frozen
+  Scenario: An acknowledged handover cannot be changed
+    Given the nurse "ana" has an approved entry from the dictation "Doamna Hilde a dormit prost." in "ro" for visit "v-01"
+    When the nurse "maria" opens the handover for client "c-01"
+    And "maria" acknowledges the handover
+    And the acknowledged handover is written straight into the record with other text
+    Then the record refuses it
+    And the stored handover still has its acknowledged text

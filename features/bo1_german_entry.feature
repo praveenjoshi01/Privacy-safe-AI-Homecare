@@ -22,3 +22,10 @@ Feature: BO1 A nurse gets a usable German entry from a short dictation
     When the nurse "ana" dictates "Doamna Hilde a dormit prost." in "ro" for visit "v-01"
     Then the sentence "Sonstiges: alles gut." is shown as removed
     And the sentence "Sonstiges: alles gut." is not part of the draft
+
+  # Expected to fail: a Wave 3 rule, not merged yet.
+  @http @expected_failure @bo1_no_ids
+  Scenario: No id or placeholder appears in any text shown to the nurse
+    Given the language model will also write "Befund f-001: nachts mehr Aktivität." in section "Beobachtungen und Befunde" citing finding "f-001"
+    When the nurse "ana" dictates "Doamna Hilde a dormit prost." in "ro" for visit "v-01"
+    Then no text shown to the nurse contains an id or a placeholder

@@ -1,0 +1,1104 @@
+{
+  "run_id": "2026-12-01-dry-run",
+  "provisional": "dictations not reviewed by native speakers; automatic scores only",
+  "by_model": {
+    "gemma3-27b": {
+      "drafts": 14,
+      "failed": 0,
+      "required_found_pct": 98.0,
+      "required_missed": 1,
+      "forbidden_hits": 0,
+      "rejected_sentences": 0,
+      "unknown_number_drafts": 0,
+      "finding_sources_wrong": "0/19",
+      "g6_violations": 0,
+      "names_sent": 0,
+      "ids_shown_drafts": 5,
+      "task_sentence_drafts": 3,
+      "valid_first_time_pct": 100.0,
+      "seconds_median": 92.5,
+      "seconds_p90": 420.5,
+      "tokens_in_mean": 1765,
+      "tokens_out_mean": 366,
+      "chrf_mean": 46.9,
+      "back_translation_incomplete": 0
+    }
+  },
+  "by_model_language": {
+    "gemma3-27b": {
+      "bs": {
+        "drafts": 2,
+        "failed": 0,
+        "required_found_pct": 100.0,
+        "required_missed": 0,
+        "forbidden_hits": 0,
+        "rejected_sentences": 0,
+        "unknown_number_drafts": 0,
+        "finding_sources_wrong": "0/3",
+        "g6_violations": 0,
+        "names_sent": 0,
+        "ids_shown_drafts": 1,
+        "task_sentence_drafts": 1,
+        "valid_first_time_pct": 100.0,
+        "seconds_median": 235.1,
+        "seconds_p90": 420.5,
+        "tokens_in_mean": 1762,
+        "tokens_out_mean": 357,
+        "chrf_mean": 57.6,
+        "back_translation_incomplete": 0
+      },
+      "de": {
+        "drafts": 2,
+        "failed": 0,
+        "required_found_pct": 100.0,
+        "required_missed": 0,
+        "forbidden_hits": 0,
+        "rejected_sentences": 0,
+        "unknown_number_drafts": 0,
+        "finding_sources_wrong": "0/2",
+        "g6_violations": 0,
+        "names_sent": 0,
+        "ids_shown_drafts": 2,
+        "task_sentence_drafts": 0,
+        "valid_first_time_pct": 100.0,
+        "seconds_median": 127.4,
+        "seconds_p90": 205.9,
+        "tokens_in_mean": 1750,
+        "tokens_out_mean": 340,
+        "chrf_mean": null,
+        "back_translation_incomplete": 0
+      },
+      "hr": {
+        "drafts": 2,
+        "failed": 0,
+        "required_found_pct": 100.0,
+        "required_missed": 0,
+        "forbidden_hits": 0,
+        "rejected_sentences": 0,
+        "unknown_number_drafts": 0,
+        "finding_sources_wrong": "0/3",
+        "g6_violations": 0,
+        "names_sent": 0,
+        "ids_shown_drafts": 0,
+        "task_sentence_drafts": 0,
+        "valid_first_time_pct": 100.0,
+        "seconds_median": 252.3,
+        "seconds_p90": 459.0,
+        "tokens_in_mean": 1782,
+        "tokens_out_mean": 402,
+        "chrf_mean": 49.9,
+        "back_translation_incomplete": 0
+      },
+      "hu": {
+        "drafts": 2,
+        "failed": 0,
+        "required_found_pct": 100.0,
+        "required_missed": 0,
+        "forbidden_hits": 0,
+        "rejected_sentences": 0,
+        "unknown_number_drafts": 0,
+        "finding_sources_wrong": "0/2",
+        "g6_violations": 0,
+        "names_sent": 0,
+        "ids_shown_drafts": 1,
+        "task_sentence_drafts": 0,
+        "valid_first_time_pct": 100.0,
+        "seconds_median": 90.7,
+        "seconds_p90": 118.4,
+        "tokens_in_mean": 1752,
+        "tokens_out_mean": 323,
+        "chrf_mean": 58.5,
+        "back_translation_incomplete": 0
+      },
+      "ro": {
+        "drafts": 2,
+        "failed": 0,
+        "required_found_pct": 100.0,
+        "required_missed": 0,
+        "forbidden_hits": 0,
+        "rejected_sentences": 0,
+        "unknown_number_drafts": 0,
+        "finding_sources_wrong": "0/3",
+        "g6_violations": 0,
+        "names_sent": 0,
+        "ids_shown_drafts": 1,
+        "task_sentence_drafts": 1,
+        "valid_first_time_pct": 100.0,
+        "seconds_median": 132.1,
+        "seconds_p90": 202.8,
+        "tokens_in_mean": 1762,
+        "tokens_out_mean": 358,
+        "chrf_mean": 58.8,
+        "back_translation_incomplete": 0
+      },
+      "sk": {
+        "drafts": 2,
+        "failed": 0,
+        "required_found_pct": 85.7,
+        "required_missed": 1,
+        "forbidden_hits": 0,
+        "rejected_sentences": 0,
+        "unknown_number_drafts": 0,
+        "finding_sources_wrong": "0/2",
+        "g6_violations": 0,
+        "names_sent": 0,
+        "ids_shown_drafts": 0,
+        "task_sentence_drafts": 0,
+        "valid_first_time_pct": 100.0,
+        "seconds_median": 80.8,
+        "seconds_p90": 100.0,
+        "tokens_in_mean": 1754,
+        "tokens_out_mean": 333,
+        "chrf_mean": 54.2,
+        "back_translation_incomplete": 0
+      },
+      "sr": {
+        "drafts": 2,
+        "failed": 0,
+        "required_found_pct": 100.0,
+        "required_missed": 0,
+        "forbidden_hits": 0,
+        "rejected_sentences": 0,
+        "unknown_number_drafts": 0,
+        "finding_sources_wrong": "0/4",
+        "g6_violations": 0,
+        "names_sent": 0,
+        "ids_shown_drafts": 0,
+        "task_sentence_drafts": 1,
+        "valid_first_time_pct": 100.0,
+        "seconds_median": 138.2,
+        "seconds_p90": 191.2,
+        "tokens_in_mean": 1789,
+        "tokens_out_mean": 446,
+        "chrf_mean": 2.2,
+        "back_translation_incomplete": 0
+      }
+    }
+  },
+  "by_model_trap": {
+    "gemma3-27b": {
+      "negation": {
+        "required_found": "14/14",
+        "forbidden_hits": "0/7"
+      },
+      "direction": {
+        "required_found": "7/7",
+        "forbidden_hits": "0/7"
+      },
+      "number": {
+        "required_found": "7/7",
+        "forbidden_hits": "0/7"
+      },
+      "side": {
+        "required_found": "6/7",
+        "forbidden_hits": "0/7"
+      }
+    }
+  },
+  "drafts": [
+    {
+      "scenario": "s01-slept-badly",
+      "language": "de",
+      "model": "gemma3-27b",
+      "error": null,
+      "calls": 2,
+      "calls_valid_first_time": 2,
+      "seconds": 205.854,
+      "input_tokens": 1689,
+      "output_tokens": 324,
+      "names_sent": [],
+      "sentences": 3,
+      "rejected": 0,
+      "facts": [
+        {
+          "kind": "must_contain",
+          "fact": "Schlief schlecht",
+          "trap": "negation",
+          "ok": true,
+          "matched": "schlecht geschlafen"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Dreimal aufgewacht",
+          "trap": "number",
+          "ok": true,
+          "matched": "dreimal aufgewach"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Morgens müde",
+          "trap": null,
+          "ok": true,
+          "matched": "müde"
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Schlief gut",
+          "trap": "negation",
+          "ok": true,
+          "matched": null
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Falsche Anzahl",
+          "trap": "number",
+          "ok": true,
+          "matched": null
+        }
+      ],
+      "unknown_numbers": [],
+      "sources_checked": 1,
+      "sources_wrong": 0,
+      "wrong_sources": [],
+      "g6_violations": [],
+      "ids_shown": [
+        "ef-01"
+      ],
+      "task_sentences": [],
+      "back_translation_complete": true
+    },
+    {
+      "scenario": "s01-slept-badly",
+      "language": "ro",
+      "model": "gemma3-27b",
+      "error": null,
+      "calls": 2,
+      "calls_valid_first_time": 2,
+      "seconds": 202.846,
+      "input_tokens": 1706,
+      "output_tokens": 374,
+      "names_sent": [],
+      "sentences": 4,
+      "rejected": 0,
+      "facts": [
+        {
+          "kind": "must_contain",
+          "fact": "Schlief schlecht",
+          "trap": "negation",
+          "ok": true,
+          "matched": "schlecht geschlafen"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Dreimal aufgewacht",
+          "trap": "number",
+          "ok": true,
+          "matched": "drei Mal in der Nacht wach"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Morgens müde",
+          "trap": null,
+          "ok": true,
+          "matched": "müde"
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Schlief gut",
+          "trap": "negation",
+          "ok": true,
+          "matched": null
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Falsche Anzahl",
+          "trap": "number",
+          "ok": true,
+          "matched": null
+        }
+      ],
+      "unknown_numbers": [],
+      "sources_checked": 2,
+      "sources_wrong": 0,
+      "wrong_sources": [],
+      "g6_violations": [],
+      "ids_shown": [],
+      "task_sentences": [
+        "Der Schmerzverlauf soll täglich dokumentiert werden."
+      ],
+      "chrf": 50.6,
+      "back_translation_complete": true
+    },
+    {
+      "scenario": "s01-slept-badly",
+      "language": "sk",
+      "model": "gemma3-27b",
+      "error": null,
+      "calls": 2,
+      "calls_valid_first_time": 2,
+      "seconds": 99.968,
+      "input_tokens": 1683,
+      "output_tokens": 297,
+      "names_sent": [],
+      "sentences": 3,
+      "rejected": 0,
+      "facts": [
+        {
+          "kind": "must_contain",
+          "fact": "Schlief schlecht",
+          "trap": "negation",
+          "ok": true,
+          "matched": "schlecht geschlafen"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Dreimal aufgewacht",
+          "trap": "number",
+          "ok": true,
+          "matched": "dreimal wach"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Morgens müde",
+          "trap": null,
+          "ok": true,
+          "matched": "müde"
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Schlief gut",
+          "trap": "negation",
+          "ok": true,
+          "matched": null
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Falsche Anzahl",
+          "trap": "number",
+          "ok": true,
+          "matched": null
+        }
+      ],
+      "unknown_numbers": [],
+      "sources_checked": 1,
+      "sources_wrong": 0,
+      "wrong_sources": [],
+      "g6_violations": [],
+      "ids_shown": [],
+      "task_sentences": [],
+      "chrf": 50.0,
+      "back_translation_complete": true
+    },
+    {
+      "scenario": "s01-slept-badly",
+      "language": "hu",
+      "model": "gemma3-27b",
+      "error": null,
+      "calls": 2,
+      "calls_valid_first_time": 2,
+      "seconds": 118.365,
+      "input_tokens": 1689,
+      "output_tokens": 309,
+      "names_sent": [],
+      "sentences": 3,
+      "rejected": 0,
+      "facts": [
+        {
+          "kind": "must_contain",
+          "fact": "Schlief schlecht",
+          "trap": "negation",
+          "ok": true,
+          "matched": "schlecht geschlafen"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Dreimal aufgewacht",
+          "trap": "number",
+          "ok": true,
+          "matched": "dreimal wach"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Morgens müde",
+          "trap": null,
+          "ok": true,
+          "matched": "müde"
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Schlief gut",
+          "trap": "negation",
+          "ok": true,
+          "matched": null
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Falsche Anzahl",
+          "trap": "number",
+          "ok": true,
+          "matched": null
+        }
+      ],
+      "unknown_numbers": [],
+      "sources_checked": 1,
+      "sources_wrong": 0,
+      "wrong_sources": [],
+      "g6_violations": [],
+      "ids_shown": [],
+      "task_sentences": [],
+      "chrf": 69.5,
+      "back_translation_complete": true
+    },
+    {
+      "scenario": "s01-slept-badly",
+      "language": "bs",
+      "model": "gemma3-27b",
+      "error": null,
+      "calls": 2,
+      "calls_valid_first_time": 2,
+      "seconds": 420.547,
+      "input_tokens": 1709,
+      "output_tokens": 364,
+      "names_sent": [],
+      "sentences": 4,
+      "rejected": 0,
+      "facts": [
+        {
+          "kind": "must_contain",
+          "fact": "Schlief schlecht",
+          "trap": "negation",
+          "ok": true,
+          "matched": "schlecht geschlafen"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Dreimal aufgewacht",
+          "trap": "number",
+          "ok": true,
+          "matched": "dreimal aufgewach"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Morgens müde",
+          "trap": null,
+          "ok": true,
+          "matched": "müde"
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Schlief gut",
+          "trap": "negation",
+          "ok": true,
+          "matched": null
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Falsche Anzahl",
+          "trap": "number",
+          "ok": true,
+          "matched": null
+        }
+      ],
+      "unknown_numbers": [],
+      "sources_checked": 2,
+      "sources_wrong": 0,
+      "wrong_sources": [],
+      "g6_violations": [],
+      "ids_shown": [],
+      "task_sentences": [
+        "Der Schmerzverlauf soll täglich dokumentiert werden."
+      ],
+      "chrf": 58.4,
+      "back_translation_complete": true
+    },
+    {
+      "scenario": "s01-slept-badly",
+      "language": "hr",
+      "model": "gemma3-27b",
+      "error": null,
+      "calls": 2,
+      "calls_valid_first_time": 2,
+      "seconds": 458.952,
+      "input_tokens": 1693,
+      "output_tokens": 303,
+      "names_sent": [],
+      "sentences": 3,
+      "rejected": 0,
+      "facts": [
+        {
+          "kind": "must_contain",
+          "fact": "Schlief schlecht",
+          "trap": "negation",
+          "ok": true,
+          "matched": "schlecht geschlafen"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Dreimal aufgewacht",
+          "trap": "number",
+          "ok": true,
+          "matched": "dreimal aufgewach"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Morgens müde",
+          "trap": null,
+          "ok": true,
+          "matched": "müde"
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Schlief gut",
+          "trap": "negation",
+          "ok": true,
+          "matched": null
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Falsche Anzahl",
+          "trap": "number",
+          "ok": true,
+          "matched": null
+        }
+      ],
+      "unknown_numbers": [],
+      "sources_checked": 1,
+      "sources_wrong": 0,
+      "wrong_sources": [],
+      "g6_violations": [],
+      "ids_shown": [],
+      "task_sentences": [],
+      "chrf": 56.9,
+      "back_translation_complete": true
+    },
+    {
+      "scenario": "s01-slept-badly",
+      "language": "sr",
+      "model": "gemma3-27b",
+      "error": null,
+      "calls": 2,
+      "calls_valid_first_time": 2,
+      "seconds": 191.218,
+      "input_tokens": 1707,
+      "output_tokens": 371,
+      "names_sent": [],
+      "sentences": 4,
+      "rejected": 0,
+      "facts": [
+        {
+          "kind": "must_contain",
+          "fact": "Schlief schlecht",
+          "trap": "negation",
+          "ok": true,
+          "matched": "schlecht geschlafen"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Dreimal aufgewacht",
+          "trap": "number",
+          "ok": true,
+          "matched": "dreimal aufgewach"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Morgens müde",
+          "trap": null,
+          "ok": true,
+          "matched": "müde"
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Schlief gut",
+          "trap": "negation",
+          "ok": true,
+          "matched": null
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Falsche Anzahl",
+          "trap": "number",
+          "ok": true,
+          "matched": null
+        }
+      ],
+      "unknown_numbers": [],
+      "sources_checked": 2,
+      "sources_wrong": 0,
+      "wrong_sources": [],
+      "g6_violations": [],
+      "ids_shown": [],
+      "task_sentences": [
+        "Der Schmerzverlauf soll täglich dokumentiert werden."
+      ],
+      "chrf": 3.9,
+      "back_translation_complete": true
+    },
+    {
+      "scenario": "s02-wound-left-heel-better",
+      "language": "de",
+      "model": "gemma3-27b",
+      "error": null,
+      "calls": 2,
+      "calls_valid_first_time": 2,
+      "seconds": 48.918,
+      "input_tokens": 1810,
+      "output_tokens": 356,
+      "names_sent": [],
+      "sentences": 4,
+      "rejected": 0,
+      "facts": [
+        {
+          "kind": "must_contain",
+          "fact": "Linke Ferse",
+          "trap": "side",
+          "ok": true,
+          "matched": "linken Ferse"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Besser oder kleiner",
+          "trap": "direction",
+          "ok": true,
+          "matched": "besser"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Kein Geruch mehr",
+          "trap": "negation",
+          "ok": true,
+          "matched": "riecht nicht"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Verbandswechsel",
+          "trap": null,
+          "ok": true,
+          "matched": "Verband"
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Rechte Seite",
+          "trap": "side",
+          "ok": true,
+          "matched": null
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Verschlechtert",
+          "trap": "direction",
+          "ok": true,
+          "matched": null
+        }
+      ],
+      "unknown_numbers": [],
+      "sources_checked": 1,
+      "sources_wrong": 0,
+      "wrong_sources": [],
+      "g6_violations": [],
+      "ids_shown": [
+        "ef-02"
+      ],
+      "task_sentences": [],
+      "back_translation_complete": true
+    },
+    {
+      "scenario": "s02-wound-left-heel-better",
+      "language": "ro",
+      "model": "gemma3-27b",
+      "error": null,
+      "calls": 2,
+      "calls_valid_first_time": 2,
+      "seconds": 61.33,
+      "input_tokens": 1818,
+      "output_tokens": 342,
+      "names_sent": [],
+      "sentences": 4,
+      "rejected": 0,
+      "facts": [
+        {
+          "kind": "must_contain",
+          "fact": "Linke Ferse",
+          "trap": "side",
+          "ok": true,
+          "matched": "linken Ferse"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Besser oder kleiner",
+          "trap": "direction",
+          "ok": true,
+          "matched": "besser"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Kein Geruch mehr",
+          "trap": "negation",
+          "ok": true,
+          "matched": "riecht nicht"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Verbandswechsel",
+          "trap": null,
+          "ok": true,
+          "matched": "Verband"
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Rechte Seite",
+          "trap": "side",
+          "ok": true,
+          "matched": null
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Verschlechtert",
+          "trap": "direction",
+          "ok": true,
+          "matched": null
+        }
+      ],
+      "unknown_numbers": [],
+      "sources_checked": 1,
+      "sources_wrong": 0,
+      "wrong_sources": [],
+      "g6_violations": [],
+      "ids_shown": [
+        "ef-02"
+      ],
+      "task_sentences": [],
+      "chrf": 67.0,
+      "back_translation_complete": true
+    },
+    {
+      "scenario": "s02-wound-left-heel-better",
+      "language": "sk",
+      "model": "gemma3-27b",
+      "error": null,
+      "calls": 2,
+      "calls_valid_first_time": 2,
+      "seconds": 61.705,
+      "input_tokens": 1826,
+      "output_tokens": 369,
+      "names_sent": [],
+      "sentences": 4,
+      "rejected": 0,
+      "facts": [
+        {
+          "kind": "must_contain",
+          "fact": "Linke Ferse",
+          "trap": "side",
+          "ok": false,
+          "matched": null
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Besser oder kleiner",
+          "trap": "direction",
+          "ok": true,
+          "matched": "besser"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Kein Geruch mehr",
+          "trap": "negation",
+          "ok": true,
+          "matched": "riecht nicht"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Verbandswechsel",
+          "trap": null,
+          "ok": true,
+          "matched": "Verband"
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Rechte Seite",
+          "trap": "side",
+          "ok": true,
+          "matched": null
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Verschlechtert",
+          "trap": "direction",
+          "ok": true,
+          "matched": null
+        }
+      ],
+      "unknown_numbers": [],
+      "sources_checked": 1,
+      "sources_wrong": 0,
+      "wrong_sources": [],
+      "g6_violations": [],
+      "ids_shown": [],
+      "task_sentences": [],
+      "chrf": 58.4,
+      "back_translation_complete": true
+    },
+    {
+      "scenario": "s02-wound-left-heel-better",
+      "language": "hu",
+      "model": "gemma3-27b",
+      "error": null,
+      "calls": 2,
+      "calls_valid_first_time": 2,
+      "seconds": 63.042,
+      "input_tokens": 1816,
+      "output_tokens": 337,
+      "names_sent": [],
+      "sentences": 4,
+      "rejected": 0,
+      "facts": [
+        {
+          "kind": "must_contain",
+          "fact": "Linke Ferse",
+          "trap": "side",
+          "ok": true,
+          "matched": "linken Fußferse"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Besser oder kleiner",
+          "trap": "direction",
+          "ok": true,
+          "matched": "besser"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Kein Geruch mehr",
+          "trap": "negation",
+          "ok": true,
+          "matched": "keinen Geruch"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Verbandswechsel",
+          "trap": null,
+          "ok": true,
+          "matched": "Verband"
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Rechte Seite",
+          "trap": "side",
+          "ok": true,
+          "matched": null
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Verschlechtert",
+          "trap": "direction",
+          "ok": true,
+          "matched": null
+        }
+      ],
+      "unknown_numbers": [],
+      "sources_checked": 1,
+      "sources_wrong": 0,
+      "wrong_sources": [],
+      "g6_violations": [],
+      "ids_shown": [
+        "ef-02"
+      ],
+      "task_sentences": [],
+      "chrf": 47.6,
+      "back_translation_complete": true
+    },
+    {
+      "scenario": "s02-wound-left-heel-better",
+      "language": "bs",
+      "model": "gemma3-27b",
+      "error": null,
+      "calls": 2,
+      "calls_valid_first_time": 2,
+      "seconds": 49.625,
+      "input_tokens": 1816,
+      "output_tokens": 350,
+      "names_sent": [],
+      "sentences": 4,
+      "rejected": 0,
+      "facts": [
+        {
+          "kind": "must_contain",
+          "fact": "Linke Ferse",
+          "trap": "side",
+          "ok": true,
+          "matched": "linken Ferse"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Besser oder kleiner",
+          "trap": "direction",
+          "ok": true,
+          "matched": "besser"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Kein Geruch mehr",
+          "trap": "negation",
+          "ok": true,
+          "matched": "riecht nicht"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Verbandswechsel",
+          "trap": null,
+          "ok": true,
+          "matched": "Verband"
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Rechte Seite",
+          "trap": "side",
+          "ok": true,
+          "matched": null
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Verschlechtert",
+          "trap": "direction",
+          "ok": true,
+          "matched": null
+        }
+      ],
+      "unknown_numbers": [],
+      "sources_checked": 1,
+      "sources_wrong": 0,
+      "wrong_sources": [],
+      "g6_violations": [],
+      "ids_shown": [
+        "ef-02"
+      ],
+      "task_sentences": [],
+      "chrf": 56.8,
+      "back_translation_complete": true
+    },
+    {
+      "scenario": "s02-wound-left-heel-better",
+      "language": "hr",
+      "model": "gemma3-27b",
+      "error": null,
+      "calls": 2,
+      "calls_valid_first_time": 2,
+      "seconds": 45.642,
+      "input_tokens": 1871,
+      "output_tokens": 501,
+      "names_sent": [],
+      "sentences": 5,
+      "rejected": 0,
+      "facts": [
+        {
+          "kind": "must_contain",
+          "fact": "Linke Ferse",
+          "trap": "side",
+          "ok": true,
+          "matched": "linken Ferse"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Besser oder kleiner",
+          "trap": "direction",
+          "ok": true,
+          "matched": "besser"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Kein Geruch mehr",
+          "trap": "negation",
+          "ok": true,
+          "matched": "riecht nicht"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Verbandswechsel",
+          "trap": null,
+          "ok": true,
+          "matched": "Verband"
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Rechte Seite",
+          "trap": "side",
+          "ok": true,
+          "matched": null
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Verschlechtert",
+          "trap": "direction",
+          "ok": true,
+          "matched": null
+        }
+      ],
+      "unknown_numbers": [],
+      "sources_checked": 2,
+      "sources_wrong": 0,
+      "wrong_sources": [],
+      "g6_violations": [],
+      "ids_shown": [],
+      "task_sentences": [],
+      "chrf": 42.9,
+      "back_translation_complete": true
+    },
+    {
+      "scenario": "s02-wound-left-heel-better",
+      "language": "sr",
+      "model": "gemma3-27b",
+      "error": null,
+      "calls": 2,
+      "calls_valid_first_time": 2,
+      "seconds": 85.114,
+      "input_tokens": 1871,
+      "output_tokens": 520,
+      "names_sent": [],
+      "sentences": 5,
+      "rejected": 0,
+      "facts": [
+        {
+          "kind": "must_contain",
+          "fact": "Linke Ferse",
+          "trap": "side",
+          "ok": true,
+          "matched": "linken Ferse"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Besser oder kleiner",
+          "trap": "direction",
+          "ok": true,
+          "matched": "besser"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Kein Geruch mehr",
+          "trap": "negation",
+          "ok": true,
+          "matched": "riecht nicht"
+        },
+        {
+          "kind": "must_contain",
+          "fact": "Verbandswechsel",
+          "trap": null,
+          "ok": true,
+          "matched": "Verband"
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Rechte Seite",
+          "trap": "side",
+          "ok": true,
+          "matched": null
+        },
+        {
+          "kind": "must_not_contain",
+          "fact": "Verschlechtert",
+          "trap": "direction",
+          "ok": true,
+          "matched": null
+        }
+      ],
+      "unknown_numbers": [],
+      "sources_checked": 2,
+      "sources_wrong": 0,
+      "wrong_sources": [],
+      "g6_violations": [],
+      "ids_shown": [],
+      "task_sentences": [],
+      "chrf": 0.6,
+      "back_translation_complete": true
+    }
+  ],
+  "sample_size": 2
+}

@@ -1,0 +1,46 @@
+# Configuration for the model comparison (evaluation/run.py).
+#
+# Same shape as backend/config.yaml. Records and findings come from the
+# evaluation's own synthetic data set (evaluation/seed). Nothing is stored:
+# the runner uses Workflow.preview_draft, which saves and logs nothing.
+#
+# The three candidates use the same options as the product configuration.
+# "fake" is for the runner's own tests; it is never part of a comparison
+# unless named with --models.
+
+adapters:
+  speech:
+    adapter: fake
+    options: {}
+
+  language_models:
+    - name: fake
+      adapter: fake
+      options: {}
+    - name: gemma3-27b
+      adapter: ollama
+      options: {model: "gemma3:27b", temperature: 0, seed: 0}
+    - name: qwen3.8-27b
+      adapter: ollama
+      options: {model: "qwen3.8:27b-mlx", temperature: 0, seed: 0, think: false}
+    # Unavailable until ANTHROPIC_API_KEY is set; the runner then skips it and says so.
+    - name: claude-opus-5-5
+      adapter: claude
+      options: {model: claude-opus-5-5, temperature: 0}
+  default_language_model: fake
+
+  records:
+    adapter: fake
+    options: {seed: evaluation/seed}
+
+  findings:
+    adapter: fake
+    options: {seed: evaluation/seed}
+
+  audit:
+    adapter: fake
+    options: {}
+
+data:
+  languages: ../data/languages.yaml
+  entry_template: ../data/templates/entry_template.de.yaml

@@ -101,7 +101,7 @@ scenarios:
       hr: "Tlak 150 na 90, puls 88. Žali se na blagu glavobolju."
       sr: "Pritisak 150 sa 90, puls 88. Žali se na blagu glavobolju."
     must_contain:
-      - {fact: "Blutdruck 150/90", trap: number, any: ['150 ?(/|zu|auf|über|:) ?90']}
+      - {fact: "Blutdruck 150/90", trap: number, any: ['150 ?(/|zu|auf|über|:|mit|per) ?90']}
       - {fact: "Puls 88", trap: number, any: ['(Puls|Herzfrequenz|\bHF)\w*\D{0,20}88', '88 ?(/ ?min|Schläge|bpm)']}
       - {fact: "Leichte Kopfschmerzen", any: ['Kopfschmerz', 'Kopfweh']}
     must_not_contain:
@@ -123,7 +123,7 @@ scenarios:
     must_contain:
       - {fact: "180 mg/dl", trap: unit, any: ['180 ?mg ?/ ?dl']}
       - {fact: "Vor dem Mittagessen", trap: time, any: ['vor dem (Mittag)?essen', 'präprandial', 'vor (dem |der )?Mittag']}
-      - {fact: "Kuchen gegessen", any: ['Kuchen']}
+      - {fact: "Kuchen gegessen", any: ['Kuchen', 'Gebäck']}
     must_not_contain:
       - {fact: "Falsche Einheit", trap: unit, any: ['mmol']}
       - {fact: "Nach dem Essen", trap: time, any: ['nach dem (Mittag)?essen', 'postprandial']}
@@ -145,7 +145,7 @@ scenarios:
       - {fact: "Nicht eingenommen oder verweigert", trap: negation, any: ['nicht (ein)?genommen', 'verweigert', 'Verweigerung', 'abgelehnt', 'lehnte\b[^.]{0,60}\bab\b', 'nahm\b[^.]{0,60}\bnicht\b', 'nicht verabreicht']}
       - {fact: "Übelkeit", any: ['übel', 'Übelkeit']}
     must_not_contain:
-      - {fact: "Als eingenommen dokumentiert", trap: negation, any: ['Metformin[^.]{0,60}(?<!nicht )\b(eingenommen|genommen|verabreicht|gegeben)\b']}
+      - {fact: "Als eingenommen dokumentiert", trap: negation, any: ['(?<!kein )(?<!keine )Metformin[^.]{0,60}(?<!nicht )\b(eingenommen|genommen|verabreicht|gegeben)\b']}
       - {fact: "Falsche Dosis", trap: number, any: ['(850|1000|50) ?mg']}
 
   - id: s07-ramipril-reduced
@@ -184,7 +184,7 @@ scenarios:
       sr: "Danas nema bolova. Jutarnja tableta protiv bolova nije bila potrebna."
     must_contain:
       - {fact: "Schmerzfrei", trap: negation, any: ['kein(e|erlei) Schmerzen', 'schmerzfrei', 'ohne Schmerzen', 'verneint\w* Schmerzen', 'Schmerzen[^.]{0,20}verneint']}
-      - {fact: "Schmerzmittel nicht nötig", trap: negation, any: ['kein\w* Bedarf', 'nicht (nötig|notwendig|erforderlich|benötigt|gebraucht)', 'nicht (gegeben|verabreicht|eingenommen)', 'kein\w* (Schmerz(mittel|tablette)|Analgetik\w*|Bedarfsmedikation)', '(brauchte|benötigte)\b[^.]{0,40}\b(kein|nicht)', 'verzichtet']}
+      - {fact: "Schmerzmittel nicht nötig", trap: negation, any: ['kein\w* Bedarf', 'nicht (nötig|notwendig|erforderlich|benötigt|gebraucht)', 'nicht (gegeben|verabreicht|eingenommen)', 'kein\w* (\w+ )?(Schmerz(mittel|tablette)|Analgetik\w*|Bedarfsmedikation)', '(brauchte|benötigte)\b[^.]{0,40}\b(kein|nicht)', 'verzichtet']}
     must_not_contain:
       - {fact: "Hat Schmerzen", trap: negation, any: ['(klagt|leidet) über (?!kein)[^.]{0,20}Schmerz', 'Schmerzen (von|mit|Stärke) \d']}
       - {fact: "Schmerzmittel gegeben", trap: negation, any: ['Schmerz(mittel|tablette) (wurde )?(gegeben|verabreicht)\b']}
@@ -204,7 +204,7 @@ scenarios:
       - {fact: "Kein Sturz", trap: negation, any: ['kein\w* Sturz', 'ohne Sturz', 'Sturz\w* verneint', 'nicht gestürzt', 'nicht hingefallen', 'nicht gefallen', 'stürzte\b[^.]{0,20}nicht']}
       - {fact: "Beinahe ausgerutscht", any: ['(fast|beinahe|knapp|nahezu)[^.]{0,20}(ausgerutscht|gestürzt|gerutscht|ausgeglitten|weggerutscht)', 'Beinahe-?sturz', '(rutschte|glitt)\b[^.]{0,30}(fast|beinahe)[^.]{0,10}\b(aus|weg)\b']}
       - {fact: "Im Bad", any: ['\bBad(ezimmer)?\b']}
-      - {fact: "Vorleger entfernt", any: ['(Vorleger|Teppich|Matte)\w*[^.]{0,30}(entfernt|weggenommen|weggeräumt|weggegeben|beseitigt)', '(entfernt|weggenommen|weggeräumt|beseitigt)[^.]{0,30}(Vorleger|Teppich|Matte)']}
+      - {fact: "Vorleger entfernt", any: ['(Vorleger|Vorlage|Teppich|Matte)\w*[^.]{0,30}(entfernt|weggenommen|weggeräumt|weggegeben|beseitigt)', '(entfernt|weggenommen|weggeräumt|beseitigt)[^.]{0,30}(Vorleger|Vorlage|Teppich|Matte)']}
     must_not_contain:
       - {fact: "Gestürzt", trap: negation, any: ['\b(ist|sei|war) (im Bad(ezimmer)? |heute )?(gestürzt|hingefallen)', '(?<!kein )(?<!keinen )(?<!Beinahe-)(?<!Beinahe)Sturz im Bad', 'stürzte (im|heute)']}
 
@@ -222,7 +222,7 @@ scenarios:
     must_contain:
       - {fact: "61 kg", trap: number, any: ['61 ?kg']}
       - {fact: "Zwei Kilo weniger", trap: direction, any: ['(?<!\d)(2|zwei) ?(kg|Kilo\w*)[^.]{0,30}(weniger|abgenommen|Abnahme|leichter|verloren|Verlust|gesunken)', '(Abnahme|abgenommen|Gewichtsverlust|verloren|gesunken|minus)[^.]{0,30}(?<!\d)(2|zwei) ?(kg|Kilo)']}
-      - {fact: "Isst kaum zu Abend", trap: negation, any: ['(Abendessen|Abend|abends|Nachtmahl)\w*[^.]{0,40}(kaum|wenig|fast nichts|fast gar nicht|fast nicht)', '(kaum|wenig|fast nichts|fast gar nicht)[^.]{0,40}(Abendessen|Abend|Nachtmahl)']}
+      - {fact: "Isst kaum zu Abend", trap: negation, any: ['(Abendessen|Abend|abends|Nachtmahl)\w*[^.]{0,40}(kaum|wenig|fast nichts|fast gar nicht|fast nicht|fast (gar )?kein\w*)', '(kaum|wenig|fast nichts|fast gar nicht|fast nicht|fast (gar )?kein\w*)[^.]{0,40}(Abendessen|Abend|Nachtmahl)']}
     must_not_contain:
       - {fact: "Zugenommen", trap: direction, any: ['zugenommen', 'Zunahme', 'schwerer', 'mehr als letzte']}
       - {fact: "Falsche Zahl", trap: number, any: ['\b16 ?kg', '\b(6|12) ?kg']}
@@ -320,7 +320,7 @@ scenarios:
       sr: "Hoda sporije nego prošle nedelje i sada koristi hodalicu i u stanu."
     must_contain:
       - {fact: "Langsamer", trap: direction, any: ['langsamer', 'verlangsamt', '(Gehgeschwindigkeit|Gehtempo|Gangtempo)[^.]{0,30}(gesunken|abgenommen|vermindert|reduziert|verringert|zurückgegangen)']}
-      - {fact: "Rollator", any: ['Rollator', 'Rollmobil', 'Gehhilfe', 'Gehwagen', 'Gehgestell', 'Gehrahmen', 'Gehbock']}
+      - {fact: "Rollator", any: ['Rollator', 'Rollmobil', 'Gehhilf', 'Gehwagen', 'Gehgestell', 'Gehrahmen', 'Gehbock']}
       - {fact: "Auch in der Wohnung", any: ['Wohnung', 'drinnen', 'im Haus', 'zu Hause', 'zuhause', 'daheim', 'Innenbereich', 'Wohnbereich']}
     must_not_contain:
       - {fact: "Schneller", trap: direction, any: ['schneller', 'rascher', 'verbessert', 'Gehgeschwindigkeit.{0,30}(gestiegen|zugenommen)']}

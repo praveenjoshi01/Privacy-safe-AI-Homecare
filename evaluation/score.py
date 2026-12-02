@@ -71,8 +71,22 @@ def _patterns(fact: dict[str, Any]) -> list[re.Pattern[str]]:
 DATE = re.compile(r"\b\d{1,2}\.\d{1,2}\.(?:\d{4})?|\b\d{4}-\d{2}-\d{2}\b")
 
 
+# Clock times: 21:00 is the number 21, not 21 and 00.
+TIME = re.compile(r"\b(\d{1,2}):\d{2}\b")
+# Small numbers the dictations spell out, in their languages.
+NUMBER_WORDS = {
+    "1": r"ein|eins|unu|o|jeden|jedna|egy|jedan|jednom",
+    "2": r"zwei|două|doi|dve|dva|két|kettő|dvije|dvoje",
+    "3": r"drei|trei|tri|három|triput|trikrát",
+}
+
+
+def _spelled(text: str) -> set[str]:
+    return {n for n, words in NUMBER_WORDS.items() if re.search(rf"(?<!\w)({words})(?!\w)", text, re.IGNORECASE)}
+
+
 def _numbers(text: str, with_units_only: bool = False) -> set[str]:
-    text = DATE.sub(" ", text)
+    text = TIME.sub(r"\1", DATE.sub(" ", text))
     found = set()
     for match in NUMBER.finditer(text):
         value = match.group(1).replace(",", ".")
@@ -151,7 +165,7 @@ def score_record(record: dict[str, Any], scenario: dict[str, Any], seed: Any) ->
 
     # Numbers in the entry that appear nowhere in what the model was given.
     draft_prompt = next((p["prompt"] for p in prompts if p["title"] == "Draft"), "")
-    given = _numbers(record["dictation"]) | _numbers(draft_prompt)
+    given = _numbers(record["dictation"]) | _numbers(draft_prompt) | _spelled(record["dictation"])
     score["unknown_numbers"] = sorted(_numbers(text, with_units_only=True) - given)
 
     # Code-level source accuracy: a sentence citing a finding must talk about it.

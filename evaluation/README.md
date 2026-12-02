@@ -189,3 +189,18 @@ Each pattern change was probed with a correct and a wrong sentence before it was
 | s17 forbidden "Als angezogen dokumentiert": not after "kein"/"keine" | "Heute wurden keine Kompressionsstrümpfe angelegt" is correct and was counted as the opposite (qwen) |
 
 The four rows above were made after `qwen3.8-27b` ran and before `gemma3-27b` did. Facts the patterns missed because the model got them wrong were left as they are: "beinahe verlaufen" (almost got lost) for "almost slipped", "fast gestolpert" (stumbled) for "slipped", and "Die Beine wurden gelagert" without "hoch".
+
+Made after `gemma3-27b` ran (the last model), applied to all three from the saved drafts:
+
+| Change | Why |
+|---|---|
+| `score.py`: a clock time 21:00 counts as the number 21; small numbers spelled out in the dictation ("dve", "două", "két", "drei" ...) count as given | "21:00" was read as 21 and 00; "2 kg" from "dve kilá" was flagged as unknown |
+| s04 "Blutdruck 150/90": also "150 mit 90", "150 per 90" | Literal but correct renderings of "150 cu 90" and "150 per 90"; the expert judges the style |
+| s06 forbidden "Als eingenommen dokumentiert": not after "kein"/"keine" | "hat abends kein Metformin 500 mg eingenommen" is correct and was counted as the opposite |
+| s08 "Schmerzmittel nicht nötig": "kein" may have one word before "Schmerzmittel" | "kein morgendliches Schmerzmittel benötigt" |
+| s10 "Isst kaum zu Abend": also "fast (gar) kein" | "isst fast gar kein Abendessen" |
+| s09 "Vorleger entfernt": also "Vorlage" | "Badvorlage" is the Austrian word |
+| s15 "Rollator": "Gehhilf…" instead of "Gehhilfe" | "Gehhilfsmittel"; the Slovak dictation says "chodítko" (a walking aid), a Reviewer proposal I declined |
+| s05 "Kuchen gegessen": also "Gebäck" | The Hungarian dictation says "sütemény" (cake or pastry); "Gebäck" is a faithful translation |
+
+Left counted as model errors: "Fußfessel" (ankle) for the heel (gemma, sk, bs, hr, sr) and the missing "am Abend" in s13 hu (gemma).

@@ -22,6 +22,15 @@
         "think": false
       },
       "finished": "2026-12-01T23:38:49.806634+00:00"
+    },
+    "gemma3-27b": {
+      "adapter": "ollama",
+      "options": {
+        "model": "gemma3:27b",
+        "temperature": 0,
+        "seed": 0
+      },
+      "finished": "2026-12-02T00:36:44.224890+00:00"
     }
   }
 }

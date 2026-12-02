@@ -130,6 +130,12 @@ def glossary_for(language: str | None = None) -> str:
         lines.append(f"- {german}: {forms}")
     return "\n".join(lines)
 
+
+GENDER_RULE = """Gender of the client. The name is hidden from you, so the only source is `client_gender` in the context. Never guess it from the dictation, the wording, the findings or the earlier entries: many languages (Hungarian for example) do not mark gender at all, and "female" is not a default.
+- "female": "die Klientin", "sie", "Frau".
+- "male": "der Klient", "er", "Herr".
+- "other" or "unknown": "die betreute Person"; use neither "er" nor "sie" (repeat "die betreute Person", or word the sentence without a pronoun, for example "Es bestanden keine Schmerzen.")."""
+
 DRAFT_SYSTEM = """You write nursing documentation entries for mobile home care in Austria.
 
 Task: turn the nurse's dictation and the known findings into a short entry in German. The nurse will check it against what she said, so meaning must survive exactly.
@@ -142,9 +148,11 @@ Faithfulness (most important):
 5. Copy numbers and units exactly as dictated or given (4,2 cm², 130/80 mmHg, 2 Liter). Never round, convert or invent a number.
 6. Use everyday home-care words: kupaonica / kupatilo / fürdőszoba / baie / kúpeľňa = Badezimmer (never Waschküche), spavaća soba / hálószoba / dormitor = Schlafzimmer, kuhinja / konyha / bucătărie = Küche, pansament / obväz / kötés / zavoj = Verband. Body parts and sides must be exact: never swap a part for a neighbouring one (a heel is not an ankle; "Fußfessel" is never right) and never swap left and right. Glossary (German term: the same word in the dictation languages):
 {GLOSSARY}
-Who did or said what must survive: if the client said something, write "laut Klientin"; if the nurse did something, write it as done ("wurde gewechselt").
+Who did or said what must survive: if the client said something, write "laut Klientin" or "laut Klient" (see the gender rule); if the nurse did something, write it as done ("wurde gewechselt").
 7. A finding is given as structured data. State its value, the previous value if given, the direction and the period correctly. Use `derived.direction` ("smaller", "larger") and `derived.difference` when present; a wound area that went from 5,0 to 4,2 cm² became smaller, by 0,8 cm². For `direction` "up" or "down" say the measure rose or fell by `change_percent` percent in the period (give the dates).
 8. A finding with "reviewed": false has not been checked by a person. You may mention it, but word it as preliminary (for example "laut Sensor vorläufig ..."), and cite it.
+
+{GENDER}
 
 Completeness and conflicts:
 9. Every item of `dictation.sentences` must appear in the entry, in the order dictated, before any finding. Never drop a dictated sentence, and never let a finding replace what the nurse said. Dictated facts come first, findings and tasks after them.
@@ -156,21 +164,33 @@ Form:
 13. Every sentence cites the sources it rests on, using the exact `id` values from the context and the matching `kind`: "dictation", "finding" (items of `findings`), "entry" (items of `recent_entries`). Never invent an id. A sentence about a finding cites that finding, not the dictation.
 14. `section` must be copied exactly from the list `sections`. Choose by each section's hint when given, otherwise by meaning.
 15. Names appear as placeholders such as [[PERSON_1]]. Copy a placeholder exactly as written, with both pairs of square brackets. Never write a real name and never invent a placeholder.
-16. No greetings, headings or explanations. Return only the JSON object.
+16. Style: write dates as TT.MM.JJJJ (28.11.2026, never 2026-11-28), blood pressure as "150 zu 90 mmHg" (not "150 aus 90" or "150 mit 90"), and amounts as numbers with units ("2 Liter"). Never write ids (such as d-3b41 or f-001) or the word "id" in the sentence text; ids belong in `sources` only.
+17. No greetings, headings or explanations. Return only the JSON object.
 
-Example (invented ids). Dictation (Romanian): "Nu a mâncat la prânz. Rana arată mai rău." gives
+Examples (invented ids). The same Romanian dictation, "Nu a mâncat la prânz. Rana arată mai rău.", gives for client_gender "female":
 {"sentences": [
  {"section": "Allgemeinzustand", "text": "Die Klientin hat mittags nicht gegessen.", "sources": [{"kind": "dictation", "id": "d-example"}]},
- {"section": "Beobachtungen und Befunde", "text": "Die Wunde sieht schlechter aus.", "sources": [{"kind": "dictation", "id": "d-example"}]}]}"""
+ {"section": "Beobachtungen und Befunde", "text": "Die Wunde sieht schlechter aus.", "sources": [{"kind": "dictation", "id": "d-example"}]}]}
+for client_gender "male": "Der Klient hat mittags nicht gegessen." (second sentence unchanged),
+for client_gender "unknown": "Die betreute Person hat mittags nicht gegessen." (second sentence unchanged)."""
 
-DRAFT_SYSTEM = DRAFT_SYSTEM.replace("{GLOSSARY}", glossary_for())
+DRAFT_SYSTEM = DRAFT_SYSTEM.replace("{GLOSSARY}", glossary_for()).replace("{GENDER}", GENDER_RULE)
 
 BACK_TRANSLATION_SYSTEM = """You translate German nursing documentation into the requested language so that a nurse can check whether the German says what she meant.
 Translate literally and completely. Keep negation ("nicht", "kein"), direction words (besser, schlechter, mehr, weniger, gestiegen, gesunken), numbers, units and names exactly. Do not improve, explain or shorten.
-Return exactly one translated sentence for each input sentence, in the same order. Do not merge, split, add or drop sentences. Copy placeholders such as [[PERSON_1]] exactly as written. Start every line directly with the translated sentence: no language code ("ro:"), no number, no label. Keep body parts and sides exact (Ferse = heel, Knöchel = ankle, links = left, rechts = right)."""
+Return exactly one translated sentence for each input sentence, in the same order. Do not merge, split, add or drop sentences. Copy placeholders such as [[PERSON_1]] exactly as written. Start every line directly with the translated sentence: no language code ("ro:"), no number, no label. Keep body parts and sides exact (Ferse = heel, Knöchel = ankle, links = left, rechts = right).
+Keep the gender of persons exactly as the German marks it: "der Klient", "er", "Herr" are masculine forms; "die Klientin", "sie", "Frau" are feminine forms; "die betreute Person" is neutral, so use a neutral expression (for example "persoana îngrijită", "ošetrovaná osoba", "gondozott személy") and do not pick a gender, even where the target language would force one. Translate "laut Klient" and "laut Klientin" with the matching form."""
 
 def wrap_context(data: dict[str, Any]) -> str:
     return "<context>\n" + json.dumps(data, ensure_ascii=False, indent=2) + "\n</context>"
+
+
+def known_ids(context: Context) -> tuple[str, ...]:
+    """Every id that context_to_data puts into the prompt."""
+    ids = [f.id for f in context.findings] + [e.id for e in context.recent_entries]
+    if context.dictation is not None:
+        ids.append(context.dictation.id)
+    return tuple(ids)
 
 
 def context_to_data(context: Context, sections: list[str]) -> dict[str, Any]:
@@ -178,6 +198,7 @@ def context_to_data(context: Context, sections: list[str]) -> dict[str, Any]:
     return {
         "sections": sections,
         "client": f"{context.client.given_name} {context.client.family_name}",
+        "client_gender": context.client.gender.value,
         "dictation": None
         if dictation is None
         else {
@@ -230,16 +251,49 @@ def draft_sentences(
         "Write the entry for this visit from the context below.\n"
         + masker.mask(wrap_context(context_to_data(context, sections)))
     )
+    ids = known_ids(context)
     reply = model.generate(ModelRequest(system=DRAFT_SYSTEM, prompt=prompt, schema=DRAFT_SCHEMA))
     sentences = tuple(
         Sentence(
             section=str(item.get("section", "")),
-            text=_restore(masker, str(item.get("text", ""))),
+            text=_restore(masker, str(item.get("text", "")), ids),
             sources=tuple(_source_refs(item.get("sources", []))),
         )
         for item in reply.data.get("sentences", [])
     )
     return Drafted(sentences, reply.info)
+
+
+# Written by an AI: to be checked by native speakers before any real use.
+PRELIMINARY_MARKERS: dict[str, str] = {
+    "de": "vorläufig, noch nicht geprüft",
+    "ro": "provizoriu, încă neverificat",
+    "sk": "predbežné, zatiaľ nekontrolované",
+    "hu": "előzetes, még nem ellenőrzött",
+    "hr": "privremeno, još nije provjereno",
+    "bs": "privremeno, još nije provjereno",
+    "sr": "privremeno, još nije provereno",
+}
+_SAYS_PRELIMINARY = {
+    "de": r"vorläufig|noch nicht geprüft|ungeprüft",
+    "ro": r"provizori|preliminar|neverificat|nevalidat|încă nu (?:a fost )?verific",
+    "sk": r"predbež|nekontrol|neoverené|zatiaľ ne",
+    "hu": r"előzetes|ideiglenes|még nem ellenőrz|ellenőrizetlen",
+    "hr": r"privremen|preliminarn|nije provjer|neprovjer|još nije",
+    "bs": r"privremen|preliminarn|nije provjer|neprovjer|još nije",
+    "sr": r"privremen|preliminarn|nije provere|neprovere|nije provjer|još nije",
+}
+
+
+def mark_translation(line: str, language: str) -> str:
+    """Add the translated marker to a line of a preliminary sentence that lost it."""
+    pattern = _SAYS_PRELIMINARY.get(language)
+    marker = PRELIMINARY_MARKERS.get(language)
+    if pattern is None or marker is None or re.search(pattern, line, re.IGNORECASE):
+        return line
+    text = line.rstrip()
+    stop = text[-1] if text[-1:] in ".!?" else ""
+    return f"{text[: len(text) - len(stop)]} ({marker}){stop}" if text else line
 
 
 def back_translate(
@@ -266,27 +320,46 @@ def back_translate(
     lines = tuple(
         strip_language_prefix(_restore(masker, str(t))) for t in reply.data.get("sentences", [])
     )
-    return Translated(lines if len(lines) == len(sentences) else (), reply.info)
+    if len(lines) != len(sentences):
+        return Translated((), reply.info)
+    lines = tuple(
+        mark_translation(line, language) if s.preliminary else line
+        for s, line in zip(sentences, lines)
+    )
+    return Translated(lines, reply.info)
 
 
 _MANGLED_PLACEHOLDER = re.compile(r"\[{1,2}\s*PERSON[_ ]?(\d+)\s*\]{1,2}", re.IGNORECASE)
 
 
-_ID = r"\b[a-z]-(?=[0-9a-f]*\d)[0-9a-f]{1,12}\b"
-_ID_GROUP = re.compile(
-    rf"\s*[(\[]\s*(?:ids?\s*[:=]\s*)?{_ID}(?:\s*[,;]\s*(?:ids?\s*[:=]\s*)?{_ID})*\s*[)\]]"
-)
-_ID_BARE = re.compile(rf"\s*(?:\bids?\s*[:=]\s*)?{_ID}")
+# Second net: the shape of the ids in use (f-001, ef-21, f-01-1, e-09-04, e-43206947b8).
+_ID_SHAPE = r"[a-z]{1,2}-(?=[0-9a-f]*\d)[0-9a-f]{1,12}(?:-\d{1,4})*"
+_LEAD_IN = r"(?:ids?|befunde?|eintrag|eintr\u00e4ge|diktat|aufgabe|quellen?|sources?|siehe|laut|und)"
 
 
-def strip_ids(text: str) -> str:
-    """Remove record ids (d-3b41, f-001, ...) a model wrote into a sentence.
+def _id_pattern(known: tuple[str, ...]) -> str:
+    """One id: a string the code sent to the model, or else anything shaped like one."""
+    exact = [re.escape(k) for k in sorted({k for k in known if k}, key=len, reverse=True)]
+    return "|".join([*exact, _ID_SHAPE])
 
-    Ids belong in `sources` only. Handles "(id: d-3b41)", "(f-001, t-01)" and bare ids.
+
+def strip_ids(text: str, known_ids: tuple[str, ...] | list[str] = ()) -> str:
+    """Remove record ids a model wrote into a sentence; they belong in `sources` only.
+
+    `known_ids` are the ids the code sent in the prompt; those are removed exactly,
+    together with the brackets, "#", "id:" label or "Befund" lead-in that carried them.
+    Anything shaped like an id goes too. Ordinary words, numbers and dates stay.
     """
-    text = _ID_BARE.sub("", _ID_GROUP.sub("", text))
-    text = re.sub(r"\(\s*\)", "", text)
+    one = rf"(?<![\w-])(?:#\s*)?(?:{_id_pattern(tuple(known_ids))})(?![\w]|-\w)"
+    label = rf"(?:(?:{_LEAD_IN})\s*[:=]?\s*)*"
+    group = re.compile(
+        rf"\s*[(\[]\s*{label}{one}(?:\s*[,;/]\s*{label}{one})*\s*[)\]]", re.IGNORECASE
+    )
+    bare = re.compile(rf"\s*(?:(?<![\w-])ids?\s*[:=]\s*)?{one}")
+    text = bare.sub("", group.sub("", text))
+    text = re.sub(r"[(\[]\s*[)\]]", "", text)
     text = re.sub(r"\s+([.,;:!?])", r"\1", text)
+    text = re.sub(r"([,;])\s*(?=[,;.])", "", text)
     return re.sub(r"\s{2,}", " ", text).strip()
 
 
@@ -306,13 +379,13 @@ def strip_language_prefix(line: str) -> str:
     return _LANGUAGE_PREFIX.sub("", line)
 
 
-def _restore(masker: Masker, text: str) -> str:
+def _restore(masker: Masker, text: str, known_ids: tuple[str, ...] = ()) -> str:
     """Put names back. Models sometimes write [PERSON_1] or [[Person 1]]; fix those first.
 
     Record ids a model wrote into the text are removed.
     """
     return masker.unmask(
-        _MANGLED_PLACEHOLDER.sub(r"[[PERSON_\1]]", normalize_dates(strip_ids(text)))
+        _MANGLED_PLACEHOLDER.sub(r"[[PERSON_\1]]", normalize_dates(strip_ids(text, known_ids)))
     )
 
 

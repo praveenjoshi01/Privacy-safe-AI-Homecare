@@ -32,7 +32,7 @@ Defined in `backend/app/domain/models.py`. All are frozen dataclasses; change on
 | Type | Meaning | Notes |
 |---|---|---|
 | `User` | Nurse, reviewer or admin | `name` is the login name; `display_name` is the full name; `language` is the profile language |
-| `Client` | The person cared for | |
+| `Client` | The person cared for | `gender` (female, male, other, unknown) is FHIR's administrative gender. Added after the comparison found models guessing it (defect D5) |
 | `Visit` | One home visit by one nurse | |
 | `Finding` | A sensor or wound finding | `origin` is called `source` in the partner format; `reviewed` is a shortcut for the review status |
 | `CareTask` | A task for a client | |

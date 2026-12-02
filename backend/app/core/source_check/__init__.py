@@ -87,7 +87,42 @@ def check(
             for s in sentence.sources
         )
         accepted.append(replace(sentence, preliminary=preliminary))
-    return CheckResult(tuple(accepted), tuple(rejected))
+    return CheckResult(_mark_preliminary(accepted), tuple(rejected))
+
+
+# The wording follows the flag, in code, so it does not depend on the model (defect D7).
+PRELIMINARY_MARKER = " (vorläufig, noch nicht geprüft)"
+_SAYS_PRELIMINARY = re.compile(r"vorläufig|noch nicht geprüft|ungeprüft", re.IGNORECASE)
+
+
+def says_preliminary(text: str) -> bool:
+    return bool(_SAYS_PRELIMINARY.search(text))
+
+
+def _findings_of(sentence: Sentence) -> frozenset[str]:
+    return frozenset(r.id for r in sentence.sources if r.kind is SourceKind.FINDING)
+
+
+def _mark_preliminary(sentences: list[Sentence]) -> tuple[Sentence, ...]:
+    """A preliminary sentence says so in its text.
+
+    When one finding is stated twice, once marked and once not, the unmarked
+    sentence is dropped. Every other preliminary sentence without the words
+    gets the fixed marker before its closing full stop.
+    """
+    marked = {
+        _findings_of(s) for s in sentences if s.preliminary and says_preliminary(s.text)
+    }
+    result = []
+    for s in sentences:
+        if s.preliminary and not says_preliminary(s.text):
+            if _findings_of(s) in marked:
+                continue
+            text = s.text.rstrip()
+            stop = text[-1] if text[-1:] in ".!?" else ""
+            s = replace(s, text=text[: len(text) - len(stop)] + PRELIMINARY_MARKER + stop)
+        result.append(s)
+    return tuple(result)
 
 
 _DATE = re.compile(r"\b(\d{1,2})\.\s?(\d{1,2})\.(?:\s?(\d{4}))?")

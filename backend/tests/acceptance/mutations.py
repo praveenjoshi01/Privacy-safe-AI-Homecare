@@ -291,7 +291,7 @@ MUTATIONS: dict[str, Mutation] = {
     "ids-kept": Mutation(
         "ids a model writes into a sentence are not removed",
         ("bo1_no_ids",),
-        before=lambda mp: mp.setattr(drafting_mod, "strip_ids", lambda text: text),
+        before=lambda mp: mp.setattr(drafting_mod, "strip_ids", lambda text, known_ids=(): text),
     ),
     "tasks-shown-to-model": Mutation(
         "the open tasks are given to the model when it drafts",

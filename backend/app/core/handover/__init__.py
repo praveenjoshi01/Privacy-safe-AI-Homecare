@@ -16,7 +16,7 @@ from dataclasses import replace
 from datetime import datetime
 from typing import Any
 
-from app.core.drafting import normalize_dates, strip_ids, wrap_context
+from app.core.drafting import GENDER_RULE, normalize_dates, strip_ids, wrap_context
 from app.core.placeholders import Masker
 from app.domain.errors import InvalidState, NotAllowed
 from app.domain.models import AuditRecord, Entry, EntryStatus, Handover, Role, SourceKind, User
@@ -49,12 +49,16 @@ Step 3, write the three lists:
 - open_items: things an entry says are still to be done or followed up ("muss noch geholt werden", "morgen anrufen"). Do NOT list the open tasks given in `open_tasks`; the system adds them.
 - watch_items: (a) every conflict from step 2: name both sides in one item, say that they disagree, and do not decide which is right ("Widerspruch: Eine Pflegekraft beobachtete eine größere Wunde, die Messung zeigt eine kleinere Fläche."); (b) trends that are getting worse; (c) a topic where two entries disagree about the client's condition. Do NOT list preliminary sentences; the system adds them.
 
+{GENDER}
+
 Rules:
 1. Use only what is in the entries and tasks. Never add a fact, a number, a cause or advice. If nothing fits a list, return an empty list.
 2. Copy numbers, units and dates exactly. Write dates as TT.MM.JJJJ.
 3. Never write ids (such as e-123 or f-001) or entry numbers. Refer to "der letzte Eintrag" or give the date instead.
 4. Names appear as placeholders such as [[PERSON_1]]; copy them exactly.
 5. Return only the JSON object."""
+
+HANDOVER_SYSTEM = HANDOVER_SYSTEM.replace("{GENDER}", GENDER_RULE)
 
 
 def build_handover(
@@ -73,8 +77,11 @@ def build_handover(
     if latest is not None and latest.entry_ids == entry_ids:
         return latest
 
-    tasks = [t.description for t in store.list_open_tasks(client_id)]
+    open_tasks = store.list_open_tasks(client_id)
+    tasks = [t.description for t in open_tasks]
+    ids = (*entry_ids, *(t.id for t in open_tasks))
     data = {
+        "client_gender": store.get_client(client_id).gender.value,
         "entries": [_entry_data(e, newest=i == 0) for i, e in enumerate(entries)],
         "open_tasks": tasks,
     }
@@ -92,9 +99,9 @@ def build_handover(
         client_id=client_id,
         created_at=now,
         entry_ids=entry_ids,
-        changes=_merge([], _model_items(reply, "changes", masker, known)),
-        open_items=_merge(tasks, _model_items(reply, "open_items", masker, known)),
-        watch_items=_merge(preliminary, _model_items(reply, "watch_items", masker, known)),
+        changes=_merge([], _model_items(reply, "changes", masker, known, ids)),
+        open_items=_merge(tasks, _model_items(reply, "open_items", masker, known, ids)),
+        watch_items=_merge(preliminary, _model_items(reply, "watch_items", masker, known, ids)),
     )
     store.save_handover(handover)
     return handover
@@ -190,10 +197,12 @@ class _Known:
         return not stems or any(w.startswith(stem) for stem in stems for w in self.words)
 
 
-def _model_items(reply: dict[str, Any], key: str, masker: Masker, known: _Known) -> list[str]:
+def _model_items(
+    reply: dict[str, Any], key: str, masker: Masker, known: _Known, ids: tuple[str, ...] = ()
+) -> list[str]:
     items = []
     for raw in reply.get(key, []):
-        text = masker.unmask(normalize_dates(strip_ids(str(raw)))).strip()
+        text = masker.unmask(normalize_dates(strip_ids(str(raw), ids))).strip()
         if text and known.traceable(text):
             items.append(text)
     return items

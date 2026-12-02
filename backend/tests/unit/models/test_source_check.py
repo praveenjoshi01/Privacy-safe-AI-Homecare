@@ -65,3 +65,56 @@ def test_dates_are_checked_against_the_period_not_as_numbers():
     assert reasons(ok, (SourceKind.FINDING, WOUND.id)) == []
     assert any("period" in r for r in reasons(
         "Die Fläche betrug am 3.12.2026 4,2 cm².", (SourceKind.FINDING, WOUND.id)))
+
+
+# --- D7: the wording follows the preliminary flag -------------------------------------
+
+from dataclasses import replace as _replace  # noqa: E402
+
+from app.core.source_check import PRELIMINARY_MARKER, says_preliminary  # noqa: E402
+from app.domain.models import Review, ReviewStatus  # noqa: E402
+
+
+def preliminary_context() -> Context:
+    ctx = make_context()
+    unreviewed = _replace(WOUND, review=_replace(WOUND.review, status=ReviewStatus.UNREVIEWED))
+    return _replace(ctx, findings=(unreviewed,))
+
+
+def run(*items: Sentence):
+    return check(tuple(items), preliminary_context(), SECTIONS).accepted
+
+
+def test_unmarked_preliminary_sentence_gets_the_marker_before_the_full_stop():
+    (s,) = run(sentence("Die Wundfläche betrug 4,2 cm².", (SourceKind.FINDING, WOUND.id)))
+    assert s.preliminary
+    assert s.text == "Die Wundfläche betrug 4,2 cm²" + PRELIMINARY_MARKER + "."
+
+
+@pytest.mark.parametrize("wording", ["vorläufig", "noch nicht geprüft", "ungeprüft"])
+def test_a_sentence_that_already_says_it_is_left_alone(wording):
+    text = f"Die Wundfläche betrug {wording} 4,2 cm²."
+    (s,) = run(sentence(text, (SourceKind.FINDING, WOUND.id)))
+    assert s.text == text and says_preliminary(text)
+
+
+def test_a_reviewed_finding_gets_no_marker():
+    text = "Die Wundfläche betrug 4,2 cm²."
+    (s,) = check((sentence(text, (SourceKind.FINDING, WOUND.id)),), make_context(), SECTIONS).accepted
+    assert not s.preliminary and s.text == text
+
+
+def test_same_finding_stated_twice_keeps_only_the_marked_sentence():
+    plain = sentence("Die Wundfläche betrug 4,2 cm².", (SourceKind.FINDING, WOUND.id))
+    marked = sentence(
+        "Die Wundfläche betrug vorläufig 4,2 cm².", (SourceKind.FINDING, WOUND.id)
+    )
+    for order in ((plain, marked), (marked, plain)):
+        accepted = run(*order)
+        assert [s.text for s in accepted] == [marked.text]
+
+
+def test_two_unmarked_statements_of_one_finding_are_both_kept_and_marked():
+    a = sentence("Die Wundfläche betrug 4,2 cm².", (SourceKind.FINDING, WOUND.id))
+    b = sentence("Zuvor waren es 5,0 cm².", (SourceKind.FINDING, WOUND.id))
+    assert all(says_preliminary(s.text) for s in run(a, b)) and len(run(a, b)) == 2

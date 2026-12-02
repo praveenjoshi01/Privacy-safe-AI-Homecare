@@ -86,7 +86,7 @@ Not walked by the session that wrote it. The key is in `.env` of the main checko
 ## 7. The admin reads the audit log (30 seconds)
 
 1. Sign in as `admin` with `admin-demo-2026`.
-   *Expected:* the audit log, newest first, with names instead of ids. Filter "Action" by `approve`: only approvals remain, including those of earlier runs, because `make seed` does not empty the audit log. Your own are at the top.
+   *Expected:* the audit log, newest first, with names instead of ids. Filter "Action" by `approve`: only approvals remain, including those of earlier runs, because `make seed` does not empty the audit log. Your own are at the top. The log shows the latest 200 records.
 
 ## Trying the microphone by hand
 

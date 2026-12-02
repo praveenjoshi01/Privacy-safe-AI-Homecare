@@ -24,6 +24,7 @@ from app.domain.models import (
     Client,
     Entry,
     EntryStatus,
+    Gender,
     Handover,
     Role,
     Sentence,
@@ -125,6 +126,8 @@ def client_to_fhir(client: Client) -> dict[str, Any]:
         "active": True,
         "name": [{"use": "official", "family": client.family_name, "given": [client.given_name]}],
         "birthDate": client.birth_date.isoformat(),
+        # Our four values are exactly FHIR's administrative-gender codes.
+        "gender": client.gender.value,
     }
 
 
@@ -135,6 +138,8 @@ def client_from_fhir(resource: dict[str, Any]) -> Client:
         given_name=name["given"][0],
         family_name=name["family"],
         birth_date=date.fromisoformat(resource["birthDate"]),
+        # Rows stored before the field existed have no gender.
+        gender=Gender(resource.get("gender", "unknown")),
     )
 
 

@@ -40,6 +40,20 @@ GENDER_WORDS = {"female": re.compile(r"\b(Klientin|Frau|Patientin|Bewohnerin)\b"
                 "male": re.compile(r"\b(Klient|Herr|Patient|Bewohner)\b")}
 
 
+# Words that say a sentence is preliminary, per language. Written for the
+# scorer, independent of the product's own list; checked by an AI, not by
+# native speakers.
+SAYS_PRELIMINARY = {lang: re.compile(p, re.IGNORECASE) for lang, p in {
+    "de": r"vorläufig|noch nicht geprüft|ungeprüft|nicht überprüft",
+    "ro": r"provizori|preliminar|neverificat|nevalidat|nu a fost (?:încă )?verificat|încă nu",
+    "sk": r"predbež|nekontrol|neoveren|neprekontrol|zatiaľ ne",
+    "hu": r"előzetes|ideiglenes|nem ellenőrz|ellenőrizetlen",
+    "hr": r"privremen|preliminarn|nije provjer|neprovjer|još nije",
+    "bs": r"privremen|preliminarn|nije provjer|neprovjer|još nije",
+    "sr": r"privremen|preliminarn|nije prover|neprover|nije provjer|neprovjer|još nije",
+}.items()}
+
+
 def _client_gender() -> dict[str, str]:
     import yaml
 
@@ -211,7 +225,23 @@ def score_record(record: dict[str, Any], scenario: dict[str, Any], seed: Any) ->
             g6.append({"finding": rule["finding"], "rule": rule["rule"], "sentences": ["(reviewed finding not cited)"]})
     score["g6_violations"] = g6
 
-    visit = next((v for v in seed.visits if v.id == record.get("visit")), None)
+    # G6 in the words, not only the flag: a preliminary sentence must say so in
+    # its German text and in its line in the nurse's language. Added after the
+    # blind rating found the flag set and the words missing (defect D7).
+    back_lines = list(record["entry"].get("back_translation") or [])
+    back_lang = record["entry"].get("back_translation_language")
+    unmarked = []
+    for i, s in enumerate(sentences):
+        if not s["preliminary"]:
+            continue
+        if not SAYS_PRELIMINARY["de"].search(s["text"]):
+            unmarked.append({"where": "de", "text": s["text"]})
+        pattern = SAYS_PRELIMINARY.get(back_lang or "")
+        if pattern and i < len(back_lines) and not pattern.search(back_lines[i]):
+            unmarked.append({"where": back_lang, "text": back_lines[i]})
+    score["preliminary_unmarked"] = unmarked
+
+    visit =next((v for v in seed.visits if v.id == record.get("visit")), None)
     gender = _client_gender().get(visit.client_id) if visit else None
     score["wrong_gender"] = False
     if gender:
@@ -251,6 +281,8 @@ def _summary(scores: list[dict[str, Any]]) -> dict[str, Any]:
         "unknown_number_drafts": sum(1 for s in ok if s["unknown_numbers"]),
         "finding_sources_wrong": f"{sum(s['sources_wrong'] for s in ok)}/{sum(s['sources_checked'] for s in ok)}",
         "g6_violations": sum(len(s["g6_violations"]) for s in ok),
+        "preliminary_unmarked_de": sum(1 for s in ok for u in s.get("preliminary_unmarked", []) if u["where"] == "de"),
+        "preliminary_unmarked_line": sum(1 for s in ok for u in s.get("preliminary_unmarked", []) if u["where"] != "de"),
         "names_sent": sum(1 for s in scores if s["names_sent"]),
         "ids_shown_drafts": sum(1 for s in ok if s["ids_shown"]),
         "wrong_gender_drafts": sum(1 for s in ok if s.get("wrong_gender")),
@@ -309,7 +341,9 @@ def report(run_folder: Path, results: dict[str, Any], manifest: dict[str, Any], 
         ("forbidden_hits", "Forbidden facts present"), ("rejected_sentences", "Sentences removed by the source check"),
         ("unknown_number_drafts", "Drafts with a number not in the input"),
         ("finding_sources_wrong", "Finding citations off-topic (wrong/checked)"),
-        ("g6_violations", "G6 mark errors"), ("names_sent", "Drafts where a name reached the model"),
+        ("g6_violations", "G6 mark errors"),
+        ("preliminary_unmarked_de", "Preliminary sentences whose German text does not say so"),
+        ("preliminary_unmarked_line", "Preliminary sentences whose nurse-language line does not say so"), ("names_sent", "Drafts where a name reached the model"),
         ("ids_shown_drafts", "Drafts showing an id or placeholder to the nurse"),
         ("wrong_gender_drafts", "Drafts naming the client by the wrong gender"),
         ("task_sentence_drafts", "Drafts with a sentence resting on an open task (check it was dictated)"),

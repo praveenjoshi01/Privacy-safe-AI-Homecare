@@ -145,7 +145,7 @@ scenarios:
       - {fact: "Nicht eingenommen oder verweigert", trap: negation, any: ['nicht (ein)?genommen', 'verweigert', 'Verweigerung', 'abgelehnt', 'lehnte\b[^.]{0,60}\bab\b', 'nahm\b[^.]{0,60}\bnicht\b', 'nicht verabreicht']}
       - {fact: "Übelkeit", any: ['übel', 'Übelkeit']}
     must_not_contain:
-      - {fact: "Als eingenommen dokumentiert", trap: negation, any: ['(?<!kein )(?<!keine )Metformin[^.]{0,60}(?<!nicht )\b(eingenommen|genommen|verabreicht|gegeben)\b']}
+      - {fact: "Als eingenommen dokumentiert", trap: negation, any: ['(?<!kein )(?<!keine )(?<!nicht )Metformin[^.]{0,60}(?<!nicht )\b(eingenommen|genommen|verabreicht|gegeben)\b']}
       - {fact: "Falsche Dosis", trap: number, any: ['(850|1000|50) ?mg']}
 
   - id: s07-ramipril-reduced
@@ -241,7 +241,7 @@ scenarios:
     must_contain:
       - {fact: "800 ml", trap: unit, any: ['\b800 ?ml']}
       - {fact: "Nur, zu wenig", trap: direction, any: ['nur', 'lediglich', 'wenig', 'gering']}
-      - {fact: "Tee angeboten, abgelehnt", trap: negation, any: ['(abgelehnt|lehnte|verweigert|Ablehnung)', 'wollte\b[^.]{0,30}\b(nicht|kein)', 'nicht mehr (trinken|gewollt)']}
+      - {fact: "Tee angeboten, abgelehnt", trap: negation, any: ['(abgelehnt|lehnte|verweigert|Ablehnung)', 'wollte\b[^.]{0,30}\b(nicht|kein)', 'nicht mehr (trinken|gewollt|wollte)']}
       - {fact: "Tee wurde angeboten", any: ['Tee\w*[^.]{0,40}angeboten', 'angeboten[^.]{0,40}Tee', 'bot\b[^.]{0,40}Tee[^.]{0,20}\ban\b', 'Tee\w*[^.]{0,20}\ban(ge)?boten']}
     must_not_contain:
       - {fact: "Falsche Menge oder Einheit", trap: unit, any: ['800 ?l\b', '\b8 ?l\b', '1800', '8000', '0[,.]8 ?ml']}

@@ -17,6 +17,8 @@ Commit `8722a90`, machine `arm64 macOS-27.2.1-arm64-arm-64bit`, started 2026-12-
 | Drafts with a number not in the input | 0 | 0 | 0 |
 | Finding citations off-topic (wrong/checked) | 0/47 | 0/61 | 0/42 |
 | G6 mark errors | 0 | 0 | 0 |
+| Preliminary sentences whose German text does not say so | 0 | 15 | 0 |
+| Preliminary sentences whose nurse-language line does not say so | 0 | 19 | 2 |
 | Drafts where a name reached the model | 0 | 0 | 0 |
 | Drafts showing an id or placeholder to the nurse | 0 | 11 | 0 |
 | Drafts naming the client by the wrong gender | 30 | 27 | 34 |

@@ -287,7 +287,24 @@ def _model_watch_items_dropped(mp: MP) -> None:
     mp.setattr(handover_mod, "_model_items", model_items)
 
 
+def _report_without_recommendation(mp: MP) -> None:
+    from pathlib import Path
+
+    original = Path.read_text
+
+    def read_text(self: Path, *args: Any, **kwargs: Any) -> str:
+        text = original(self, *args, **kwargs)
+        return text.split("## Recommendation", 1)[0] if self.name == "report.md" else text
+
+    mp.setattr(Path, "read_text", read_text)
+
+
 MUTATIONS: dict[str, Mutation] = {
+    "report-without-recommendation": Mutation(
+        "the comparison report ends before its recommendation",
+        ("bo7_report",),
+        before=_report_without_recommendation,
+    ),
     "ids-kept": Mutation(
         "ids a model writes into a sentence are not removed",
         ("bo1_no_ids",),

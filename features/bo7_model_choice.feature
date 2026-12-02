@@ -14,7 +14,7 @@ Feature: BO7 The project knows which model to use
 
   # Expected to fail: the test set, runner and report are Wave 2 and Wave 3
   # work in evaluation/.
-  @core @expected_failure @bo7_report
+  @core @bo7_report
   Scenario: The comparison report compares the models measure by measure and recommends one
     Given the model comparison test set in "evaluation"
     When the comparison report is read

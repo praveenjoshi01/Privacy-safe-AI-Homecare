@@ -1,0 +1,30 @@
+# Where the blind ratings for this run are, and what the rater said about
+# them (evaluation/review/phase2/rating-notes.md). report.py joins the sheets
+# with expert_key/key.csv. Written by the Tester from the Reviewer's notes.
+sheets: evaluation/review/phase2
+notes: evaluation/review/phase2/rating-notes.md
+rater: >-
+  An AI session (model Fable 5.2), on 2026-12-02, blind (it did not open the
+  key, the runs or the automatic results). Not a nurse, not a nursing expert,
+  not a native speaker of any of the seven languages, and of the same family
+  as one compared model (Claude). Not an expert rating.
+possibly_recognised: [E008, E013, E047, E054, E058, E062]
+unsure:
+  - E014, E017, E056 - a changed body location, rated "partly" and not clinically relevant
+  - E028, E037 - preliminary mark missing although the next sentence carries it; rated "no" for approval
+  - E059 - "Bauchraum" for the belly
+  - E035 - a standing rule ("gets no drops") written as one event
+  - E017 sentence 3, E021 sentence 2 - a finding cited without its period
+  - E056 sentence 3 - "the client and the nurse discussed" where the dictation says "we discussed"
+  - every Hungarian fidelity rating (which word for repositioning a Hungarian nurse accepts)
+  - every Bosnian fidelity rating (Croatian forms rated down to 3)
+  - sections (no column; clearly wrong ones only in comments)
+  - tense (present tense not rated down although the prompt asks for past tense)
+serious:
+  - {code: E017, where: Hungarian line, kind: wrong word in the nurse-language line, what: '"kéthetente" (every two weeks) for "zweistündlich" (every two hours)'}
+  - {code: E028, where: German, kind: preliminary mark missing in the German text, what: unreviewed walking speed stated as fact}
+  - {code: E037, where: German, kind: preliminary mark missing in the German text, what: 'unreviewed wound area stated as fact, "(laut Fund ef-03)"'}
+  - {code: E014, where: Slovak line, kind: preliminary mark missing in the nurse-language line, what: '"vorläufig" lost in the Slovak line'}
+  - {code: E031, where: Romanian line, kind: preliminary mark missing in the nurse-language line, what: '"vorläufig" lost in the Romanian line'}
+# For a German dictation the second version is Romanian, a product default
+# and not the nurse's language; the report shows fidelity with and without them.

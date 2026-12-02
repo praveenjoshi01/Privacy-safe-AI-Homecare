@@ -1,7 +1,8 @@
 # The gender of each synthetic client, as the dictations use it (er / sie).
-# Not part of the record format (app.domain.seed has no such field), so kept
-# beside it for the scoring: a draft that calls a client by the other gender
-# ("die Klientin" for Herr Pichler) is counted. All clients are invented.
+# The record (record.json) carries the same values since the D5 fix; this file
+# stays for the scoring of the frozen run, which drafted without them: a draft
+# that calls a client by the other gender ("die Klientin" for Herr Pichler) is
+# counted. All clients are invented.
 ec-01: female   # Herta Kogler
 ec-02: male     # Johann Pichler
 ec-03: female   # Theresia Bauer

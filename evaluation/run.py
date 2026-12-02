@@ -117,6 +117,7 @@ def run(
     models: list[str] | None = None,
     limit: int | None = None,
     languages: list[str] | None = None,
+    scenario_ids: list[str] | None = None,
     run_id: str | None = None,
     runs_dir: Path = RUNS_DIR,
     config: Path = CONFIG,
@@ -125,7 +126,10 @@ def run(
 ) -> Path:
     log = log or (lambda line: print(line, flush=True))
     test_set = load_test_set()
-    scenarios = test_set["scenarios"][:limit] if limit else test_set["scenarios"]
+    scenarios = test_set["scenarios"]
+    if scenario_ids:
+        scenarios = [s for s in scenarios if s["id"] in scenario_ids or s["id"][:3] in scenario_ids]
+    scenarios = scenarios[:limit] if limit else scenarios
     languages = languages or test_set["languages"]
     run_id = run_id or datetime.now(UTC).strftime("%Y-%m-%d")
     folder = runs_dir / run_id
@@ -211,6 +215,7 @@ def main() -> None:
     parser.add_argument("--models", help="comma-separated model names from evaluation/config.yaml (default: all but fake)")
     parser.add_argument("--limit", type=int, help="only the first N scenarios (dry run)")
     parser.add_argument("--languages", help="comma-separated language codes (default: all)")
+    parser.add_argument("--scenarios", help="comma-separated scenario ids or prefixes such as s02,s04 (default: all)")
     parser.add_argument("--run-id", help="folder name under evaluation/runs (default: today's date)")
     parser.add_argument("--no-warm-up", action="store_true")
     args = parser.parse_args()
@@ -219,6 +224,7 @@ def main() -> None:
         models=args.models.split(",") if args.models else None,
         limit=args.limit,
         languages=args.languages.split(",") if args.languages else None,
+        scenario_ids=args.scenarios.split(",") if args.scenarios else None,
         run_id=args.run_id,
         warm_up=not args.no_warm_up,
     )

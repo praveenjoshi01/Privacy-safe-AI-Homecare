@@ -16,7 +16,7 @@ Last updated: 2026-12-01
 | M4 | Draft loop works | done on both local models | [ ] |
 | M5 | Review and approval | done; microphone still to be tried by hand | [ ] |
 | M6 | Handover | done | [ ] |
-| M7 | Model comparison | in progress: the full run of 441 drafts started 2026-12-01 | [ ] |
+| M7 | Model comparison | done (AI-reviewed): report and recommendation 2026-12-02; human ratings pending | [x] |
 | M8 | Demo ready | done from a fresh clone; microphone and the Claude step in the browser are for the owner | [ ] |
 
 ## M0 Spec agreed
@@ -108,11 +108,11 @@ State: met. The Lead ran it on the demo setup: the handover was built from 5 app
 ## M7 Model comparison
 
 - [x] Test set: 21 scenarios in 7 languages with context, required and forbidden facts. Reviewed by an AI reviewer session, not by native speakers: 1 dictation must be fixed, 20 minor, and 25 of 120 scoring pattern lists need fixing before the full run
-- [ ] Runner executes every scenario against all three models: built and proven on a 14-draft dry run; the full run of 441 drafts is Wave 4
-- [ ] Automatic scores: invented facts, missing facts, source accuracy, valid output, speed, cost
-- [ ] Sheet for the nursing expert to rate a sample
+- [x] Runner executes every scenario against all three models: 441 drafts, run `2026-12-01-full`; a rerun of 77 drafts per model after the gender, id and preliminary-mark fixes is in `evaluation/reports/2026-12-02-gender-addendum/`
+- [x] Automatic scores: invented facts, missing facts, source accuracy, valid output, speed, cost
+- [x] Sheet for the nursing expert to rate a sample: 63 entries, rated blind by an AI reviewer session; a rating by nurses and native speakers is still pending
 - [x] Speech check: turbo against large-v3 on synthetic voices in each language. Neither is clearly better; both lose meaning in some Slovak sentences and garble "mg/dl". Real recordings are still needed
-- [ ] Report with one table per measure and a recommendation
+- [x] Report with one table per measure and a recommendation: Claude Opus 5.5 does best (needs decision G4 before real data); the best local model is `qwen3.8-27b`
 
 Done when: the report exists and names a model, with the human ratings included or clearly marked as pending.
 

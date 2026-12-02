@@ -77,7 +77,9 @@ def build_handover(
     if latest is not None and latest.entry_ids == entry_ids:
         return latest
 
-    tasks = [t.description for t in store.list_open_tasks(client_id)]
+    open_tasks = store.list_open_tasks(client_id)
+    tasks = [t.description for t in open_tasks]
+    ids = (*entry_ids, *(t.id for t in open_tasks))
     data = {
         "client_gender": store.get_client(client_id).gender.value,
         "entries": [_entry_data(e, newest=i == 0) for i, e in enumerate(entries)],
@@ -97,9 +99,9 @@ def build_handover(
         client_id=client_id,
         created_at=now,
         entry_ids=entry_ids,
-        changes=_merge([], _model_items(reply, "changes", masker, known)),
-        open_items=_merge(tasks, _model_items(reply, "open_items", masker, known)),
-        watch_items=_merge(preliminary, _model_items(reply, "watch_items", masker, known)),
+        changes=_merge([], _model_items(reply, "changes", masker, known, ids)),
+        open_items=_merge(tasks, _model_items(reply, "open_items", masker, known, ids)),
+        watch_items=_merge(preliminary, _model_items(reply, "watch_items", masker, known, ids)),
     )
     store.save_handover(handover)
     return handover
@@ -195,10 +197,12 @@ class _Known:
         return not stems or any(w.startswith(stem) for stem in stems for w in self.words)
 
 
-def _model_items(reply: dict[str, Any], key: str, masker: Masker, known: _Known) -> list[str]:
+def _model_items(
+    reply: dict[str, Any], key: str, masker: Masker, known: _Known, ids: tuple[str, ...] = ()
+) -> list[str]:
     items = []
     for raw in reply.get(key, []):
-        text = masker.unmask(normalize_dates(strip_ids(str(raw)))).strip()
+        text = masker.unmask(normalize_dates(strip_ids(str(raw), ids))).strip()
         if text and known.traceable(text):
             items.append(text)
     return items

@@ -221,3 +221,10 @@ After the product fixes D5 (the client's gender reaches the model), D6 (ids remo
 
     uv run python ../evaluation/score.py evaluation/runs/2026-12-02-gender-addendum
     uv run python ../evaluation/addendum.py evaluation/runs/2026-12-01-full evaluation/runs/2026-12-02-gender-addendum --title "..." --note "..."
+
+Made after the addendum rerun, applied to every run from the saved drafts (each probed with a correct and a wrong sentence):
+
+| Change | Why |
+|---|---|
+| s06 forbidden "Als eingenommen dokumentiert": not after "nicht" before "Metformin" either | "Der Klient hat abends nicht Metformin 500 mg eingenommen" is correct (gemma, bs, hr, sr after D5) and was counted as the opposite |
+| s11 "Tee angeboten, abgelehnt": also "nicht mehr wollte" | "Es wurde Tee angeboten, den der Klient nicht mehr wollte" is correct (qwen, de after D5) |

@@ -297,6 +297,12 @@ The original scoring missed all five: it checked the preliminary flag, which was
 - **One reviewer is a Claude model** and one compared model is Claude; the blind rating was also made by an AI of that family, so a rating by nurses and native speakers is still needed as the check on it.
 - **The preliminary-mark text check** was added after the blind rating showed sentences flagged preliminary whose words did not say so. It applies to every model's saved drafts; no draft was made again.
 
+## Addenda
+
+Reruns of some drafts after product fixes. They do not change the tables above.
+
+- `evaluation/reports/2026-12-02-gender-addendum/addendum.md`: the client's gender, ids and the preliminary mark after D5, D6 and D7
+
 ## Recommendation
 
 - `claude-opus-5-5`: 0 misleading-error signals (forbidden facts 0, unknown numbers 0, mark errors 0, preliminary sentences not saying so 0); 100.0 % of required facts found; 100.0 % valid first time; median 5.7 s per draft; ids shown to the nurse in 0 drafts; client named by the wrong gender in 30 drafts.

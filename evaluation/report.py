@@ -389,6 +389,12 @@ def build(run_folder: Path, speech_folder: Path | None = None, reports_dir: Path
             ""]
 
     # Recommendation
+    addenda = [p for p in sorted(REPORTS_DIR.glob("*/addendum.md"))
+               if f"`{run_folder.relative_to(REPO_DIR)}`" in p.read_text(encoding="utf-8")]
+    if addenda:
+        out += ["## Addenda", "", "Reruns of some drafts after product fixes. They do not change the tables above.", ""]
+        out += [f"- `{p.relative_to(REPO_DIR)}`: " + p.read_text(encoding="utf-8").splitlines()[0].removeprefix("# Addendum: ")
+                for p in addenda] + [""]
     out += ["## Recommendation", ""] + recommendation(models, by_model, human, hosted, meta, dict(serious)) + [""]
     path = run_reports / "report.md"
     path.write_text("\n".join(out), encoding="utf-8")

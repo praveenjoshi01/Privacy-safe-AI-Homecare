@@ -13,8 +13,8 @@ Statements with no support in the input. Automatic signals: a forbidden fact pre
 | Forbidden facts present | 0 | 0 | 0 |
 | Drafts with a number not in the input | 0 | 0 | 0 |
 | Sentences removed by the source check | 0 | 0 | 0 |
-| Unsupported sentences, blind rater | 0/59 | 0/51 | 0/49 |
-| of these clinically relevant, blind rater | pending | 2 | 0 |
+| Sentences not fully supported (partly or no), blind rater | 0/59 | 6/51 | 4/49 |
+| of these clinically relevant, blind rater | 0 | 2 | 0 |
 
 **Forbidden facts present, by language**
 

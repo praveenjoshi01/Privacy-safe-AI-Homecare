@@ -62,5 +62,5 @@ def test_draft_restore_uses_the_ids_sent_in_the_prompt():
     from app.core.drafting import _restore
     from app.core.placeholders import Masker
 
-    out = _restore(Masker(), "Die Wunde (Befund zz_9) ist kleiner.", ("zz_9",))
+    out = _restore(Masker([]), "Die Wunde (Befund zz_9) ist kleiner.", ("zz_9",))
     assert out == "Die Wunde ist kleiner."

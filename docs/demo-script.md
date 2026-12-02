@@ -24,7 +24,7 @@ Use a phone-width window for a second pass (browser developer tools, device tool
 ## 1. Ana signs in (1 minute)
 
 1. Sign in as `ana` with `ana-demo-2026`.
-   *Expected:* "My visits", grouped. "Upcoming" shows four or five visits for 2 December with "No entry yet".
+   *Expected:* "My visits", grouped. On 2 December, "Today, still to do" shows four or five visits with "No entry yet". On an earlier day the same visits are under "Upcoming".
 2. Open the first one, **Rosa Egger**.
    *Expected:* a box "Before you start this visit: read the handover for Rosa Egger", then entries (none yet), the dictate form, findings (a reviewed and an unreviewed sensor finding), open tasks and recent entries.
 
@@ -57,7 +57,7 @@ Use a phone-width window for a second pass (browser developer tools, device tool
 Rosa Egger is ana's client. Maria is the next nurse who comes to her, so she reads what ana approved.
 
 1. Sign out. Sign in as `maria` with `maria-demo-2026`.
-2. In "My visits" under "Upcoming", maria opens her visit for **Rosa Egger**.
+2. In "My visits" under "Today, still to do" (or "Upcoming" before 2 December), maria opens her visit for **Rosa Egger**.
    *Expected:* the box "Before you start this visit: read the handover for Rosa Egger".
 3. Press the link in that box.
    *Expected:* "Building the handover from the approved entries. This can take up to a minute." Then "What changed", "Still open", "Watch", then "Built from these approved entries" with the date and **ana** as author. Drafts are never in it.

@@ -22,7 +22,7 @@ A storyboard for a short screen recording of the product. Target length 2.5 to 3
 | No. | Length | Screen and actions | Caption |
 |---|---|---|---|
 | 0 | 5 s | Title card | "Nursing documentation and shift handover. Dictate in your language, approve in German. Demo with synthetic data." |
-| 1 | 12 s | Sign in as `ana`. "My visits" appears, grouped; pause on "Upcoming". | "Ana is a nurse. Her language is Romanian. These are her visits." |
+| 1 | 12 s | Sign in as `ana`. "My visits" appears, grouped; pause on the first group ("Today, still to do" on 2 December, "Upcoming" before). | "Ana is a nurse. Her language is Romanian. These are her visits." |
 | 2 | 15 s | Open **Rosa Egger**. Scroll slowly past the handover box, the findings (one reviewed, one unreviewed), the open tasks and the recent entries. | "Before the visit: what is known about the client. Sensor and wound findings, open tasks, earlier entries." |
 | 3 | 20 s | In the Dictate form: language Română, model `qwen3.8-27b`. Type `Doamna a dormit prost noaptea trecută. Rana de la călcâiul stâng arată mai bine.` Press **Create draft**. Show the waiting state for 3 s, then cut to the draft. | "Ana dictates in Romanian. A model on this machine drafts the German entry. (About a minute; shortened.)" |
 | 4 | 25 s | The review screen. Pause on the German sentences beside their Romanian versions. Open "Sources" under one sentence from the dictation and one from a finding. Pause on the yellow "preliminary" badge. | "Each German sentence beside its Romanian version. Every sentence names its source. A finding nobody has reviewed yet is marked as preliminary." |
@@ -33,6 +33,10 @@ A storyboard for a short screen recording of the product. Target length 2.5 to 3
 | 9 | 25 s | Sign out. Sign in as `maria`. Open her upcoming visit for **Rosa Egger**, press the handover link. Cut the wait. Scroll through "What changed", "Still open", "Watch" and "Built from these approved entries". Press **I have read this handover**. | "Maria is the next nurse. Her handover is built only from approved entries. Drafts are never in it. She confirms she has read it." |
 | 10 | 12 s | Sign out. Sign in as `admin`. The audit log; filter "Action" by `approve`. | "Every action is in the audit log: who, what, when. No dictated text is logged." |
 | 11 | 6 s | End card | "Runs locally. Synthetic data only. Not yet reviewed by nurses or native speakers." |
+
+## How it is recorded
+
+The script in `demo/video/` drives the real interface and makes the video again with one command; see `demo/video/README.md`. The result is `demo/video/out/demo.mp4`, which is not tracked in git.
 
 ## Rules for the recording
 

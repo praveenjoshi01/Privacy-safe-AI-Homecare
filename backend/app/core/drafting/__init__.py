@@ -185,6 +185,14 @@ def wrap_context(data: dict[str, Any]) -> str:
     return "<context>\n" + json.dumps(data, ensure_ascii=False, indent=2) + "\n</context>"
 
 
+def known_ids(context: Context) -> tuple[str, ...]:
+    """Every id that context_to_data puts into the prompt."""
+    ids = [f.id for f in context.findings] + [e.id for e in context.recent_entries]
+    if context.dictation is not None:
+        ids.append(context.dictation.id)
+    return tuple(ids)
+
+
 def context_to_data(context: Context, sections: list[str]) -> dict[str, Any]:
     dictation = context.dictation
     return {
@@ -243,11 +251,12 @@ def draft_sentences(
         "Write the entry for this visit from the context below.\n"
         + masker.mask(wrap_context(context_to_data(context, sections)))
     )
+    ids = known_ids(context)
     reply = model.generate(ModelRequest(system=DRAFT_SYSTEM, prompt=prompt, schema=DRAFT_SCHEMA))
     sentences = tuple(
         Sentence(
             section=str(item.get("section", "")),
-            text=_restore(masker, str(item.get("text", ""))),
+            text=_restore(masker, str(item.get("text", "")), ids),
             sources=tuple(_source_refs(item.get("sources", []))),
         )
         for item in reply.data.get("sentences", [])
@@ -285,21 +294,34 @@ def back_translate(
 _MANGLED_PLACEHOLDER = re.compile(r"\[{1,2}\s*PERSON[_ ]?(\d+)\s*\]{1,2}", re.IGNORECASE)
 
 
-_ID = r"\b[a-z]-(?=[0-9a-f]*\d)[0-9a-f]{1,12}\b"
-_ID_GROUP = re.compile(
-    rf"\s*[(\[]\s*(?:ids?\s*[:=]\s*)?{_ID}(?:\s*[,;]\s*(?:ids?\s*[:=]\s*)?{_ID})*\s*[)\]]"
-)
-_ID_BARE = re.compile(rf"\s*(?:\bids?\s*[:=]\s*)?{_ID}")
+# Second net: the shape of the ids in use (f-001, ef-21, f-01-1, e-09-04, e-43206947b8).
+_ID_SHAPE = r"[a-z]{1,2}-(?=[0-9a-f]*\d)[0-9a-f]{1,12}(?:-\d{1,4})*"
+_LEAD_IN = r"(?:ids?|befunde?|eintrag|eintr\u00e4ge|diktat|aufgabe|quellen?|sources?|siehe|laut|und)"
 
 
-def strip_ids(text: str) -> str:
-    """Remove record ids (d-3b41, f-001, ...) a model wrote into a sentence.
+def _id_pattern(known: tuple[str, ...]) -> str:
+    """One id: a string the code sent to the model, or else anything shaped like one."""
+    exact = [re.escape(k) for k in sorted({k for k in known if k}, key=len, reverse=True)]
+    return "|".join([*exact, _ID_SHAPE])
 
-    Ids belong in `sources` only. Handles "(id: d-3b41)", "(f-001, t-01)" and bare ids.
+
+def strip_ids(text: str, known_ids: tuple[str, ...] | list[str] = ()) -> str:
+    """Remove record ids a model wrote into a sentence; they belong in `sources` only.
+
+    `known_ids` are the ids the code sent in the prompt; those are removed exactly,
+    together with the brackets, "#", "id:" label or "Befund" lead-in that carried them.
+    Anything shaped like an id goes too. Ordinary words, numbers and dates stay.
     """
-    text = _ID_BARE.sub("", _ID_GROUP.sub("", text))
-    text = re.sub(r"\(\s*\)", "", text)
+    one = rf"(?<![\w-])(?:#\s*)?(?:{_id_pattern(tuple(known_ids))})(?![\w]|-\w)"
+    label = rf"(?:(?:{_LEAD_IN})\s*[:=]?\s*)*"
+    group = re.compile(
+        rf"\s*[(\[]\s*{label}{one}(?:\s*[,;/]\s*{label}{one})*\s*[)\]]", re.IGNORECASE
+    )
+    bare = re.compile(rf"\s*(?:(?<![\w-])ids?\s*[:=]\s*)?{one}")
+    text = bare.sub("", group.sub("", text))
+    text = re.sub(r"[(\[]\s*[)\]]", "", text)
     text = re.sub(r"\s+([.,;:!?])", r"\1", text)
+    text = re.sub(r"([,;])\s*(?=[,;.])", "", text)
     return re.sub(r"\s{2,}", " ", text).strip()
 
 
@@ -319,13 +341,13 @@ def strip_language_prefix(line: str) -> str:
     return _LANGUAGE_PREFIX.sub("", line)
 
 
-def _restore(masker: Masker, text: str) -> str:
+def _restore(masker: Masker, text: str, known_ids: tuple[str, ...] = ()) -> str:
     """Put names back. Models sometimes write [PERSON_1] or [[Person 1]]; fix those first.
 
     Record ids a model wrote into the text are removed.
     """
     return masker.unmask(
-        _MANGLED_PLACEHOLDER.sub(r"[[PERSON_\1]]", normalize_dates(strip_ids(text)))
+        _MANGLED_PLACEHOLDER.sub(r"[[PERSON_\1]]", normalize_dates(strip_ids(text, known_ids)))
     )
 
 

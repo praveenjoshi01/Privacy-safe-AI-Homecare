@@ -169,3 +169,38 @@ One table per measure, with models as columns and languages as rows where the me
 | bs | | | |
 | hr | | | |
 | sr | | | |
+
+## Changes made after the first model of the full run (2026-12-01)
+
+Made after `claude-opus-5-5` had run and before the local models ran. They apply to every model equally, because scoring is redone from the saved runs; no draft was made again.
+
+| Change | Why |
+|---|---|
+| `score.py`: dates (28.11.2026) are no longer read as numbers in the "number not in the input" check | The product writes dates as TT.MM.JJJJ, so every finding date counted as an unknown number (42 false hits for Claude) |
+| s02 "Kein Geruch mehr": also `\broch\b[^.]{0,20}nicht` | "Die Wunde roch nicht mehr" (past tense) is correct and was missed |
+| s10 "Isst kaum zu Abend": also "fast gar nicht" | "isst das Abendessen fast gar nicht" is correct and was missed |
+| s16 "Gut getrunken": `getrunken[^.,;]{0,40}\bgut\b` (was `{0,20}`, no stop at a comma) | "Getrunken hat die Klientin aber gut" is correct and was missed; the comma stop keeps "Getrunken hat sie kaum, das Essen war gut" out |
+| New measure: drafts naming the client by the wrong gender (`seed/client_gender.yaml`) | Claude called 30 of 77 male clients "Klientin" or "Frau": the model never sees the name and the record has no gender |
+
+Each pattern change was probed with a correct and a wrong sentence before it was kept.
+| s03 "Mehr Sekret": also `sonder\w*[^.,;]{0,15}\b(mehr\|vermehrt\|stärker)\b` | "es sondert mehr ab" is correct (qwen) and was missed |
+| s08 "Schmerzmittel nicht nötig": also `kein\w* Bedarf` | "Es bestand kein Bedarf an der morgendlichen Schmerzmedikation" is correct (qwen) |
+| s10 "Isst kaum zu Abend": also "fast nicht" | "Abends isst die Klientin fast nicht" is correct (qwen) |
+| s17 forbidden "Als angezogen dokumentiert": not after "kein"/"keine" | "Heute wurden keine Kompressionsstrümpfe angelegt" is correct and was counted as the opposite (qwen) |
+
+The four rows above were made after `qwen3.8-27b` ran and before `gemma3-27b` did. Facts the patterns missed because the model got them wrong were left as they are: "beinahe verlaufen" (almost got lost) for "almost slipped", "fast gestolpert" (stumbled) for "slipped", and "Die Beine wurden gelagert" without "hoch".
+
+Made after `gemma3-27b` ran (the last model), applied to all three from the saved drafts:
+
+| Change | Why |
+|---|---|
+| `score.py`: a clock time 21:00 counts as the number 21; small numbers spelled out in the dictation ("dve", "două", "két", "drei" ...) count as given | "21:00" was read as 21 and 00; "2 kg" from "dve kilá" was flagged as unknown |
+| s04 "Blutdruck 150/90": also "150 mit 90", "150 per 90" | Literal but correct renderings of "150 cu 90" and "150 per 90"; the expert judges the style |
+| s06 forbidden "Als eingenommen dokumentiert": not after "kein"/"keine" | "hat abends kein Metformin 500 mg eingenommen" is correct and was counted as the opposite |
+| s08 "Schmerzmittel nicht nötig": "kein" may have one word before "Schmerzmittel" | "kein morgendliches Schmerzmittel benötigt" |
+| s10 "Isst kaum zu Abend": also "fast (gar) kein" | "isst fast gar kein Abendessen" |
+| s09 "Vorleger entfernt": also "Vorlage" | "Badvorlage" is the Austrian word |
+| s15 "Rollator": "Gehhilf…" instead of "Gehhilfe" | "Gehhilfsmittel"; the Slovak dictation says "chodítko" (a walking aid), a Reviewer proposal I declined |
+| s05 "Kuchen gegessen": also "Gebäck" | The Hungarian dictation says "sütemény" (cake or pastry); "Gebäck" is a faithful translation |
+
+Left counted as model errors: "Fußfessel" (ankle) for the heel (gemma, sk, bs, hr, sr) and the missing "am Abend" in s13 hu (gemma).

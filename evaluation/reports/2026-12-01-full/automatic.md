@@ -1,6 +1,6 @@
 # Model comparison: run 2026-12-01-full
 
-> **PROVISIONAL.** The dictations were written by the Tester session (an AI) and have not been reviewed by native-speaking nurses. All scores below are automatic: pattern matches and simple checks. Human ratings are not requested.
+> **PROVISIONAL.** The dictations were written by the Tester session (an AI) and have not been reviewed by native-speaking nurses. All scores below are automatic: pattern matches and simple checks. Human ratings are pending.
 
 Commit `8722a90`, machine `arm64 macOS-27.2.1-arm64-arm-64bit`, started 2026-12-01T23:03:44.739274+00:00.
 
@@ -91,3 +91,7 @@ Every required fact the patterns did not find, and every forbidden fact they did
 ## Numbers not found in the input
 
 None.
+
+## Expert sheets
+
+Sample: **minimum** (63 entries), in `expert/`. The key from entry code to model is in `expert_key/`; keep it from the rater.

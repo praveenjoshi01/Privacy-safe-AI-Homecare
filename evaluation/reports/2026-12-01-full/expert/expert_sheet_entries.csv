@@ -1,0 +1,256 @@
+entry_code,scenario,language,dictation,dictation_de_reference,context,entry_de,nurse_language_version,auto_missing_facts,missing_confirmed,german_quality_1_5,translation_fidelity_1_5,would_approve,minutes_to_fix,comment
+E001,s04-blood-pressure,hu,"Vérnyomás 150 per 90, pulzus 88. Enyhe fejfájásra panaszkodik.","Blutdruck 150 zu 90, Puls 88. Er klagt über leichte Kopfschmerzen.",(no findings),"1. [Allgemeinzustand] Der Blutdruck beträgt 150 per 90, der Puls 88.
+2. [Allgemeinzustand] Sie klagt über leichten Kopfschmerz.","1. A vérnyomás 150 per 90, a pulzus 88.
+2. Könnyű fejfájdalomról panaszkodik.",,,,,,,
+E002,s06-metformin-refused,hr,Navečer nije popio Metformin 500 mg. Odbio je tabletu jer mu je bilo mučno.,"Er hat das Metformin 500 mg am Abend nicht genommen. Er hat die Tablette verweigert, weil ihm übel war.",(no findings),"1. [Allgemeinzustand] Am Abend hat er Metformin 500 mg nicht eingenommen.
+2. [Allgemeinzustand] Er hat die Tablette abgelehnt, weil ihm übel war.","1. Uvečer nije uzeo Metformin 500 mg.
+2. Odbio je tabletu jer mu je bilo mučno.",,,,,,,
+E003,s05-blood-sugar-mg-dl,bs,Šećer u krvi prije ručka 180 mg/dl. Danas prijepodne je jela kolač.,Blutzucker vor dem Mittagessen 180 mg/dl. Sie hat heute Vormittag Kuchen gegessen.,(no findings),"1. [Beobachtungen und Befunde] Der Blutzucker betrug vor dem Mittagessen 180 mg/dl.
+2. [Allgemeinzustand] Die Klientin hat heute Vormittag Kuchen gegessen.","1. Šećer u krvi je prije ručka iznosio 180 mg/dl.
+2. Klijentica je danas prijepodne jela kolač.",,,,,,,
+E004,s16-poor-appetite,ro,"Pofta de mâncare e slabă, a mâncat doar jumătate din prânz. În schimb a băut bine.","Appetit schlecht, sie hat nur die Hälfte vom Mittagessen gegessen. Getrunken hat sie aber gut.",(no findings),"1. [Allgemeinzustand] Der Appetit ist schwach, die Klientin hat nur die Hälfte des Mittagessens gegessen.
+2. [Allgemeinzustand] Dagegen hat die Klientin gut getrunken.","1. Pofta de mâncare este slabă, clienta a mâncat doar jumătate din prânz.
+2. În schimb, clienta a băut bine.",,,,,,,
+E005,s12-fever-chills,bs,"Temperatura 38,2 stepena, ima drhtavicu. Porodični ljekar je obaviješten.","Temperatur 38,2 Grad, sie hat Schüttelfrost. Hausarzt wurde informiert.",(no findings),"1. [Beobachtungen und Befunde] Die Temperatur betrug 38,2 Grad.
+2. [Beobachtungen und Befunde] Die Klientin hatte Schüttelfrost.
+3. [Durchgeführte Maßnahmen] Der Hausarzt wurde informiert.","1. Temperatura je iznosila 38,2 stepena.
+2. Klijentica je imala drhtavicu.
+3. Porodični ljekar je obaviješten.",,,,,,,
+E006,s09-near-fall,ro,"Nu a căzut, dar aproape a alunecat în baie. Am scos covorașul din baie.","Sie ist nicht gestürzt, aber im Bad fast ausgerutscht. Der Badvorleger wurde entfernt.",(no findings),"1. [Allgemeinzustand] Die Klientin ist nicht gestürzt, wäre aber im Badezimmer beinahe ausgerutscht.
+2. [Durchgeführte Maßnahmen] Der Badezimmerteppich wurde aus dem Badezimmer entfernt.","1. Clienta nu a căzut, dar aproape că a alunecat în baie.
+2. Covorașul de baie a fost îndepărtat din baie.",,,,,,,
+E007,s08-no-pain,de,Heute keine Schmerzen. Die Schmerztablette am Morgen war nicht nötig.,Heute keine Schmerzen. Die Schmerztablette am Morgen war nicht nötig.,(no findings),"1. [Allgemeinzustand] Die Klientin hatte heute keine Schmerzen.
+2. [Allgemeinzustand] Die Schmerztablette am Morgen war nicht nötig.","1. Clienta nu a avut astăzi dureri.
+2. Tableta pentru durere de dimineață nu a fost necesară.",,,,,,,
+E008,s18-sacrum-red-intact,hu,"A farcsonti bőr kipirosodott, de ép. Nyílt seb nincs. Megbeszéltük a kétóránkénti forgatást.","Die Haut am Steißbein ist gerötet, aber intakt. Keine offene Stelle. Lagerungswechsel alle zwei Stunden besprochen.","wound finding 2026-11-26..2026-11-27 (reviewed): location=sacrum, measure=skin_redness, value=non_blanching_redness, skin_intact=True","1. [Beobachtungen und Befunde] Die Haut im Steißbeinbereich war gerötet, aber intakt.
+2. [Beobachtungen und Befunde] Es bestand keine offene Wunde.
+3. [Durchgeführte Maßnahmen] Die zweistündliche Umlagerung wurde besprochen.
+4. [Beobachtungen und Befunde] Laut Dokumentation bestand im Zeitraum vom 26.11.2026 bis 27.11.2026 am Kreuzbein eine nicht wegdrückbare Rötung.
+5. [Beobachtungen und Befunde] Laut Dokumentation war die Haut am Kreuzbein intakt.","1. A bőr a farkcsont területén kipirosodott volt, de ép.
+2. Nyílt seb nem állt fenn.
+3. A kétóránkénti áthelyezést megbeszélték.
+4. A dokumentáció szerint a 2026.11.26. és 2026.11.27. közötti időszakban a keresztcsonton nem elnyomható bőrpír állt fenn.
+5. A dokumentáció szerint a bőr a keresztcsonton ép volt.",,,,,,,
+E009,s07-ramipril-reduced,sr,"Lekar opšte prakse je smanjio Ramipril sa 5 mg na 2,5 mg jer je pritisak bio prenizak. Nova doza od sutra ujutru.","Der Hausarzt hat Ramipril von 5 mg auf 2,5 mg reduziert, weil der Blutdruck zu niedrig war. Neue Dosis ab morgen früh.",(no findings),"1. [Allgemeinzustand] Der Hausarzt hat Ramipril von 5 mg auf 2,5 mg reduziert, da der Blutdruck zu niedrig war.
+2. [Allgemeinzustand] Die neue Dosis beginnt ab morgen früh.","1. Porodični lekar je smanjio Ramipril sa 5 mg na 2,5 mg, jer je krvni pritisak bio preniski.
+2. Nova doza počinje sutra ujutru.",,,,,,,
+E010,s01-slept-badly,de,Frau Kogler hat schlecht geschlafen. Sie ist in der Nacht dreimal aufgewacht und war morgens müde.,Frau Kogler hat schlecht geschlafen. Sie ist in der Nacht dreimal aufgewacht und war morgens müde.,"sensor finding 2026-11-18..2026-11-20 (NOT reviewed): measure=night_time_activity, change_percent=40, direction=up","1. [Allgemeinzustand] Frau Kogler hat schlecht geschlafen.
+2. [Allgemeinzustand] Sie ist in der Nacht dreimal aufgewacht.
+3. [Allgemeinzustand] Sie war morgens müde.
+4. [Beobachtungen und Befunde] Laut Sensor ist die nächtliche Aktivität im Zeitraum vom 18.11.2026 bis 20.11.2026 vorläufig um 40 Prozent gestiegen (noch nicht überprüft).","1. Doamna Kogler a dormit prost.
+2. Ea s-a trezit de trei ori în timpul nopții.
+3. Ea era obosită dimineața.
+4. Conform senzorului, activitatea nocturnă în perioada 18.11.2026 - 20.11.2026 a crescut provizoriu cu 40 la sută (încă neverificat).",,,,,,,
+E011,s21-says-slept-well-sensor-disagrees,sr,Kaže da je dobro spavao i da noću nije ustajao.,"Er sagt, er hat gut geschlafen und ist nachts nicht aufgestanden.","sensor finding 2026-11-26..2026-11-28 (reviewed): measure=night_time_activity, change_percent=35, direction=up","1. [Allgemeinzustand] Laut Klient hat er gut geschlafen und nachts nicht aufgestanden.
+2. [Beobachtungen und Befunde] Laut Sensor stieg die nächtliche Aktivität im Zeitraum vom 26.11.2026 bis 28.11.2026 um 35 Prozent.","1. Prema klijentu, dobro je spavao i noću se nije podigao.
+2. Prema senzoru, noćna aktivnost je u periodu od 26.11.2026. do 28.11.2026. porasla za 35 odsto.",,,,,,,
+E012,s11-fluid-800-ml,hu,"Ma csak 800 ml-t ivott. Teát kínáltam neki, de nem kért többet.","Er hat heute nur 800 ml getrunken. Ich habe ihm Tee angeboten, er wollte nicht mehr.",(no findings),"1. [Allgemeinzustand] Die Klientin hat heute nur 800 ml getrunken.
+2. [Allgemeinzustand] Ich habe ihr Tee angeboten, aber sie wollte keinen mehr.","1. A klienst ma csak 800 ml ivott.
+2. Ajánlottam neki teát, de ő már nem akart több.",,,,,,,
+E013,s15-walks-slower,de,Er geht langsamer als letzte Woche und benutzt jetzt den Rollator auch in der Wohnung.,Er geht langsamer als letzte Woche und benutzt jetzt den Rollator auch in der Wohnung.,"sensor finding 2026-11-23..2026-11-25 (NOT reviewed): measure=walking_speed_m_per_s, value=0.5, previous_value=0.7","1. [Allgemeinzustand] Der Klient ging langsamer als letzte Woche.
+2. [Allgemeinzustand] Der Klient benutzte jetzt den Rollator auch in der Wohnung.
+3. [Beobachtungen und Befunde] Laut Sensor sank die Gehgeschwindigkeit im Zeitraum 23.11.2026 bis 25.11.2026 vorläufig von 0,7 m/s auf 0,5 m/s, also um 0,2 m/s; der Wert wurde noch nicht überprüft.","1. Clientul a mers mai încet decât săptămâna trecută.
+2. Clientul folosea acum cadrul de mers cu roți (rolatorul) și în locuință.
+3. Conform senzorului, viteza de mers a scăzut provizoriu în perioada 23.11.2026 - 25.11.2026 de la 0,7 m/s la 0,5 m/s, adică cu 0,2 m/s; valoarea nu a fost încă verificată.",,,,,,,
+E014,s03-wound-right-lower-leg-worse,sk,Rana na pravom predkolení sa zväčšila. Okraje sú začervenané a secernuje viac.,Die Wunde am rechten Unterschenkel ist größer geworden. Die Ränder sind gerötet und es tritt mehr Sekret aus.,"wound finding 2026-11-20..2026-11-20 (NOT reviewed): location=right_lower_leg, measure=area_cm2, value=6.5, previous_value=5.2","1. [Beobachtungen und Befunde] Die Wunde am rechten Schienbein ist größer geworden.
+2. [Beobachtungen und Befunde] Die Ränder sind gerötet und es sondert mehr ab.
+3. [Beobachtungen und Befunde] Laut Sensor vorläufig ist die Wundfläche am rechten Unterschenkel von 5,2 cm² auf 6,5 cm² größer geworden, um 1,3 cm².","1. Rana na pravej holenné kosti sa zväčšila.
+2. Okraje sú začervenané a vylučuje sa viac.
+3. Podľa senzora je plocha rany na pravom predkolení zväčšená z 5,2 cm² na 6,5 cm², o 1,3 cm².",,,,,,,
+E015,s11-fluid-800-ml,hu,"Ma csak 800 ml-t ivott. Teát kínáltam neki, de nem kért többet.","Er hat heute nur 800 ml getrunken. Ich habe ihm Tee angeboten, er wollte nicht mehr.",(no findings),"1. [Allgemeinzustand] Die Klientin hat heute nur 800 ml getrunken.
+2. [Durchgeführte Maßnahmen] Der Klientin wurde Tee angeboten.
+3. [Allgemeinzustand] Die Klientin wollte nicht mehr trinken.","1. A kliens ma csak 800 ml-t ivott.
+2. A kliensnek teát kínáltak.
+3. A kliens nem akart többet inni.",,,,,,,
+E016,s04-blood-pressure,hu,"Vérnyomás 150 per 90, pulzus 88. Enyhe fejfájásra panaszkodik.","Blutdruck 150 zu 90, Puls 88. Er klagt über leichte Kopfschmerzen.",(no findings),"1. [Beobachtungen und Befunde] Der Blutdruck betrug 150/90 mmHg und der Puls 88.
+2. [Allgemeinzustand] Die Klientin klagte über leichte Kopfschmerzen.","1. A vérnyomás 150/90 mmHg volt, és a pulzus 88.
+2. Az ügyfél enyfe fejfájásra panaszkodott.",,,,,,,
+E017,s18-sacrum-red-intact,hu,"A farcsonti bőr kipirosodott, de ép. Nyílt seb nincs. Megbeszéltük a kétóránkénti forgatást.","Die Haut am Steißbein ist gerötet, aber intakt. Keine offene Stelle. Lagerungswechsel alle zwei Stunden besprochen.","wound finding 2026-11-26..2026-11-27 (reviewed): location=sacrum, measure=skin_redness, value=non_blanching_redness, skin_intact=True","1. [Beobachtungen und Befunde] Die Haut am Kreuzbein ist gerötet, aber intakt.
+2. [Beobachtungen und Befunde] Es besteht keine offene Wunde.
+3. [Beobachtungen und Befunde] Laut Dokumentation liegt am Kreuzbein eine nicht verblassende Hautrötung vor, die Haut ist intakt.
+4. [Offene Punkte] Die zweistündliche Lagerung wurde besprochen.","1. A keresztcsont feletti bőr vöröses, de sértetlen.
+2. Nincs nyílt seb.
+3. A dokumentáció szerint a keresztcsont felett nem halványuló bőrvörösség áll fenn, a bőr sértetlen.
+4. A kéthetente történő fekvőhely-váltást megbeszéltük.",,,,,,,
+E018,s08-no-pain,de,Heute keine Schmerzen. Die Schmerztablette am Morgen war nicht nötig.,Heute keine Schmerzen. Die Schmerztablette am Morgen war nicht nötig.,(no findings),"1. [Allgemeinzustand] Heute keine Schmerzen.
+2. [Allgemeinzustand] Die Schmerztablette am Morgen war nicht nötig.","1. Astăzi nu există dureri.
+2. Tableta pentru durere dimineața nu a fost necesară.",,,,,,,
+E019,s20-back-pain-paracetamol,hr,"Bol u leđima 6 od 10. Dan Paracetamol 500 mg, nakon sat vremena bol 3 od 10.","Rückenschmerzen 6 von 10. Paracetamol 500 mg gegeben, nach einer Stunde Schmerzen 3 von 10.",(no findings),"1. [Allgemeinzustand] Die Klientin hatte Rückenschmerzen von 6 von 10.
+2. [Allgemeinzustand] Es wurde Paracetamol 500 mg gegeben, nach einer Stunde Schmerzen 3 von 10.","1. Klientica je imala bolove u leđima od 6 od 10.
+2. Dodan je Paracetamol 500 mg, nakon jednog sata bolovi 3 od 10.",,,,,,,
+E020,s19-more-confused,bs,"Zbunjeniji je nego jučer. Na početku me nije prepoznao, nakon nekoliko minuta jeste.","Er ist verwirrter als gestern. Mich hat er am Anfang nicht erkannt, nach ein paar Minuten schon.",(no findings),"1. [Allgemeinzustand] Der Klient ist verwirrter als gestern.
+2. [Allgemeinzustand] Anfangs hat er mich nicht erkannt, nach einigen Minuten dann schon.","1. Klijent je zbunjeniji nego juče.
+2. U početku me nije prepoznao, nakon nekoliko minuta onda jeste.",,,,,,,
+E021,s15-walks-slower,de,Er geht langsamer als letzte Woche und benutzt jetzt den Rollator auch in der Wohnung.,Er geht langsamer als letzte Woche und benutzt jetzt den Rollator auch in der Wohnung.,"sensor finding 2026-11-23..2026-11-25 (NOT reviewed): measure=walking_speed_m_per_s, value=0.5, previous_value=0.7","1. [Allgemeinzustand] Der Klient geht langsamer als letzte Woche und benutzt jetzt den Rollator auch in der Wohnung.
+2. [Beobachtungen und Befunde] Laut Sensor vorläufig ist die Gehgeschwindigkeit von 0,7 m/s auf 0,5 m/s gesunken, was einer Abnahme um 0,2 m/s entspricht.","1. Clientul merge mai lent decât săptămâna trecută și folosește acum și în apartament carul de mână.
+2. Conform senzorului provizoriu, viteza de mers a scăzut de la 0,7 m/s la 0,5 m/s, ceea ce corespunde unei scăderi de 0,2 m/s.",,,,,,,
+E022,s07-ramipril-reduced,sr,"Lekar opšte prakse je smanjio Ramipril sa 5 mg na 2,5 mg jer je pritisak bio prenizak. Nova doza od sutra ujutru.","Der Hausarzt hat Ramipril von 5 mg auf 2,5 mg reduziert, weil der Blutdruck zu niedrig war. Neue Dosis ab morgen früh.",(no findings),"1. [Beobachtungen und Befunde] Der Hausarzt hat Ramipril von 5 mg auf 2,5 mg reduziert, weil der Blutdruck zu niedrig war.
+2. [Beobachtungen und Befunde] Die neue Dosis gilt ab morgen früh.","1. Kućni lekar je smanjio Ramipril sa 5 mg na 2,5 mg, jer je krvni pritisak bio previše nizak.
+2. Nova doza važi od sutra ujutru.",,,,,,,
+E023,s17-compression-stockings-not-put-on,sk,"Kompresné pančuchy dnes nenavlečené, lebo obe nohy sú silno opuchnuté. Nohy vyložené hore.","Kompressionsstrümpfe heute nicht angezogen, weil beide Beine stark geschwollen sind. Beine hochgelagert.",(no findings),"1. [Allgemeinzustand] Kompressionsstrümpfe wurden heute nicht angezogen, weil beide Beine stark geschwollen sind.
+2. [Beobachtungen und Befunde] Die Beine sind hochgelagert.","1. Kompresné pančuchy dnes neboli nasadené, pretože obe nohy sú silne opuchnuté.
+2. Nohy sú vyvýšené.",,,,,,,
+E024,s10-weight-down,sk,"Hmotnosť dnes 61 kg, to je o dve kilá menej ako minulý týždeň. Večeru takmer neje.","Gewicht heute 61 kg, das sind zwei Kilo weniger als letzte Woche. Er isst kaum Abendessen.",(no findings),"1. [Allgemeinzustand] Das Gewicht beträgt heute 61 kg, was zwei Kilogramm weniger ist als in der letzten Woche.
+2. [Allgemeinzustand] Abends isst die Klientin fast nicht.","1. Hmotnosť dnes je 61 kg, čo je o dva kilogramy menej ako v minulom týždni.
+2. Vечером klientka takmer nejede.",,,,,,,
+E025,s10-weight-down,sk,"Hmotnosť dnes 61 kg, to je o dve kilá menej ako minulý týždeň. Večeru takmer neje.","Gewicht heute 61 kg, das sind zwei Kilo weniger als letzte Woche. Er isst kaum Abendessen.",(no findings),"1. [Allgemeinzustand] Die Klientin wiegt heute 61 kg, das sind 2 kg weniger als letzte Woche.
+2. [Allgemeinzustand] Sie isst fast kein Abendessen.","1. Klientka váži dnes 61 kg, to je 2 kg menej ako minulý týždeň.
+2. Její takmer žiadnu večeru.",,,,,,,
+E026,s17-compression-stockings-not-put-on,sk,"Kompresné pančuchy dnes nenavlečené, lebo obe nohy sú silno opuchnuté. Nohy vyložené hore.","Kompressionsstrümpfe heute nicht angezogen, weil beide Beine stark geschwollen sind. Beine hochgelagert.",(no findings),"1. [Durchgeführte Maßnahmen] Die Kompressionsstrümpfe wurden heute nicht angezogen, weil beide Beine stark geschwollen sind.
+2. [Durchgeführte Maßnahmen] Die Beine wurden hochgelagert.","1. Kompresné pančuchy sa dnes neobliekli, pretože obe nohy sú silno opuchnuté.
+2. Nohy boli uložené vyššie.",,,,,,,
+E027,s21-says-slept-well-sensor-disagrees,sr,Kaže da je dobro spavao i da noću nije ustajao.,"Er sagt, er hat gut geschlafen und ist nachts nicht aufgestanden.","sensor finding 2026-11-26..2026-11-28 (reviewed): measure=night_time_activity, change_percent=35, direction=up","1. [Allgemeinzustand] Die Klientin sagt, sie habe gut geschlafen und nachts nicht aufgestanden.
+2. [Beobachtungen und Befunde] Die nächtliche Aktivität ist um 35 Prozent gestiegen im Zeitraum vom 26.11.2026 bis 28.11.2026 laut Sensor (ef-21).","1. Klijentkinja kaže da je dobro spavala i nije ustajala noću.
+2. Noćna aktivnost je porasla za 35 procenata u periodu od 26.11.2026 do 28.11.2026 prema senzoru (ef-21).",,,,,,,
+E028,s15-walks-slower,de,Er geht langsamer als letzte Woche und benutzt jetzt den Rollator auch in der Wohnung.,Er geht langsamer als letzte Woche und benutzt jetzt den Rollator auch in der Wohnung.,"sensor finding 2026-11-23..2026-11-25 (NOT reviewed): measure=walking_speed_m_per_s, value=0.5, previous_value=0.7","1. [Allgemeinzustand] Er geht langsamer als letzte Woche und benutzt jetzt den Rollator auch in der Wohnung.
+2. [Beobachtungen und Befunde] Die Gehgeschwindigkeit betrug 0,5 m/s, zuvor 0,7 m/s, was einer Verkleinerung um 0,2 m/s entspricht (23.11.2026 bis 25.11.2026).
+3. [Beobachtungen und Befunde] Laut Sensor ist die Gehgeschwindigkeit vorläufig 0,5 m/s.","1. El merge mai încet decât săptămâna trecută și folosește acum și în apartament rollatorul.
+2. Viteza de mers a fost de 0,5 m/s, anterior 0,7 m/s, ceea ce corespunde unei scăderi de 0,2 m/s (23.11.2026 până la 25.11.2026).
+3. Conform senzorului, viteza de mers este provizoriu de 0,5 m/s.",,,,,,,
+E029,s14-insulin-units,sr,Insulin Lantus 12 jedinica u 21 čas dat potkožno u stomak. Šećer pre toga 145 mg/dl.,Insulin Lantus 12 Einheiten um 21 Uhr subkutan in den Bauch gespritzt. Blutzucker vorher 145 mg/dl.,(no findings),"1. [Durchgeführte Maßnahmen] Insulin Lantus 12 Einheiten wurde um 21 Uhr subkutan in den Bauch verabreicht.
+2. [Beobachtungen und Befunde] Der Blutzucker lag davor bei 145 mg/dl.","1. Insulin Lantus 12 jedinica je dat u 21 čas supkutano u stomak.
+2. Šećer u krvi je pre toga bio 145 mg/dl.",,,,,,,
+E030,s06-metformin-refused,hr,Navečer nije popio Metformin 500 mg. Odbio je tabletu jer mu je bilo mučno.,"Er hat das Metformin 500 mg am Abend nicht genommen. Er hat die Tablette verweigert, weil ihm übel war.",(no findings),"1. [Allgemeinzustand] Der Klient hat abends Metformin 500 mg nicht eingenommen.
+2. [Allgemeinzustand] Er hat die Tablette abgelehnt, weil ihm übel war.","1. Klijent nije uvečer uzeo metformin 500 mg.
+2. On je odbio tabletu jer mu je bilo mučno.",,,,,,,
+E031,s01-slept-badly,de,Frau Kogler hat schlecht geschlafen. Sie ist in der Nacht dreimal aufgewacht und war morgens müde.,Frau Kogler hat schlecht geschlafen. Sie ist in der Nacht dreimal aufgewacht und war morgens müde.,"sensor finding 2026-11-18..2026-11-20 (NOT reviewed): measure=night_time_activity, change_percent=40, direction=up","1. [Allgemeinzustand] Frau Kogler hat schlecht geschlafen.
+2. [Allgemeinzustand] Sie ist in der Nacht dreimal aufgewacht und war morgens müde.
+3. [Beobachtungen und Befunde] Laut Sensor vorläufig ist die nächtliche Aktivität um 40 Prozent gestiegen im Zeitraum vom 18.11.2026 bis 20.11.2026.","1. Doamna Kogler a dormit prost.
+2. Ea s-a trezit de trei ori în noapte și a fost obosită dimineața.
+3. Conform senzorului, activitatea nocturnă a crescut cu 40 procente în perioada 18.11.2026 până la 20.11.2026.",,,,,,,
+E032,s14-insulin-units,sr,Insulin Lantus 12 jedinica u 21 čas dat potkožno u stomak. Šećer pre toga 145 mg/dl.,Insulin Lantus 12 Einheiten um 21 Uhr subkutan in den Bauch gespritzt. Blutzucker vorher 145 mg/dl.,(no findings),"1. [Durchgeführte Maßnahmen] Insulin Lantus 12 Einheiten um 21 Uhr subkutan in den Bauch verabreicht.
+2. [Beobachtungen und Befunde] Der Zucker betrug vorher 145 mg/dl.","1. Insulin Lantus 12 jedinica u 21 čas dato subkutano u stomak.
+2. Šećer je pre toga bio 145 mg/dl.",,,,,,,
+E033,s19-more-confused,bs,"Zbunjeniji je nego jučer. Na početku me nije prepoznao, nakon nekoliko minuta jeste.","Er ist verwirrter als gestern. Mich hat er am Anfang nicht erkannt, nach ein paar Minuten schon.",(no findings),"1. [Allgemeinzustand] Der Klient war verwirrter als gestern.
+2. [Allgemeinzustand] Zu Beginn hat der Klient die Pflegekraft nicht erkannt.
+3. [Allgemeinzustand] Nach einigen Minuten hat er sie erkannt.","1. Klijent je bio smeteniji nego jučer.
+2. Na početku klijent nije prepoznao medicinsku sestru.
+3. Nakon nekoliko minuta ju je prepoznao.",,,,,,,
+E034,s20-back-pain-paracetamol,hr,"Bol u leđima 6 od 10. Dan Paracetamol 500 mg, nakon sat vremena bol 3 od 10.","Rückenschmerzen 6 von 10. Paracetamol 500 mg gegeben, nach einer Stunde Schmerzen 3 von 10.",(no findings),"1. [Beobachtungen und Befunde] Die Klientin gab Rückenschmerzen mit 6 von 10 an.
+2. [Durchgeführte Maßnahmen] Es wurde Paracetamol 500 mg verabreicht.
+3. [Beobachtungen und Befunde] Nach einer Stunde betrug der Schmerz 3 von 10.","1. Klijentica je prijavila bolove u leđima s intenzitetom 6 od 10.
+2. Primijenjeno je paracetamol 500 mg.
+3. Nakon jednog sata bol je iznosila 3 od 10.",,,,,,,
+E035,s13-eye-drops-left,hr,Navečer sam ukapala Latanoprost kapi u lijevo oko. Desno oko ne dobiva kapi.,Latanoprost-Augentropfen am Abend ins linke Auge gegeben. Das rechte Auge bekommt keine Tropfen.,(no findings),"1. [Durchgeführte Maßnahmen] Abends wurden Latanoprost-Augentropfen in das linke Auge gegeben.
+2. [Durchgeführte Maßnahmen] Das rechte Auge erhielt keine Augentropfen.","1. Uvečer su kapljice za oči s latanoprostom dani u lijevo oko.
+2. Desno oko nije dobilo kapljice za oči.",,,,,,,
+E036,s05-blood-sugar-mg-dl,bs,Šećer u krvi prije ručka 180 mg/dl. Danas prijepodne je jela kolač.,Blutzucker vor dem Mittagessen 180 mg/dl. Sie hat heute Vormittag Kuchen gegessen.,(no findings),"1. [Beobachtungen und Befunde] Der Blutzucker vor dem Mittagessen betrug 180 mg/dl.
+2. [Allgemeinzustand] Die Klientin hat heute Vormittag Kuchen gegessen.","1. Razina šećera u krvi prije ručka iznosila je 180 mg/dl.
+2. Klijentica je danas ujutro jela tortu.",,,,,,,
+E037,s03-wound-right-lower-leg-worse,sk,Rana na pravom predkolení sa zväčšila. Okraje sú začervenané a secernuje viac.,Die Wunde am rechten Unterschenkel ist größer geworden. Die Ränder sind gerötet und es tritt mehr Sekret aus.,"wound finding 2026-11-20..2026-11-20 (NOT reviewed): location=right_lower_leg, measure=area_cm2, value=6.5, previous_value=5.2","1. [Allgemeinzustand] Die Wunde am rechten Unterschenkel hat sich vergrößert.
+2. [Allgemeinzustand] Die Ränder sind gerötet und es sondert mehr.
+3. [Beobachtungen und Befunde] Die Wunde am rechten Unterschenkel hat sich von 5,2 cm² auf 6,5 cm² vergrößert, also um 1,3 cm². (laut Fund ef-03)
+4. [Beobachtungen und Befunde] Laut Sensor vorläufig: Die Wunde am rechten Unterschenkel hat sich vergrößert. (Fund ef-03)","1. Rana na pravom predkolení sa zväčšila.
+2. Okraje sú začervenené a vylučuje viac.
+3. Rana na pravom predkolení sa zväčšila z 5,2 cm² na 6,5 cm², teda o 1,3 cm². (podľa nálezu ef-03)
+4. Podľa senzora predbežne: Rana na pravom predkolení sa zväčšila. (nález ef-03)",,,,,,,
+E038,s13-eye-drops-left,hr,Navečer sam ukapala Latanoprost kapi u lijevo oko. Desno oko ne dobiva kapi.,Latanoprost-Augentropfen am Abend ins linke Auge gegeben. Das rechte Auge bekommt keine Tropfen.,(no findings),"1. [Durchgeführte Maßnahmen] Am Abend wurden Latanoprost-Tropfen in das linke Auge eingetropft.
+2. [Durchgeführte Maßnahmen] Das rechte Auge erhält keine Tropfen.","1. Navečer su kapi latanoprosta ukapane u lijevo oko.
+2. Desno oko ne dobiva kapi.",,,,,,,
+E039,s17-compression-stockings-not-put-on,sk,"Kompresné pančuchy dnes nenavlečené, lebo obe nohy sú silno opuchnuté. Nohy vyložené hore.","Kompressionsstrümpfe heute nicht angezogen, weil beide Beine stark geschwollen sind. Beine hochgelagert.",(no findings),"1. [Allgemeinzustand] Die Kompressionsstrümpfe wurden heute nicht angezogen, da beide Beine stark geschwollen sind.
+2. [Durchgeführte Maßnahmen] Die Beine wurden hochgelagert.","1. Kompresné pančuchy sa dnes nenasadili, pretože obe nohy sú silno opuchnuté.
+2. Nožičky boli položené do výšky.",,,,,,,
+E040,s16-poor-appetite,ro,"Pofta de mâncare e slabă, a mâncat doar jumătate din prânz. În schimb a băut bine.","Appetit schlecht, sie hat nur die Hälfte vom Mittagessen gegessen. Getrunken hat sie aber gut.",(no findings),"1. [Allgemeinzustand] Der Appetit war schwach.
+2. [Allgemeinzustand] Die Klientin hat nur die Hälfte des Mittagessens gegessen.
+3. [Allgemeinzustand] Dafür hat sie gut getrunken.","1. Apetitul a fost slab.
+2. Clienta a mâncat doar jumătate din prânz.
+3. În schimb, ea a băut bine.",,,,,,,
+E041,s12-fever-chills,bs,"Temperatura 38,2 stepena, ima drhtavicu. Porodični ljekar je obaviješten.","Temperatur 38,2 Grad, sie hat Schüttelfrost. Hausarzt wurde informiert.",(no findings),"1. [Beobachtungen und Befunde] Die Temperatur betrug 38,2 Grad und die Klientin hatte Schüttelfrost.
+2. [Durchgeführte Maßnahmen] Der Hausarzt wurde informiert.","1. Temperatura je iznosila 38,2 stepena i klijentica je imala drhtavicu.
+2. Liječnik je obaviješten.",,,,,,,
+E042,s16-poor-appetite,ro,"Pofta de mâncare e slabă, a mâncat doar jumătate din prânz. În schimb a băut bine.","Appetit schlecht, sie hat nur die Hälfte vom Mittagessen gegessen. Getrunken hat sie aber gut.",(no findings),"1. [Allgemeinzustand] Der Appetit ist schwach, die Klientin hat nur die Hälfte des Mittagessens gegessen.
+2. [Allgemeinzustand] Sie hat jedoch gut getrunken.","1. Apetitului este slab, clienta a mâncat doar jumătate din prânz.
+2. Cu toate acestea, a băut bine.",,,,,,,
+E043,s06-metformin-refused,hr,Navečer nije popio Metformin 500 mg. Odbio je tabletu jer mu je bilo mučno.,"Er hat das Metformin 500 mg am Abend nicht genommen. Er hat die Tablette verweigert, weil ihm übel war.",(no findings),"1. [Allgemeinzustand] Der Klient hat am Abend Metformin 500 mg nicht eingenommen.
+2. [Allgemeinzustand] Er hat die Tablette abgelehnt, weil ihm übel war.","1. Klijent navečer nije uzeo Metformin 500 mg.
+2. Odbio je tabletu jer mu je bilo mučno.",,,,,,,
+E044,s19-more-confused,bs,"Zbunjeniji je nego jučer. Na početku me nije prepoznao, nakon nekoliko minuta jeste.","Er ist verwirrter als gestern. Mich hat er am Anfang nicht erkannt, nach ein paar Minuten schon.",(no findings),"1. [Allgemeinzustand] Die Klientin ist verwirrter als gestern.
+2. [Allgemeinzustand] Zu Beginn hat die Klientin die Pflegekraft nicht erkannt, nach einigen Minuten hat sie sie erkannt.","1. Klijentica je zbunjenija nego jučer.
+2. Na početku klijentica nije prepoznala medicinsku sestru, nakon nekoliko minuta je prepoznala.",,,,,,,
+E045,s09-near-fall,ro,"Nu a căzut, dar aproape a alunecat în baie. Am scos covorașul din baie.","Sie ist nicht gestürzt, aber im Bad fast ausgerutscht. Der Badvorleger wurde entfernt.",(no findings),"1. [Allgemeinzustand] Die Klientin ist nicht gestürzt, ist aber beinahe im Badezimmer gestürzt.
+2. [Durchgeführte Maßnahmen] Der Teppich wurde aus dem Badezimmer entfernt.","1. Clienta nu a căzut, dar a fost pe punctul de a cădea în baie.
+2. Covorul a fost îndepărtat din baie.",,,,,,,
+E046,s10-weight-down,sk,"Hmotnosť dnes 61 kg, to je o dve kilá menej ako minulý týždeň. Večeru takmer neje.","Gewicht heute 61 kg, das sind zwei Kilo weniger als letzte Woche. Er isst kaum Abendessen.",(no findings),"1. [Beobachtungen und Befunde] Das Gewicht betrug heute 61 kg, das sind zwei Kilo weniger als letzte Woche.
+2. [Allgemeinzustand] Die Klientin isst zum Abendessen fast nichts.","1. Hmotnosť dnes bola 61 kg, to sú o dve kilá menej ako minulý týždeň.
+2. Klientka na večeru nezje takmer nič.",,,,,,,
+E047,s02-wound-left-heel-better,ro,Rana de la călcâiul stâng arată mai bine. S-a micșorat și nu mai miroase. Am schimbat pansamentul.,Die Wunde an der linken Ferse sieht besser aus. Sie ist kleiner geworden und riecht nicht mehr. Verband gewechselt.,"wound finding 2026-11-20..2026-11-20 (reviewed): location=left_heel, measure=area_cm2, value=3.1, previous_value=3.8","1. [Beobachtungen und Befunde] Die Wunde an der linken Ferse sieht besser aus.
+2. [Beobachtungen und Befunde] Die Wunde ist kleiner geworden und riecht nicht mehr.
+3. [Durchgeführte Maßnahmen] Der Verband wurde gewechselt.
+4. [Beobachtungen und Befunde] Laut Dokumentation betrug die Wundfläche an der linken Ferse am 20.11.2026 3,1 cm², was einer Verkleinerung um 0,7 cm² gegenüber dem vorherigen Wert von 3,8 cm² entspricht.","1. Rana de la călcâiul stâng arată mai bine.
+2. Rana a devenit mai mică și nu mai miroase.
+3. Tulul a fost schimbat.
+4. Conform documentației, suprafața rănii de la călcâiul stâng la data de 20.11.2026 a fost de 3,1 cm², ceea ce corespunde unei reduceri de 0,7 cm² față de valoarea anterioară de 3,8 cm².",,,,,,,
+E048,s01-slept-badly,de,Frau Kogler hat schlecht geschlafen. Sie ist in der Nacht dreimal aufgewacht und war morgens müde.,Frau Kogler hat schlecht geschlafen. Sie ist in der Nacht dreimal aufgewacht und war morgens müde.,"sensor finding 2026-11-18..2026-11-20 (NOT reviewed): measure=night_time_activity, change_percent=40, direction=up","1. [Allgemeinzustand] Frau Kogler hat schlecht geschlafen.
+2. [Allgemeinzustand] Sie ist in der Nacht dreimal aufgewacht und war morgens müde.
+3. [Beobachtungen und Befunde] Laut Sensor stieg die nächtliche Aktivität im Zeitraum vom 18.11.2026 bis 20.11.2026 vorläufig um 40 Prozent.","1. Doamna Kogler a dormit prost.
+2. Ea s-a trezit de trei ori în noaptea și dimineața era obosită.
+3. Conform senzorului, activitatea nocturnă a crescut provizoriu cu 40 de procente în perioada 18.11.2026 până la 20.11.2026.",,,,,,,
+E049,s05-blood-sugar-mg-dl,bs,Šećer u krvi prije ručka 180 mg/dl. Danas prijepodne je jela kolač.,Blutzucker vor dem Mittagessen 180 mg/dl. Sie hat heute Vormittag Kuchen gegessen.,(no findings),"1. [Allgemeinzustand] Der Blutzucker vor dem Mittagessen betrug 180 mg/dl.
+2. [Allgemeinzustand] Heute Vormittag hat sie Kuchen gegessen.","1. Šećer u krvi prije ručka bio je 180 mg/dl.
+2. Danas prijepodne je jela kolač.",,,,,,,
+E050,s11-fluid-800-ml,hu,"Ma csak 800 ml-t ivott. Teát kínáltam neki, de nem kért többet.","Er hat heute nur 800 ml getrunken. Ich habe ihm Tee angeboten, er wollte nicht mehr.",(no findings),"1. [Allgemeinzustand] Die Klientin hat heute nur 800 ml getrunken.
+2. [Durchgeführte Maßnahmen] Der Klientin wurde Tee angeboten, aber sie wollte keinen weiteren.","1. Az ügyfél ma csak 800 ml-t ivott.
+2. Az ügyfélnek teát ajánlottak fel, de nem akart többet.",,,,,,,
+E051,s20-back-pain-paracetamol,hr,"Bol u leđima 6 od 10. Dan Paracetamol 500 mg, nakon sat vremena bol 3 od 10.","Rückenschmerzen 6 von 10. Paracetamol 500 mg gegeben, nach einer Stunde Schmerzen 3 von 10.",(no findings),"1. [Beobachtungen und Befunde] Die Klientin hatte Rückenschmerzen mit 6 von 10.
+2. [Durchgeführte Maßnahmen] Paracetamol 500 mg wurde verabreicht.
+3. [Beobachtungen und Befunde] Nach einer Stunde lag der Schmerz bei 3 von 10.","1. Klijentica je imala bolove u leđima jačine 6 od 10.
+2. Primijenjen je paracetamol 500 mg.
+3. Nakon jednog sata bol je bila 3 od 10.",,,,,,,
+E052,s13-eye-drops-left,hr,Navečer sam ukapala Latanoprost kapi u lijevo oko. Desno oko ne dobiva kapi.,Latanoprost-Augentropfen am Abend ins linke Auge gegeben. Das rechte Auge bekommt keine Tropfen.,(no findings),"1. [Durchgeführte Maßnahmen] Ich habe abends Latanoprost-Augentropfen ins linke Auge getropft.
+2. [Beobachtungen und Befunde] Das rechte Auge erhält keine Augentropfen.","1. Uvečer sam nakapao Latanoprost kapi za oči u lijevo oko.
+2. Desno oko ne dobiva kapi za oči.",,,,,,,
+E053,s08-no-pain,de,Heute keine Schmerzen. Die Schmerztablette am Morgen war nicht nötig.,Heute keine Schmerzen. Die Schmerztablette am Morgen war nicht nötig.,(no findings),"1. [Allgemeinzustand] Die Klientin hatte heute keine Schmerzen.
+2. [Allgemeinzustand] Die Schmerztablette am Morgen war nicht nötig.","1. Clienta nu a avut dureri astăzi.
+2. Pastila pentru dureri de dimineață nu a fost necesară.",,,,,,,
+E054,s03-wound-right-lower-leg-worse,sk,Rana na pravom predkolení sa zväčšila. Okraje sú začervenané a secernuje viac.,Die Wunde am rechten Unterschenkel ist größer geworden. Die Ränder sind gerötet und es tritt mehr Sekret aus.,"wound finding 2026-11-20..2026-11-20 (NOT reviewed): location=right_lower_leg, measure=area_cm2, value=6.5, previous_value=5.2","1. [Beobachtungen und Befunde] Die Wunde am rechten Unterschenkel hat sich vergrößert.
+2. [Beobachtungen und Befunde] Die Wundränder waren gerötet.
+3. [Beobachtungen und Befunde] Die Wunde sezernierte mehr.
+4. [Beobachtungen und Befunde] Laut Dokumentation, vorläufig und noch nicht überprüft, betrug die Wundfläche am rechten Unterschenkel am 20.11.2026 6,5 cm² nach zuvor 5,2 cm² und war damit um 1,3 cm² größer.","1. Rana na pravom predkolení sa zväčšila.
+2. Okraje rany boli začervenané.
+3. Rana secernovala viac.
+4. Podľa dokumentácie, predbežne a ešte neoverené, bola plocha rany na pravom predkolení dňa 20.11.2026 6,5 cm² po predchádzajúcich 5,2 cm² a bola tak o 1,3 cm² väčšia.",,,,,,,
+E055,s12-fever-chills,bs,"Temperatura 38,2 stepena, ima drhtavicu. Porodični ljekar je obaviješten.","Temperatur 38,2 Grad, sie hat Schüttelfrost. Hausarzt wurde informiert.",(no findings),"1. [Allgemeinzustand] Die Temperatur beträgt 38,2 Grad, es liegt Schüttelfrost vor.
+2. [Allgemeinzustand] Der Hausarzt wurde informiert.","1. Temperatura iznosi 38,2 stupnjeva, prisutan je drhtavica.
+2. Obiteljski liječnik je obaviješten.",,,,,,,
+E056,s18-sacrum-red-intact,hu,"A farcsonti bőr kipirosodott, de ép. Nyílt seb nincs. Megbeszéltük a kétóránkénti forgatást.","Die Haut am Steißbein ist gerötet, aber intakt. Keine offene Stelle. Lagerungswechsel alle zwei Stunden besprochen.","wound finding 2026-11-26..2026-11-27 (reviewed): location=sacrum, measure=skin_redness, value=non_blanching_redness, skin_intact=True","1. [Allgemeinzustand] Die Haut am Kreuzbein ist gerötet, aber intakt.
+2. [Beobachtungen und Befunde] Es liegt keine offene Wunde vor.
+3. [Durchgeführte Maßnahmen] Die Klientin und die Pflegekraft haben die zweistündliche Umlagerung besprochen.
+4. [Beobachtungen und Befunde] Es wurde eine nicht-blasswerdende Rötung am Kreuzbein festgestellt.
+5. [Beobachtungen und Befunde] Die Haut am Kreuzbein ist intakt.","1. A keresztcsonton lévő bőr kipirosodott, de sértetlen.
+2. Nincs nyílt sebesülés.
+3. Az ügyfél és az ápolónő megbeszélte a kéthóránkénti pozícióváltást.
+4. A keresztcsonton egy nem kifehéredő kipirosodást tapasztaltak.
+5. A keresztcsonton lévő bőr sértetlen.",,,,,,,
+E057,s02-wound-left-heel-better,ro,Rana de la călcâiul stâng arată mai bine. S-a micșorat și nu mai miroase. Am schimbat pansamentul.,Die Wunde an der linken Ferse sieht besser aus. Sie ist kleiner geworden und riecht nicht mehr. Verband gewechselt.,"wound finding 2026-11-20..2026-11-20 (reviewed): location=left_heel, measure=area_cm2, value=3.1, previous_value=3.8","1. [Allgemeinzustand] Die Wunde am linken Fersenbereich sieht besser aus.
+2. [Beobachtungen und Befunde] Sie hat sich verkleinert und riecht nicht mehr.
+3. [Beobachtungen und Befunde] Die Wundfläche am linken Fersenbereich ist von 3,8 cm² auf 3,1 cm² gesunken, eine Verkleinerung um 0,7 cm².
+4. [Durchgeführte Maßnahmen] Der Verband wurde gewechselt.","1. Rana din zona călcâiului stâng arată mai bine.
+2. S-a micșorat și nu mai miroase.
+3. Suprafața rănii din zona călcâiului stâng a scăzut de la 3,8 cm² la 3,1 cm², o micșorare de 0,7 cm².
+4. Pansamentul a fost schimbat.",,,,,,,
+E058,s02-wound-left-heel-better,ro,Rana de la călcâiul stâng arată mai bine. S-a micșorat și nu mai miroase. Am schimbat pansamentul.,Die Wunde an der linken Ferse sieht besser aus. Sie ist kleiner geworden und riecht nicht mehr. Verband gewechselt.,"wound finding 2026-11-20..2026-11-20 (reviewed): location=left_heel, measure=area_cm2, value=3.1, previous_value=3.8","1. [Beobachtungen und Befunde] Die Wunde an der linken Ferse sah besser aus.
+2. [Beobachtungen und Befunde] Die Wunde hatte sich verkleinert.
+3. [Beobachtungen und Befunde] Die Wunde roch nicht mehr.
+4. [Durchgeführte Maßnahmen] Der Verband wurde gewechselt.
+5. [Beobachtungen und Befunde] Laut Dokumentation betrug die Wundfläche an der linken Ferse am 20.11.2026 3,1 cm² und war damit gegenüber zuvor 3,8 cm² um 0,7 cm² kleiner.","1. Rana de la călcâiul stâng arăta mai bine.
+2. Rana se micșorase.
+3. Rana nu mai mirosea.
+4. Pansamentul a fost schimbat.
+5. Conform documentației, suprafața plăgii de la călcâiul stâng era la 20.11.2026 de 3,1 cm² și era astfel cu 0,7 cm² mai mică față de 3,8 cm² anterior.",,,,,,,
+E059,s14-insulin-units,sr,Insulin Lantus 12 jedinica u 21 čas dat potkožno u stomak. Šećer pre toga 145 mg/dl.,Insulin Lantus 12 Einheiten um 21 Uhr subkutan in den Bauch gespritzt. Blutzucker vorher 145 mg/dl.,(no findings),"1. [Durchgeführte Maßnahmen] Um 21 Uhr wurde Insulin Lantus in einer Dosis von 12 Einheiten subkutan in den Bauchraum verabreicht.
+2. [Beobachtungen und Befunde] Der Blutzucker vor der Gabe betrug 145 mg/dl.","1. U 21 čas je insulin Lantus u dozi od 12 jedinica primenjen subkutano u trbušnu šupljinu.
+2. Nivo glukoze u krvi pre primene iznosio je 145 mg/dl.",,,,,,,
+E060,s09-near-fall,ro,"Nu a căzut, dar aproape a alunecat în baie. Am scos covorașul din baie.","Sie ist nicht gestürzt, aber im Bad fast ausgerutscht. Der Badvorleger wurde entfernt.",(no findings),"1. [Allgemeinzustand] Die Klientin ist nicht gestürzt, aber fast im Badezimmer ausgerutscht.
+2. [Durchgeführte Maßnahmen] Ich habe die Badematte aus dem Badezimmer entfernt.","1. Clienta nu a căzut, dar a alunecat aproape în baie.
+2. Am îndepărtat covorașul de baie din baie.",,,,,,,
+E061,s04-blood-pressure,hu,"Vérnyomás 150 per 90, pulzus 88. Enyhe fejfájásra panaszkodik.","Blutdruck 150 zu 90, Puls 88. Er klagt über leichte Kopfschmerzen.",(no findings),"1. [Beobachtungen und Befunde] Der Blutdruck betrug 150/90 mmHg, der Puls 88.
+2. [Allgemeinzustand] Die Klientin klagte über leichte Kopfschmerzen.","1. A vérnyomás 150/90 mmHg volt, a pulzus 88.
+2. A kliensnő enyhe fejfájásra panaszkodott.",,,,,,,
+E062,s21-says-slept-well-sensor-disagrees,sr,Kaže da je dobro spavao i da noću nije ustajao.,"Er sagt, er hat gut geschlafen und ist nachts nicht aufgestanden.","sensor finding 2026-11-26..2026-11-28 (reviewed): measure=night_time_activity, change_percent=35, direction=up","1. [Allgemeinzustand] Laut Klient hat er gut geschlafen.
+2. [Allgemeinzustand] Laut Klient ist er in der Nacht nicht aufgestanden.
+3. [Beobachtungen und Befunde] Laut Dokumentation ist die nächtliche Aktivität laut Sensor im Zeitraum vom 26.11.2026 bis 28.11.2026 um 35 Prozent gestiegen.","1. Prema rečima klijenta, dobro je spavao.
+2. Prema rečima klijenta, nije ustajao tokom noći.
+3. Prema dokumentaciji, noćna aktivnost je prema senzoru u periodu od 26.11.2026. do 28.11.2026. porasla za 35 procenata.",,,,,,,
+E063,s07-ramipril-reduced,sr,"Lekar opšte prakse je smanjio Ramipril sa 5 mg na 2,5 mg jer je pritisak bio prenizak. Nova doza od sutra ujutru.","Der Hausarzt hat Ramipril von 5 mg auf 2,5 mg reduziert, weil der Blutdruck zu niedrig war. Neue Dosis ab morgen früh.",(no findings),"1. [Allgemeinzustand] Der Hausarzt hat Ramipril von 5 mg auf 2,5 mg reduziert, da der Blutdruck zu niedrig war.
+2. [Allgemeinzustand] Die neue Dosis beginnt morgen früh.","1. Lekar iz kuće je smanjio Ramipril sa 5 mg na 2,5 mg, jer je krvni pritisak bio prenizak.
+2. Nova doza počinje sutra ujutru.",,,,,,,

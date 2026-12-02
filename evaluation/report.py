@@ -243,6 +243,7 @@ def build(run_folder: Path, speech_folder: Path | None = None, reports_dir: Path
             + "Each draft was made once.",
             "- **Context dates:** fixed before this run (defect D4): a finding whose period starts after the visit no longer reaches that visit's draft. Every scenario gets exactly the finding its rules name.",
             "- **Speed** depends on what else the machine was doing; other sessions used the local models during the runs.",
+            "- **Scoring changed after results were seen.** After each model ran, the flagged facts were read; where a correct wording had been missed or misread, the pattern was widened (each probed with a correct and a wrong sentence), and two scorer bugs were fixed (dates and clock times read as numbers). A new measure, the client's gender, was added after the first model. All changes are listed in `evaluation/README.md` and apply to every model, because scoring is redone from the saved drafts; no draft was made again. Facts the models really got wrong were left counted.",
             "- **One reviewer is a Claude model** and one compared model is Claude; the human rating is the check on that.",
             ""]
 
@@ -287,7 +288,9 @@ def recommendation(models: list[str], by_model: dict[str, Any], human: Any, host
         lines.append(f"- `{m}`: {danger(m)} misleading-error signals (forbidden facts {s['forbidden_hits']}, "
                      f"unknown numbers {s['unknown_number_drafts']}, mark errors {s['g6_violations']}); "
                      f"{s['required_found_pct']} % of required facts found; "
-                     f"{s['valid_first_time_pct']} % valid first time; median {s['seconds_median']} s per draft.")
+                     f"{s['valid_first_time_pct']} % valid first time; median {s['seconds_median']} s per draft; "
+                     f"ids shown to the nurse in {s.get('ids_shown_drafts', 0)} drafts; client named by the wrong "
+                     f"gender in {s.get('wrong_gender_drafts', 0)} drafts.")
     lines.append("")
     gap_danger = danger(second) - danger(best)
     gap_found = (by_model[best]["required_found_pct"] or 0) - (by_model[second]["required_found_pct"] or 0)

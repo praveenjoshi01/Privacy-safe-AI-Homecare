@@ -31,7 +31,10 @@ def _facts(scenario: dict[str, Any], kind: str) -> list[dict[str, Any]]:
 
 def test_the_set_covers_every_language_of_the_product() -> None:
     languages = yaml.safe_load((REPO_DIR / "data" / "languages.yaml").read_text(encoding="utf-8"))
-    codes = [lang["code"] for lang in languages["languages"]]
+    # A language may be offered before it is evaluated, but only if the data
+    # file says so openly.
+    skipped = set(languages.get("not_evaluated", []))
+    codes = [lang["code"] for lang in languages["languages"] if lang["code"] not in skipped]
     assert TEST_SET["languages"] == codes
     assert TEST_SET["review_status"] == "not reviewed by native speakers"
 

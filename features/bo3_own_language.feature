@@ -36,6 +36,6 @@ Feature: BO3 A nurse can dictate in their own language and check what they appro
 
   @http @bo3_unsupported
   Scenario: A dictation in a language that is not on the list is refused
-    When the nurse "ana" dictates "The lady slept badly." in "en" for visit "v-01"
+    When the nurse "ana" dictates "La dame a mal dormi." in "fr" for visit "v-01"
     Then this is refused because of the entry's state
     And no entry exists for visit "v-01"

@@ -9,6 +9,10 @@
 
 entry_language: de
 
+# Listed below but NOT in the model comparison (evaluation/): no test
+# dictations, no ratings, no speech check exist for these yet.
+not_evaluated: [en]
+
 languages:
   - code: de
     name: Deutsch
@@ -24,3 +28,5 @@ languages:
     name: Hrvatski
   - code: sr
     name: Srpski
+  - code: en
+    name: English

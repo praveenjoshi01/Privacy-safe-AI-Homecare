@@ -284,7 +284,7 @@ These are the decisions the build will follow. Items marked "needs sign-off" are
 
 | Point | Needed from | Blocks |
 |---|---|---|
-| Which languages to support first | Care provider partners | Nothing. Defaults until then: German, Romanian, Slovak, Hungarian, Bosnian/Croatian/Serbian, kept in a data file |
+| Which languages to support first | Care provider partners | Nothing. Defaults until then: German, Romanian, Slovak, Hungarian, Bosnian/Croatian/Serbian and English, kept in a data file |
 | Entry template: sections and wording | Care provider partners | Nothing. A placeholder template in a data file is used until then |
 | Sign-off on G4, G7, G12 | Data protection lead | Any real data. Not the MVP |
 | Recognising names of third parties in a dictation (relatives, doctors) so they are also replaced | Lead, with the data protection lead | Any real data. Not the MVP |

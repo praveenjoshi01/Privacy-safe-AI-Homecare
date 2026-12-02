@@ -128,6 +128,7 @@ Smaller fixes: audio in mp4 format gave an empty transcript; a "ro:" prefix appe
 - Names of third parties in a dictation (relatives, doctors) are not recognised, so they are not replaced before the text reaches the model. This blocks real data on a hosted model.
 - An error in the nurse-language version (such as E017) is caught only by the nurse reading it. A nurse who cannot read the German cannot compare the two.
 - The entry template (sections and wording) is a placeholder, and so is the list of languages.
+- English was added as a dictation language after the comparison (2026-12-02). It is not part of the evaluation: no test dictations, no rating and no speech check exist for it. One live draft on `qwen3.8:27b` was checked by the Lead.
 - Findings come from fixture files in an agreed format ([finding-format.md](finding-format.md)). There is no live connection to the partners' sensor and wound systems.
 - Sign-in is a demo: four fixed users with passwords in a file. There is no connection to a real identity system.
 - The roles (G12: nurse, reviewer, admin) are a first proposal and are not signed off.

@@ -74,7 +74,7 @@ BACK_TRANSLATION_SCHEMA: dict[str, Any] = {
 
 LANGUAGE_NAMES = {
     "de": "German", "ro": "Romanian", "sk": "Slovak", "hu": "Hungarian",
-    "bs": "Bosnian", "hr": "Croatian", "sr": "Serbian",
+    "bs": "Bosnian", "hr": "Croatian", "sr": "Serbian", "en": "English",
 }
 
 
@@ -82,38 +82,38 @@ LANGUAGE_NAMES = {
 # skin check usually concerns. Models confuse close neighbours (heel and ankle).
 BODY_PARTS: dict[str, dict[str, str]] = {
     "Ferse (heel)": {
-        "ro": "călcâi", "sk": "päta", "hu": "sarok", "hr": "peta", "bs": "peta", "sr": "peta",
+        "en": "heel", "ro": "călcâi", "sk": "päta", "hu": "sarok", "hr": "peta", "bs": "peta", "sr": "peta",
     },
     "Knöchel (ankle, NOT heel)": {
-        "ro": "gleznă", "sk": "členok", "hu": "boka", "hr": "gležanj", "bs": "gležanj",
+        "en": "ankle", "ro": "gleznă", "sk": "členok", "hu": "boka", "hr": "gležanj", "bs": "gležanj",
         "sr": "članak",
     },
     "Schienbein (shin)": {
-        "ro": "tibie", "sk": "holeň", "hu": "sípcsont", "hr": "cjevanica", "bs": "cjevanica",
+        "en": "shin", "ro": "tibie", "sk": "holeň", "hu": "sípcsont", "hr": "cjevanica", "bs": "cjevanica",
         "sr": "cevanica",
     },
     "Wade (calf)": {
-        "ro": "pulpă", "sk": "lýtko", "hu": "vádli", "hr": "list", "bs": "list", "sr": "list",
+        "en": "calf", "ro": "pulpă", "sk": "lýtko", "hu": "vádli", "hr": "list", "bs": "list", "sr": "list",
     },
     "Unterschenkel (lower leg)": {
-        "ro": "gambă", "sk": "predkolenie", "hu": "lábszár", "hr": "potkoljenica",
+        "en": "lower leg", "ro": "gambă", "sk": "predkolenie", "hu": "lábszár", "hr": "potkoljenica",
         "bs": "potkoljenica", "sr": "potkolenica",
     },
     "Kreuzbein (sacrum)": {
-        "ro": "sacrum", "sk": "krížová oblasť", "hu": "keresztcsont", "hr": "križna kost",
+        "en": "sacrum", "ro": "sacrum", "sk": "krížová oblasť", "hu": "keresztcsont", "hr": "križna kost",
         "bs": "križna kost", "sr": "krsta",
     },
     "Hüfte (hip)": {
-        "ro": "șold", "sk": "bedro", "hu": "csípő", "hr": "kuk", "bs": "kuk", "sr": "kuk",
+        "en": "hip", "ro": "șold", "sk": "bedro", "hu": "csípő", "hr": "kuk", "bs": "kuk", "sr": "kuk",
     },
     "Unterarm (forearm)": {
-        "ro": "antebraț", "sk": "predlaktie", "hu": "alkar", "hr": "podlaktica",
+        "en": "forearm", "ro": "antebraț", "sk": "predlaktie", "hu": "alkar", "hr": "podlaktica",
         "bs": "podlaktica", "sr": "podlaktica",
     },
 }
 SIDES = {
-    "links (left)": "ro stâng, sk ľavý, hu bal, hr/bs lijevi, sr levi",
-    "rechts (right)": "ro drept, sk pravý, hu jobb, hr/bs desni, sr desni",
+    "links (left)": "en left, ro stâng, sk ľavý, hu bal, hr/bs lijevi, sr levi",
+    "rechts (right)": "en right, ro drept, sk pravý, hu jobb, hr/bs desni, sr desni",
 }
 
 
@@ -273,6 +273,7 @@ PRELIMINARY_MARKERS: dict[str, str] = {
     "hr": "privremeno, još nije provjereno",
     "bs": "privremeno, još nije provjereno",
     "sr": "privremeno, još nije provereno",
+    "en": "preliminary, not yet reviewed",
 }
 _SAYS_PRELIMINARY = {
     "de": r"vorläufig|noch nicht geprüft|ungeprüft",
@@ -282,6 +283,7 @@ _SAYS_PRELIMINARY = {
     "hr": r"privremen|preliminarn|nije provjer|neprovjer|još nije",
     "bs": r"privremen|preliminarn|nije provjer|neprovjer|još nije",
     "sr": r"privremen|preliminarn|nije provere|neprovere|nije provjer|još nije",
+    "en": r"preliminar|provisional|not yet (?:been )?(?:reviewed|checked|verified)|unreviewed|unverified",
 }
 
 

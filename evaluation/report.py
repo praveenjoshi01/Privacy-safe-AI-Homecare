@@ -94,6 +94,7 @@ def _aggregate(rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
                 m[field].append(r[field])
         if r["german"] is not None:
             m["missing"].append(r["missing"])
+        m["unsupported_relevant"]  # a rated model with no such sentence has 0, not "pending"
         for s in r["sentences"]:
             m["supported"].append(s["supported"].strip())
             m["source_correct"].append(s["source_correct"].strip())
@@ -257,7 +258,8 @@ def build(run_folder: Path, speech_folder: Path | None = None, reports_dir: Path
         ["Forbidden facts present", *[by_model[m]["forbidden_hits"] for m in models]],
         ["Drafts with a number not in the input", *[by_model[m]["unknown_number_drafts"] for m in models]],
         ["Sentences removed by the source check", *[by_model[m]["rejected_sentences"] for m in models]],
-        ["Unsupported sentences, blind rater", *[_human(human, m, "supported", lambda v: f"{v.count('no')}/{len(v)}") for m in models]],
+        ["Sentences not fully supported (partly or no), blind rater",
+         *[_human(human, m, "supported", lambda v: f"{len(v) - v.count('yes')}/{len(v)}") for m in models]],
         ["of these clinically relevant, blind rater", *[_human(human, m, "unsupported_relevant", lambda v: sum(v)) for m in models]],
     ])
     per_language("forbidden_hits", "Forbidden facts present")
@@ -406,7 +408,7 @@ def _human(human: dict[str, dict[str, Any]] | None, model: str, key: str, fmt: A
     if human is None:
         return PENDING
     values = human.get(model, {}).get(key)
-    return fmt(values) if values else PENDING
+    return PENDING if values is None else fmt(values)
 
 
 def _sample_note(run_reports: Path, human: dict[str, Any] | None) -> str:

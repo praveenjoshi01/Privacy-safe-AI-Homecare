@@ -134,3 +134,10 @@ def test_a_planted_number_and_a_flipped_fact_are_flagged() -> None:
     record["entry"]["back_translation"][2] = "Conform senzorului, provizoriu: activitatea a crescut cu 40%."
     assert not scorer.score_record(record, scenario, scorer.load_evaluation_seed())["preliminary_unmarked"]
     assert score["calls_valid_first_time"] == 0
+
+
+def test_a_rated_model_with_nothing_to_count_shows_zero_not_pending() -> None:
+    human = {"a": {"unsupported_relevant": []}}
+    assert reporter._human(human, "a", "unsupported_relevant", sum) == 0
+    assert reporter._human(human, "b", "unsupported_relevant", sum) == reporter.PENDING
+    assert reporter._human(None, "a", "unsupported_relevant", sum) == reporter.PENDING

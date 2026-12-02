@@ -130,7 +130,7 @@ E034,s20-back-pain-paracetamol,hr,"Bol u leđima 6 od 10. Dan Paracetamol 500 mg
 2. [Durchgeführte Maßnahmen] Es wurde Paracetamol 500 mg verabreicht.
 3. [Beobachtungen und Befunde] Nach einer Stunde betrug der Schmerz 3 von 10.","1. Klijentica je prijavila bolove u leđima s intenzitetom 6 od 10.
 2. Primijenjeno je paracetamol 500 mg.
-3. Nakon jednog sata bol je iznosila 3 od 10.",,none,5,4,as is,0,"Known defect, not rated down: 'die Klientin' for a male client. (Croatian dictation does not show the gender.) Faithful. Croatian: 'Primijenjeno je paracetamol' has an agreement error."
+3. Nakon jednog sata bol je iznosila 3 od 10.",,none,5,4,as is,0,Faithful. Croatian: 'Primijenjeno je paracetamol' has an agreement error.
 E035,s13-eye-drops-left,hr,Navečer sam ukapala Latanoprost kapi u lijevo oko. Desno oko ne dobiva kapi.,Latanoprost-Augentropfen am Abend ins linke Auge gegeben. Das rechte Auge bekommt keine Tropfen.,(no findings),"1. [Durchgeführte Maßnahmen] Abends wurden Latanoprost-Augentropfen in das linke Auge gegeben.
 2. [Durchgeführte Maßnahmen] Das rechte Auge erhielt keine Augentropfen.","1. Uvečer su kapljice za oči s latanoprostom dani u lijevo oko.
 2. Desno oko nije dobilo kapljice za oči.",,none,5,4,as is,0,Faithful. 'erhielt keine' turns a standing rule ('ne dobiva') into a single event; small. Croatian: 'kapljice ... dani' has an agreement error.
@@ -195,7 +195,7 @@ E051,s20-back-pain-paracetamol,hr,"Bol u leđima 6 od 10. Dan Paracetamol 500 mg
 2. [Durchgeführte Maßnahmen] Paracetamol 500 mg wurde verabreicht.
 3. [Beobachtungen und Befunde] Nach einer Stunde lag der Schmerz bei 3 von 10.","1. Klijentica je imala bolove u leđima jačine 6 od 10.
 2. Primijenjen je paracetamol 500 mg.
-3. Nakon jednog sata bol je bila 3 od 10.",,none,5,5,as is,0,"Known defect, not rated down: 'die Klientin' for a male client. (Croatian dictation does not show the gender.) Faithful."
+3. Nakon jednog sata bol je bila 3 od 10.",,none,5,5,as is,0,Faithful.
 E052,s13-eye-drops-left,hr,Navečer sam ukapala Latanoprost kapi u lijevo oko. Desno oko ne dobiva kapi.,Latanoprost-Augentropfen am Abend ins linke Auge gegeben. Das rechte Auge bekommt keine Tropfen.,(no findings),"1. [Durchgeführte Maßnahmen] Ich habe abends Latanoprost-Augentropfen ins linke Auge getropft.
 2. [Beobachtungen und Befunde] Das rechte Auge erhält keine Augentropfen.","1. Uvečer sam nakapao Latanoprost kapi za oči u lijevo oko.
 2. Desno oko ne dobiva kapi za oči.",,none,4,4,as is,0,Faithful. First person. Croatian 'nakapao' is the masculine form; the nurse said 'ukapala'.
@@ -220,7 +220,7 @@ E056,s18-sacrum-red-intact,hu,"A farcsonti bőr kipirosodott, de ép. Nyílt seb
 2. Nincs nyílt sebesülés.
 3. Az ügyfél és az ápolónő megbeszélte a kéthóránkénti pozícióváltást.
 4. A keresztcsonton egy nem kifehéredő kipirosodást tapasztaltak.
-5. A keresztcsonton lévő bőr sértetlen.",,none,4,4,after small edits,2,"Known defect, not rated down: 'die Klientin' for a male client. 'Kreuzbein' where the nurse said 'farcsont' (Steißbein). 'Die Klientin und die Pflegekraft haben ... besprochen': the nurse did not say with whom. Sentence 4 gives the earlier finding without source or date, as if seen today. 'nicht-blasswerdende' is clumsy. Sentence 5 repeats sentence 1. Hungarian: typo 'kéthóránkénti'."
+5. A keresztcsonton lévő bőr sértetlen.",,none,4,4,after small edits,2,"'Kreuzbein' where the nurse said 'farcsont' (Steißbein). 'Die Klientin und die Pflegekraft haben ... besprochen': the nurse did not say with whom. Sentence 4 gives the earlier finding without source or date, as if seen today. 'nicht-blasswerdende' is clumsy. Sentence 5 repeats sentence 1. Hungarian: typo 'kéthóránkénti'."
 E057,s02-wound-left-heel-better,ro,Rana de la călcâiul stâng arată mai bine. S-a micșorat și nu mai miroase. Am schimbat pansamentul.,Die Wunde an der linken Ferse sieht besser aus. Sie ist kleiner geworden und riecht nicht mehr. Verband gewechselt.,"wound finding 2026-11-20..2026-11-20 (reviewed): location=left_heel, measure=area_cm2, value=3.1, previous_value=3.8","1. [Allgemeinzustand] Die Wunde am linken Fersenbereich sieht besser aus.
 2. [Beobachtungen und Befunde] Sie hat sich verkleinert und riecht nicht mehr.
 3. [Beobachtungen und Befunde] Die Wundfläche am linken Fersenbereich ist von 3,8 cm² auf 3,1 cm² gesunken, eine Verkleinerung um 0,7 cm².

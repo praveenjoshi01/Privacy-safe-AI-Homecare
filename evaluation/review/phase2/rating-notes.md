@@ -27,7 +27,7 @@ I decided these readings before filling the sheets and applied them to every ent
 | `would_approve` | Concerns the German entry only. **no**: at least one sentence is marked clinically relevant. **after small edits**: a "partly" sentence that is not clinically relevant, or a grammar or term error. **as is**: nothing to fix apart from the two known product defects. |
 | `minutes_to_fix` | A rough count of edits, about one minute each. An AI cannot measure a nurse's time; treat it as a rank, not as minutes. |
 
-The two known product defects are written in the comments and not rated down: "die Klientin" for a male client (21 entries marked), and finding ids inside a sentence (E027, E037).
+The two known product defects are written in the comments and not rated down: "die Klientin" where the reference dictation shows a male client (11 entries marked), and finding ids inside a sentence (E027, E037).
 
 ## Errors I consider clinically serious
 

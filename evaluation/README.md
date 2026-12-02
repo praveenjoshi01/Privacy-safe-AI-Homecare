@@ -204,3 +204,20 @@ Made after `gemma3-27b` ran (the last model), applied to all three from the save
 | s05 "Kuchen gegessen": also "Gebäck" | The Hungarian dictation says "sütemény" (cake or pastry); "Gebäck" is a faithful translation |
 
 Left counted as model errors: "Fußfessel" (ankle) for the heel (gemma, sk, bs, hr, sr) and the missing "am Abend" in s13 hu (gemma).
+
+Made after the blind rating (phase 2), applied to all three from the saved drafts:
+
+| Change | Why |
+|---|---|
+| `score.py`: new measure, preliminary sentences whose German text, or whose line in the nurse's language, does not say so (`SAYS_PRELIMINARY`, per language) | The rater found four serious errors where the sentence was flagged preliminary but the words did not say so (defect D7). The old G6 check read only the flag and missed all four. The new check finds all four. Counts in the frozen run: German text Claude 0, qwen 0, gemma 15; nurse-language line Claude 0, qwen 2, gemma 19 |
+| `report.py`: the danger count behind the recommendation includes the German count above | A sentence that states an unreviewed value as fact misleads the next nurse, like a flipped fact does |
+| `report.py`: "Blind rating" section, reading the sheets named in `reports/<run>/ratings.yaml` and joining them with `expert_key/key.csv` | The rater's sheets live in `evaluation/review/phase2/`; the sample and key were not regenerated |
+
+The rater's "every two weeks" for "every two hours" in a Hungarian line (E017) has no automatic check: only chrF looks at the translated lines.
+
+## The gender and id addendum (2026-12-02)
+
+After the product fixes D5 (the client's gender reaches the model), D6 (ids removed from sentences) and D7 (a preliminary sentence says so in its text and its translated line), the male-client scenarios (s02, s04, s06, s08, s10, s11, s13, s15, s17, s19, s21) were drafted again on all three models, and the 11 gemma drafts that showed an id (s03 ro, sk, bs; s18 ro; s21 in all languages). The seed now carries each client's gender. `addendum.py` compares exactly those drafts before and after; the headline tables stay those of the frozen run `2026-12-01-full`.
+
+    uv run python ../evaluation/score.py evaluation/runs/2026-12-02-gender-addendum
+    uv run python ../evaluation/addendum.py evaluation/runs/2026-12-01-full evaluation/runs/2026-12-02-gender-addendum --title "..." --note "..."

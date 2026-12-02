@@ -28,11 +28,16 @@ ROWS = [
     ("forbidden_hits", "Forbidden facts present"),
     ("unknown_number_drafts", "Drafts with a number not in the input"),
     ("g6_violations", "G6 mark errors"),
+    ("preliminary_unmarked_de", "Preliminary sentences whose German text does not say so"),
+    ("preliminary_unmarked_line", "Preliminary sentences whose nurse-language line does not say so"),
     ("ids_shown_drafts", "Drafts showing an id to the nurse"),
     ("names_sent", "Drafts where a name reached the model"),
     ("failed", "Failed drafts"),
     ("valid_first_time_pct", "Valid output first time, % of calls"),
     ("seconds_median", "Seconds per draft, median"),
+    ("tokens_in_mean", "Input tokens per draft"),
+    ("chrf_mean", "Back-translation chrF vs dictation"),
+    ("back_translation_incomplete", "Drafts with an incomplete nurse's-language version"),
 ]
 
 

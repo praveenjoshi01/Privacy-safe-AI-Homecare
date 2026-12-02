@@ -123,4 +123,14 @@ def test_a_planted_number_and_a_flipped_fact_are_flagged() -> None:
     assert "180" in score["unknown_numbers"] and "110" in score["unknown_numbers"]
     assert "40" not in score["unknown_numbers"]
     assert score["g6_violations"], "an unreviewed finding cited without the mark must be flagged"
+
+    # The flag is set, but the words do not say so (D7): the text check sees it.
+    record["entry"]["sentences"][2]["preliminary"] = True
+    record["entry"]["back_translation"] = ["a", "b", "Activitatea nocturnă a crescut cu 40%."]
+    record["entry"]["back_translation_language"] = "ro"
+    marked = scorer.score_record(record, scenario, scorer.load_evaluation_seed())
+    assert {u["where"] for u in marked["preliminary_unmarked"]} == {"de", "ro"}
+    record["entry"]["sentences"][2]["text"] = "Laut Sensor vorläufig: nächtliche Aktivität um 40 % gestiegen."
+    record["entry"]["back_translation"][2] = "Conform senzorului, provizoriu: activitatea a crescut cu 40%."
+    assert not scorer.score_record(record, scenario, scorer.load_evaluation_seed())["preliminary_unmarked"]
     assert score["calls_valid_first_time"] == 0

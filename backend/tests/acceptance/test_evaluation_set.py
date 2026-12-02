@@ -107,3 +107,9 @@ def test_the_product_drafting_path_runs_on_every_scenario_and_language(evaluatio
             assert view.entry.sentences, (scenario["id"], language)
             assert view.calls and view.calls[0].model
     assert evaluation_workflow.audit.list() == [], "a trial draft wrote to the audit log"
+
+
+def test_the_record_carries_each_clients_gender() -> None:
+    # D5: without it the masking dropped "Herr" and models guessed "die Klientin".
+    genders = yaml.safe_load((EVALUATION / "seed" / "client_gender.yaml").read_text(encoding="utf-8"))
+    assert {c.id: c.gender.value for c in SEED.clients} == genders

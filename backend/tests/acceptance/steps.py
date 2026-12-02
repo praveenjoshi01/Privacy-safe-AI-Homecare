@@ -627,8 +627,11 @@ def comparison_test_set(folder: str) -> None:
 
 @when("the comparison report is read")
 def comparison_report(system: System) -> None:
-    reports = sorted((REPO_DIR / "evaluation").glob("**/report*.md"))
-    assert reports, "no comparison report"
+    # The newest comparison of more than one model (not the speech check, not a dry run).
+    reports = [p for p in sorted((REPO_DIR / "evaluation" / "reports").glob("*/report.md"))
+               if p.read_text(encoding="utf-8").startswith("# Model comparison report")
+               and "Only one model produced drafts" not in p.read_text(encoding="utf-8")]
+    assert reports, "no comparison report of more than one model"
     system.story["report"] = reports[-1].read_text(encoding="utf-8")
 
 
@@ -640,7 +643,11 @@ def report_measures(system: System, measures: str) -> None:
 
 @then("it recommends one model")
 def report_recommends(system: System) -> None:
-    assert "recommend" in system.story["report"].lower()
+    text = system.story["report"]
+    assert "## Recommendation" in text
+    recommendation = text.split("## Recommendation", 1)[1]
+    assert re.search(r"`[^`]+` does best", recommendation), "the recommendation names no model"
+    assert "G4" in recommendation, "a hosted model needs decision G4; the recommendation must say so"
 
 
 # --- BO8: replacing a part -----------------------------------------------

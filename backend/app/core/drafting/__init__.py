@@ -264,6 +264,38 @@ def draft_sentences(
     return Drafted(sentences, reply.info)
 
 
+# Written by an AI: to be checked by native speakers before any real use.
+PRELIMINARY_MARKERS: dict[str, str] = {
+    "de": "vorläufig, noch nicht geprüft",
+    "ro": "provizoriu, încă neverificat",
+    "sk": "predbežné, zatiaľ nekontrolované",
+    "hu": "előzetes, még nem ellenőrzött",
+    "hr": "privremeno, još nije provjereno",
+    "bs": "privremeno, još nije provjereno",
+    "sr": "privremeno, još nije provereno",
+}
+_SAYS_PRELIMINARY = {
+    "de": r"vorläufig|noch nicht geprüft|ungeprüft",
+    "ro": r"provizori|preliminar|neverificat|nevalidat|încă nu (?:a fost )?verific",
+    "sk": r"predbež|nekontrol|neoverené|zatiaľ ne",
+    "hu": r"előzetes|ideiglenes|még nem ellenőrz|ellenőrizetlen",
+    "hr": r"privremen|preliminarn|nije provjer|neprovjer|još nije",
+    "bs": r"privremen|preliminarn|nije provjer|neprovjer|još nije",
+    "sr": r"privremen|preliminarn|nije provere|neprovere|nije provjer|još nije",
+}
+
+
+def mark_translation(line: str, language: str) -> str:
+    """Add the translated marker to a line of a preliminary sentence that lost it."""
+    pattern = _SAYS_PRELIMINARY.get(language)
+    marker = PRELIMINARY_MARKERS.get(language)
+    if pattern is None or marker is None or re.search(pattern, line, re.IGNORECASE):
+        return line
+    text = line.rstrip()
+    stop = text[-1] if text[-1:] in ".!?" else ""
+    return f"{text[: len(text) - len(stop)]} ({marker}){stop}" if text else line
+
+
 def back_translate(
     sentences: tuple[Sentence, ...], language: str, model: LanguageModel, masker: Masker
 ) -> Translated:
@@ -288,7 +320,13 @@ def back_translate(
     lines = tuple(
         strip_language_prefix(_restore(masker, str(t))) for t in reply.data.get("sentences", [])
     )
-    return Translated(lines if len(lines) == len(sentences) else (), reply.info)
+    if len(lines) != len(sentences):
+        return Translated((), reply.info)
+    lines = tuple(
+        mark_translation(line, language) if s.preliminary else line
+        for s, line in zip(sentences, lines)
+    )
+    return Translated(lines, reply.info)
 
 
 _MANGLED_PLACEHOLDER = re.compile(r"\[{1,2}\s*PERSON[_ ]?(\d+)\s*\]{1,2}", re.IGNORECASE)

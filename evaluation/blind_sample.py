@@ -133,7 +133,8 @@ def _source_text(ref: dict[str, str], record: dict[str, Any], seed: Any) -> str:
 
 
 def write(run_folder: Path, reports_dir: Path = REPORTS_DIR, size: str = "minimum",
-          seed_value: int | None = None, scores: dict[tuple, dict[str, Any]] | None = None) -> Path:
+          seed_value: int | None = None, scores: dict[tuple, dict[str, Any]] | None = None,
+          overwrite: bool = False) -> Path:
     test_set = load_test_set()
     seed = load_evaluation_seed()
     scenarios = {s["id"]: s for s in test_set["scenarios"]}
@@ -146,6 +147,10 @@ def write(run_folder: Path, reports_dir: Path = REPORTS_DIR, size: str = "minimu
 
     out = reports_dir / manifest["run_id"] / "expert"
     key_dir = reports_dir / manifest["run_id"] / "expert_key"
+    if (key_dir / "key.csv").exists() and not overwrite:
+        # A rater may already be working with these codes; a new sample
+        # would no longer match their sheets.
+        return out
     out.mkdir(parents=True, exist_ok=True)
     key_dir.mkdir(parents=True, exist_ok=True)
     (out / "INSTRUCTIONS.md").write_text(INSTRUCTIONS.format(n=len(chosen)), encoding="utf-8")
